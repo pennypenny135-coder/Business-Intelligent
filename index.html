@@ -1,0 +1,2699 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tableau &amp; Qlik 三合一實戰套裝｜完整教學 + 上手路線圖</title>
+<style>
+
+html{scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#e9eef2;color:#1f2733;line-height:1.85;font-size:16px}
+.mega-hero{background:linear-gradient(135deg,#0f172a 0%,#1e3a5f 50%,#0f766e 100%);color:#fff;padding:48px 24px 40px;position:relative;overflow:hidden}
+.mega-hero:after{content:"";position:absolute;right:-100px;top:-120px;width:400px;height:400px;border-radius:50%;background:rgba(255,255,255,.06)}
+.mega-inner{max-width:1240px;margin:0 auto;position:relative;z-index:1}
+.mega-hero h1{font-size:clamp(28px,4vw,44px);margin:0 0 10px;line-height:1.25}
+.mega-hero p{margin:0 0 18px;max-width:900px;color:#dbeafe;font-size:16px}
+.quick{display:flex;flex-wrap:wrap;gap:10px}
+.quick a{display:inline-block;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.28);color:#fff;padding:8px 15px;border-radius:999px;font-size:14px;text-decoration:none}
+.quick a:hover{background:rgba(255,255,255,.24)}
+.mega-layout{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:270px minmax(0,1fr);gap:30px;padding:28px 24px 70px}
+.mega-sidebar{position:sticky;top:16px;align-self:start;max-height:calc(100vh - 32px);overflow:auto;background:#fff;border:1px solid #dbe3ea;border-radius:16px;padding:18px;box-shadow:0 8px 30px rgba(15,40,70,.08)}
+.mega-sidebar .grp{margin-bottom:18px;padding-bottom:14px;border-bottom:1px solid #e8edf2}
+.mega-sidebar .grp:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0}
+.mega-sidebar .grp h3{margin:0 0 8px;font-size:13px;letter-spacing:.02em}
+.mega-sidebar .grp h3 a{color:#0f766e;text-decoration:none}
+.mega-sidebar ol{list-style:none;margin:0;padding:0;counter-reset:gsec}
+.mega-sidebar li{counter-increment:gsec;margin:1px 0}
+.mega-sidebar li a{display:block;padding:5px 9px;border-radius:7px;font-size:12.8px;color:#334155;text-decoration:none;line-height:1.5}
+.mega-sidebar li a:before{content:counter(gsec) ". ";color:#94a3b8;font-weight:700}
+.mega-sidebar li a:hover{background:#f1f5f9;color:#0f172a}
+.mega-main{min-width:0}
+article{border-radius:18px;overflow:hidden;margin-bottom:30px;box-shadow:0 10px 34px rgba(15,40,70,.10)}
+.doc-desc{background:#fff;padding:14px 28px;font-size:14px;color:#475569;border-bottom:1px solid #e8edf2}
+article .hero{padding:40px 28px 32px}
+article .hero h1{font-size:clamp(26px,3vw,36px)}
+article .hero p{font-size:16px}
+article main{padding:24px 28px 36px}
+.mega-top{position:fixed;right:22px;bottom:22px;background:#0f172a;color:#fff;border:none;border-radius:50%;width:46px;height:46px;font-size:19px;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.mega-foot{text-align:center;color:#64748b;font-size:13px;padding:20px 20px 60px}
+.doc-tabs{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.tab-btn{appearance:none;border:1px solid rgba(255,255,255,.34);background:rgba(255,255,255,.10);color:#fff;padding:10px 20px;border-radius:999px;font-size:15px;font-weight:700;cursor:pointer;transition:background .18s,color .18s,box-shadow .18s}
+.tab-btn:hover{background:rgba(255,255,255,.22)}
+.tab-btn.active{background:#fff;color:#0f3d4a;border-color:#fff;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.is-hidden{display:none!important}
+@media(max-width:900px){.mega-layout{grid-template-columns:1fr}.mega-sidebar{position:static;max-height:none}article main{padding:20px 18px 30px}}
+@media print{.mega-sidebar,.mega-top{display:none}.mega-layout{display:block;padding:0}article{box-shadow:none;break-before:page}}
+@media print{.is-hidden{display:block!important}.doc-tabs{display:none!important}}
+
+.doc-tableau{
+  --bg:#f7f9fc; --surface:#ffffff; --ink:#16233a; --muted:#5d6b82; --line:#e2e8f0;
+  --brand:#1f7a8c; --brand2:#0e5a6b; --accent:#ff8a3d; --teal:#0ea5a4;
+  --blue:#2563eb; --violet:#7c3aed; --rose:#e11d48; --amber:#d97706;
+  --green:#059669; --codebg:#0f172a; --codeink:#e2e8f0;
+  --shadow:0 8px 30px rgba(15,40,70,.08); --radius:16px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+.doc-tableau{margin:0;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);line-height:1.85;font-size:16px}
+.doc-tableau a{color:var(--brand2);text-decoration:none}
+.doc-tableau a:hover{text-decoration:underline}
+.doc-tableau code,.doc-tableau pre{font-family:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace}
+.doc-tableau .hero{background:linear-gradient(135deg,#0b3d4d 0%,#12657a 50%,#1f8a8c 100%);color:#fff;padding:64px 24px 56px;position:relative;overflow:hidden}
+.doc-tableau .hero:after{content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;background:rgba(255,255,255,.06)}
+.doc-tableau .hero-inner{max-width:1180px;margin:0 auto;position:relative;z-index:1}
+.doc-tableau .eyebrow{display:inline-block;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);padding:6px 14px;border-radius:999px;font-size:13px;letter-spacing:.08em;margin-bottom:18px}
+.doc-tableau .hero h1{font-size:clamp(32px,5vw,54px);margin:0 0 14px;line-height:1.2;font-weight:800}
+.doc-tableau .hero p{font-size:clamp(16px,2vw,20px);max-width:820px;margin:0 0 24px;color:#d9f0f2}
+.doc-tableau .hero-meta{display:flex;flex-wrap:wrap;gap:10px}
+.doc-tableau .hero-meta span{background:rgba(255,255,255,.12);padding:7px 14px;border-radius:8px;font-size:13px}
+.doc-tableau .layout{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:250px minmax(0,1fr);gap:36px;padding:34px 24px 80px}
+.doc-tableau .sidebar{position:sticky;top:20px;align-self:start;max-height:calc(100vh - 40px);overflow:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+.doc-tableau .sidebar h3{font-size:13px;letter-spacing:.1em;color:var(--muted);margin:0 0 12px;text-transform:uppercase}
+.doc-tableau .sidebar ol{list-style:none;margin:0;padding:0;counter-reset:t-sec}
+.doc-tableau .sidebar li{counter-increment:t-sec;margin:2px 0}
+.doc-tableau .sidebar li a{display:block;padding:7px 10px;border-radius:8px;font-size:13.5px;color:var(--ink)}
+.doc-tableau .sidebar li a:before{content:counter(t-sec) ". ";color:var(--brand);font-weight:700}
+.doc-tableau .sidebar li a:hover{background:#eef6f8;text-decoration:none}
+.doc-tableau main{min-width:0}
+.doc-tableau section{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:30px 32px;margin-bottom:24px;box-shadow:var(--shadow);scroll-margin-top:20px}
+.doc-tableau section>h2{font-size:26px;margin:0 0 6px;color:var(--brand2);line-height:1.35}
+.doc-tableau section>h2 .num{display:inline-block;background:var(--brand);color:#fff;font-size:14px;width:30px;height:30px;line-height:30px;text-align:center;border-radius:8px;margin-right:10px;vertical-align:3px}
+.doc-tableau .lead{color:var(--muted);margin:0 0 22px;font-size:15px}
+.doc-tableau h3{font-size:19px;margin:28px 0 10px;color:var(--ink);border-left:4px solid var(--accent);padding-left:12px}
+.doc-tableau h4{font-size:16px;margin:20px 0 8px;color:var(--brand2)}
+.doc-tableau p{margin:10px 0}
+.doc-tableau ul,.doc-tableau ol{margin:10px 0;padding-left:24px}
+.doc-tableau li{margin:5px 0}
+.doc-tableau strong{color:#0b3d4d}
+.doc-tableau .en{font-family:"SFMono-Regular",Consolas,monospace;background:#eef6f8;color:#0e5a6b;padding:1px 6px;border-radius:5px;font-size:.9em;border:1px solid #d4e8ec}
+.doc-tableau .kbd{font-family:Consolas,monospace;background:#edf1f6;border:1px solid #cbd5e1;border-bottom-width:2px;padding:1px 7px;border-radius:5px;font-size:13px}
+.doc-tableau .table-wrap{overflow-x:auto;margin:16px 0}
+.doc-tableau table{border-collapse:collapse;width:100%;font-size:14px}
+.doc-tableau th,.doc-tableau td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+.doc-tableau th{background:#f1f7f9;color:#0b3d4d;font-weight:700}
+.doc-tableau tbody tr:nth-child(even){background:#fafcfd}
+.doc-tableau .callout{border-radius:12px;padding:16px 18px;margin:18px 0;border-left:5px solid;font-size:14.5px}
+.doc-tableau .callout .t{font-weight:800;display:block;margin-bottom:4px}
+.doc-tableau .callout.tip{background:#eefaf6;border-color:var(--green)}
+.doc-tableau .callout.note{background:#eef4ff;border-color:var(--blue)}
+.doc-tableau .callout.warn{background:#fff6ec;border-color:var(--amber)}
+.doc-tableau .callout.bridge{background:#f5f0ff;border-color:var(--violet)}
+.doc-tableau .callout.bridge .t{color:#5b21b6}
+.doc-tableau pre{background:var(--codebg);color:var(--codeink);padding:18px;border-radius:12px;overflow:auto;font-size:13.5px;line-height:1.65;margin:14px 0}
+.doc-tableau pre .c{color:#94a3b8}
+.doc-tableau pre .k{color:#7dd3fc}
+.doc-tableau pre .s{color:#fca5a5}
+.doc-tableau pre .f{color:#c4b5fd}
+.doc-tableau .figure{background:#fbfdfe;border:1px dashed #cbd5e1;border-radius:14px;padding:18px;margin:20px 0;text-align:center}
+.doc-tableau .figure svg{max-width:100%;height:auto}
+.doc-tableau .figure figcaption{font-size:13px;color:var(--muted);margin-top:10px}
+.doc-tableau .grid{display:grid;gap:14px;margin:16px 0}
+.doc-tableau .g2{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.doc-tableau .g3{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.doc-tableau .card{background:#fbfdfe;border:1px solid var(--line);border-radius:12px;padding:16px}
+.doc-tableau .card h4{margin:0 0 6px;font-size:15px}
+.doc-tableau .card p{font-size:13.5px;color:var(--muted);margin:0}
+.doc-tableau .badge{display:inline-block;background:var(--brand);color:#fff;font-size:11px;padding:2px 9px;border-radius:999px;margin-right:6px;vertical-align:middle}
+.doc-tableau .badge.g{background:var(--green)}
+.doc-tableau .badge.o{background:var(--accent)}
+.doc-tableau .badge.v{background:var(--violet)}
+.doc-tableau .steps{counter-reset:t-st;list-style:none;padding:0}
+.doc-tableau .steps li{counter-increment:t-st;position:relative;padding-left:42px;margin:12px 0}
+.doc-tableau .steps li:before{content:counter(t-st);position:absolute;left:0;top:0;width:28px;height:28px;background:var(--brand);color:#fff;border-radius:50%;text-align:center;line-height:28px;font-size:13px;font-weight:700}
+.doc-tableau .toc-inline{background:#f1f7f9;border-radius:12px;padding:14px 18px;font-size:14px;columns:2;column-gap:24px}
+.doc-tableau .toc-inline a{display:block;padding:2px 0;break-inside:avoid}
+.doc-tableau footer{text-align:center;color:var(--muted);font-size:13px;padding:30px 20px 60px}
+.doc-tableau .top{position:fixed;right:22px;bottom:22px;background:var(--brand);color:#fff;border:none;border-radius:50%;width:44px;height:44px;font-size:18px;cursor:pointer;box-shadow:var(--shadow);opacity:.85}
+@media(max-width:860px){.doc-tableau .layout{grid-template-columns:1fr}
+.doc-tableau .sidebar{position:static;max-height:none}
+.doc-tableau section{padding:22px 20px}
+.doc-tableau .toc-inline{columns:1}}
+@media print{.doc-tableau .sidebar,.doc-tableau .top{display:none}
+.doc-tableau .layout{display:block;padding:0}
+.doc-tableau section{box-shadow:none;break-inside:avoid}
+.doc-tableau{background:#fff}}
+
+
+.doc-qlik{
+  --bg:#f7f9f8; --surface:#ffffff; --ink:#16241f; --muted:#5d6b64; --line:#e2e8e5;
+  --brand:#0a8f5b; --brand2:#076b45; --accent:#f59e0b; --teal:#0d9488;
+  --blue:#2563eb; --violet:#7c3aed; --rose:#e11d48; --amber:#d97706;
+  --green:#059669; --codebg:#0b1f18; --codeink:#e2e8f0;
+  --shadow:0 8px 30px rgba(10,80,50,.08); --radius:16px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+.doc-qlik{margin:0;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);line-height:1.85;font-size:16px}
+.doc-qlik a{color:var(--brand2);text-decoration:none}
+.doc-qlik a:hover{text-decoration:underline}
+.doc-qlik code,.doc-qlik pre{font-family:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace}
+.doc-qlik .hero{background:linear-gradient(135deg,#063d2b 0%,#0a7a4d 50%,#14a06a 100%);color:#fff;padding:64px 24px 56px;position:relative;overflow:hidden}
+.doc-qlik .hero:after{content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;background:rgba(255,255,255,.06)}
+.doc-qlik .hero-inner{max-width:1180px;margin:0 auto;position:relative;z-index:1}
+.doc-qlik .eyebrow{display:inline-block;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);padding:6px 14px;border-radius:999px;font-size:13px;letter-spacing:.08em;margin-bottom:18px}
+.doc-qlik .hero h1{font-size:clamp(32px,5vw,54px);margin:0 0 14px;line-height:1.2;font-weight:800}
+.doc-qlik .hero p{font-size:clamp(16px,2vw,20px);max-width:820px;margin:0 0 24px;color:#d5f2e3}
+.doc-qlik .hero-meta{display:flex;flex-wrap:wrap;gap:10px}
+.doc-qlik .hero-meta span{background:rgba(255,255,255,.12);padding:7px 14px;border-radius:8px;font-size:13px}
+.doc-qlik .layout{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:250px minmax(0,1fr);gap:36px;padding:34px 24px 80px}
+.doc-qlik .sidebar{position:sticky;top:20px;align-self:start;max-height:calc(100vh - 40px);overflow:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+.doc-qlik .sidebar h3{font-size:13px;letter-spacing:.1em;color:var(--muted);margin:0 0 12px;text-transform:uppercase}
+.doc-qlik .sidebar ol{list-style:none;margin:0;padding:0;counter-reset:q-sec}
+.doc-qlik .sidebar li{counter-increment:q-sec;margin:2px 0}
+.doc-qlik .sidebar li a{display:block;padding:7px 10px;border-radius:8px;font-size:13.5px;color:var(--ink)}
+.doc-qlik .sidebar li a:before{content:counter(q-sec) ". ";color:var(--brand);font-weight:700}
+.doc-qlik .sidebar li a:hover{background:#eef8f2;text-decoration:none}
+.doc-qlik main{min-width:0}
+.doc-qlik section{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:30px 32px;margin-bottom:24px;box-shadow:var(--shadow);scroll-margin-top:20px}
+.doc-qlik section>h2{font-size:26px;margin:0 0 6px;color:var(--brand2);line-height:1.35}
+.doc-qlik section>h2 .num{display:inline-block;background:var(--brand);color:#fff;font-size:14px;width:30px;height:30px;line-height:30px;text-align:center;border-radius:8px;margin-right:10px;vertical-align:3px}
+.doc-qlik .lead{color:var(--muted);margin:0 0 22px;font-size:15px}
+.doc-qlik h3{font-size:19px;margin:28px 0 10px;color:var(--ink);border-left:4px solid var(--accent);padding-left:12px}
+.doc-qlik h4{font-size:16px;margin:20px 0 8px;color:var(--brand2)}
+.doc-qlik p{margin:10px 0}
+.doc-qlik ul,.doc-qlik ol{margin:10px 0;padding-left:24px}
+.doc-qlik li{margin:5px 0}
+.doc-qlik strong{color:#063d2b}
+.doc-qlik .en{font-family:"SFMono-Regular",Consolas,monospace;background:#eef8f2;color:#076b45;padding:1px 6px;border-radius:5px;font-size:.9em;border:1px solid #d4eadb}
+.doc-qlik .kbd{font-family:Consolas,monospace;background:#edf1f6;border:1px solid #cbd5e1;border-bottom-width:2px;padding:1px 7px;border-radius:5px;font-size:13px}
+.doc-qlik .table-wrap{overflow-x:auto;margin:16px 0}
+.doc-qlik table{border-collapse:collapse;width:100%;font-size:14px}
+.doc-qlik th,.doc-qlik td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+.doc-qlik th{background:#f1f8f4;color:#063d2b;font-weight:700}
+.doc-qlik tbody tr:nth-child(even){background:#fafdfb}
+.doc-qlik .callout{border-radius:12px;padding:16px 18px;margin:18px 0;border-left:5px solid;font-size:14.5px}
+.doc-qlik .callout .t{font-weight:800;display:block;margin-bottom:4px}
+.doc-qlik .callout.tip{background:#eefaf6;border-color:var(--green)}
+.doc-qlik .callout.note{background:#eef4ff;border-color:var(--blue)}
+.doc-qlik .callout.warn{background:#fff6ec;border-color:var(--amber)}
+.doc-qlik .callout.bridge{background:#f5f0ff;border-color:var(--violet)}
+.doc-qlik .callout.bridge .t{color:#5b21b6}
+.doc-qlik pre{background:var(--codebg);color:var(--codeink);padding:18px;border-radius:12px;overflow:auto;font-size:13.5px;line-height:1.65;margin:14px 0}
+.doc-qlik pre .c{color:#6ee7b7}
+.doc-qlik pre .k{color:#7dd3fc}
+.doc-qlik pre .s{color:#fca5a5}
+.doc-qlik pre .f{color:#c4b5fd}
+.doc-qlik .figure{background:#fbfdfc;border:1px dashed #cbd5e1;border-radius:14px;padding:18px;margin:20px 0;text-align:center}
+.doc-qlik .figure svg{max-width:100%;height:auto}
+.doc-qlik .figure figcaption{font-size:13px;color:var(--muted);margin-top:10px}
+.doc-qlik .grid{display:grid;gap:14px;margin:16px 0}
+.doc-qlik .g2{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.doc-qlik .g3{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.doc-qlik .card{background:#fbfdfc;border:1px solid var(--line);border-radius:12px;padding:16px}
+.doc-qlik .card h4{margin:0 0 6px;font-size:15px}
+.doc-qlik .card p{font-size:13.5px;color:var(--muted);margin:0}
+.doc-qlik .badge{display:inline-block;background:var(--brand);color:#fff;font-size:11px;padding:2px 9px;border-radius:999px;margin-right:6px;vertical-align:middle}
+.doc-qlik .badge.g{background:var(--green)}
+.doc-qlik .badge.o{background:var(--accent)}
+.doc-qlik .badge.v{background:var(--violet)}
+.doc-qlik .steps{counter-reset:q-st;list-style:none;padding:0}
+.doc-qlik .steps li{counter-increment:q-st;position:relative;padding-left:42px;margin:12px 0}
+.doc-qlik .steps li:before{content:counter(q-st);position:absolute;left:0;top:0;width:28px;height:28px;background:var(--brand);color:#fff;border-radius:50%;text-align:center;line-height:28px;font-size:13px;font-weight:700}
+.doc-qlik .toc-inline{background:#f1f8f4;border-radius:12px;padding:14px 18px;font-size:14px;columns:2;column-gap:24px}
+.doc-qlik .toc-inline a{display:block;padding:2px 0;break-inside:avoid}
+.doc-qlik footer{text-align:center;color:var(--muted);font-size:13px;padding:30px 20px 60px}
+.doc-qlik .top{position:fixed;right:22px;bottom:22px;background:var(--brand);color:#fff;border:none;border-radius:50%;width:44px;height:44px;font-size:18px;cursor:pointer;box-shadow:var(--shadow);opacity:.85}
+@media(max-width:860px){.doc-qlik .layout{grid-template-columns:1fr}
+.doc-qlik .sidebar{position:static;max-height:none}
+.doc-qlik section{padding:22px 20px}
+.doc-qlik .toc-inline{columns:1}}
+@media print{.doc-qlik .sidebar,.doc-qlik .top{display:none}
+.doc-qlik .layout{display:block;padding:0}
+.doc-qlik section{box-shadow:none;break-inside:avoid}
+.doc-qlik{background:#fff}}
+
+
+.doc-playbook{
+  --bg:#fbf9f5; --surface:#fff; --ink:#1f2733; --muted:#64748b; --line:#e7e2d8;
+  --brand:#b45309; --brand2:#92400e; --accent:#0f766e; --amber:#d97706;
+  --blue:#2563eb; --violet:#7c3aed; --rose:#e11d48; --green:#059669;
+  --codebg:#1c1917; --codeink:#f5f5f4;
+  --shadow:0 8px 30px rgba(120,80,20,.08); --radius:16px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+.doc-playbook{margin:0;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);line-height:1.85;font-size:16px}
+.doc-playbook a{color:var(--brand2);text-decoration:none}
+.doc-playbook a:hover{text-decoration:underline}
+.doc-playbook code,.doc-playbook pre{font-family:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace}
+.doc-playbook .hero{background:linear-gradient(135deg,#1c1917 0%,#78350f 55%,#b45309 100%);color:#fff;padding:64px 24px 56px;position:relative;overflow:hidden}
+.doc-playbook .hero:after{content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;background:rgba(255,255,255,.06)}
+.doc-playbook .hero-inner{max-width:1180px;margin:0 auto;position:relative;z-index:1}
+.doc-playbook .eyebrow{display:inline-block;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);padding:6px 14px;border-radius:999px;font-size:13px;letter-spacing:.08em;margin-bottom:18px}
+.doc-playbook .hero h1{font-size:clamp(30px,5vw,52px);margin:0 0 14px;line-height:1.2;font-weight:800}
+.doc-playbook .hero p{font-size:clamp(16px,2vw,19px);max-width:840px;margin:0 0 24px;color:#fde9cf}
+.doc-playbook .hero-meta{display:flex;flex-wrap:wrap;gap:10px}
+.doc-playbook .hero-meta span{background:rgba(255,255,255,.12);padding:7px 14px;border-radius:8px;font-size:13px}
+.doc-playbook .layout{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:250px minmax(0,1fr);gap:36px;padding:34px 24px 80px}
+.doc-playbook .sidebar{position:sticky;top:20px;align-self:start;max-height:calc(100vh - 40px);overflow:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+.doc-playbook .sidebar h3{font-size:13px;letter-spacing:.1em;color:var(--muted);margin:0 0 12px;text-transform:uppercase}
+.doc-playbook .sidebar ol{list-style:none;margin:0;padding:0;counter-reset:p-sec}
+.doc-playbook .sidebar li{counter-increment:p-sec;margin:2px 0}
+.doc-playbook .sidebar li a{display:block;padding:7px 10px;border-radius:8px;font-size:13.5px;color:var(--ink)}
+.doc-playbook .sidebar li a:before{content:counter(p-sec) ". ";color:var(--brand);font-weight:700}
+.doc-playbook .sidebar li a:hover{background:#fdf3e5;text-decoration:none}
+.doc-playbook main{min-width:0}
+.doc-playbook section{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:30px 32px;margin-bottom:24px;box-shadow:var(--shadow);scroll-margin-top:20px}
+.doc-playbook section>h2{font-size:25px;margin:0 0 6px;color:var(--brand2);line-height:1.35}
+.doc-playbook section>h2 .num{display:inline-block;background:var(--brand);color:#fff;font-size:14px;width:30px;height:30px;line-height:30px;text-align:center;border-radius:8px;margin-right:10px;vertical-align:3px}
+.doc-playbook .lead{color:var(--muted);margin:0 0 22px;font-size:15px}
+.doc-playbook h3{font-size:19px;margin:28px 0 10px;color:var(--ink);border-left:4px solid var(--amber);padding-left:12px}
+.doc-playbook h4{font-size:16px;margin:20px 0 8px;color:var(--brand2)}
+.doc-playbook p{margin:10px 0}
+.doc-playbook ul,.doc-playbook ol{margin:10px 0;padding-left:24px}
+.doc-playbook li{margin:5px 0}
+.doc-playbook strong{color:#78350f}
+.doc-playbook .en{font-family:"SFMono-Regular",Consolas,monospace;background:#fdf3e5;color:#92400e;padding:1px 6px;border-radius:5px;font-size:.9em;border:1px solid #f5dfbd}
+.doc-playbook .kbd{font-family:Consolas,monospace;background:#f1f5f9;border:1px solid #cbd5e1;border-bottom-width:2px;padding:1px 7px;border-radius:5px;font-size:13px;color:#1f2937}
+.doc-playbook .table-wrap{overflow-x:auto;margin:16px 0}
+.doc-playbook table{border-collapse:collapse;width:100%;font-size:14px}
+.doc-playbook th,.doc-playbook td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+.doc-playbook th{background:#fdf3e5;color:#78350f;font-weight:700}
+.doc-playbook tbody tr:nth-child(even){background:#fffdf9}
+.doc-playbook .callout{border-radius:12px;padding:16px 18px;margin:18px 0;border-left:5px solid;font-size:14.5px}
+.doc-playbook .callout .t{font-weight:800;display:block;margin-bottom:4px}
+.doc-playbook .callout.tip{background:#eefaf6;border-color:var(--green)}
+.doc-playbook .callout.note{background:#eef4ff;border-color:var(--blue)}
+.doc-playbook .callout.warn{background:#fff6ec;border-color:var(--amber)}
+.doc-playbook .callout.bridge{background:#f5f0ff;border-color:var(--violet)}
+.doc-playbook .callout.bridge .t{color:#5b21b6}
+.doc-playbook pre{background:var(--codebg);color:var(--codeink);padding:18px;border-radius:12px;overflow:auto;font-size:13.5px;line-height:1.65;margin:14px 0}
+.doc-playbook pre .c{color:#a8a29e}
+.doc-playbook pre .k{color:#7dd3fc}
+.doc-playbook pre .s{color:#fca5a5}
+.doc-playbook pre .f{color:#c4b5fd}
+.doc-playbook .figure{background:#fffdf9;border:1px dashed #d6cdbc;border-radius:14px;padding:18px;margin:20px 0;text-align:center}
+.doc-playbook .figure svg{max-width:100%;height:auto}
+.doc-playbook .figure figcaption{font-size:13px;color:var(--muted);margin-top:10px}
+.doc-playbook .grid{display:grid;gap:14px;margin:16px 0}
+.doc-playbook .g2{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.doc-playbook .g3{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.doc-playbook .card{background:#fffdf9;border:1px solid var(--line);border-radius:12px;padding:16px}
+.doc-playbook .card h4{margin:0 0 6px;font-size:15px}
+.doc-playbook .card p{font-size:13.5px;color:var(--muted);margin:0}
+.doc-playbook .badge{display:inline-block;background:var(--brand);color:#fff;font-size:11px;padding:2px 9px;border-radius:999px;margin-right:6px;vertical-align:middle}
+.doc-playbook .badge.g{background:var(--green)}
+.doc-playbook .badge.o{background:var(--amber)}
+.doc-playbook .badge.v{background:var(--violet)}
+.doc-playbook .badge.b{background:var(--blue)}
+.doc-playbook .steps{counter-reset:p-st;list-style:none;padding:0}
+.doc-playbook .steps li{counter-increment:p-st;position:relative;padding-left:42px;margin:12px 0}
+.doc-playbook .steps li:before{content:counter(p-st);position:absolute;left:0;top:0;width:28px;height:28px;background:var(--brand);color:#fff;border-radius:50%;text-align:center;line-height:28px;font-size:13px;font-weight:700}
+.doc-playbook .check{list-style:none;padding-left:0}
+.doc-playbook .check li{position:relative;padding-left:34px;margin:8px 0}
+.doc-playbook .check li:before{content:"☐";position:absolute;left:4px;top:0;color:var(--brand);font-size:18px;font-weight:bold}
+.doc-playbook footer{text-align:center;color:var(--muted);font-size:13px;padding:30px 20px 60px}
+.doc-playbook .top{position:fixed;right:22px;bottom:22px;background:var(--brand);color:#fff;border:none;border-radius:50%;width:44px;height:44px;font-size:18px;cursor:pointer;box-shadow:var(--shadow);opacity:.85}
+@media(max-width:860px){.doc-playbook .layout{grid-template-columns:1fr}
+.doc-playbook .sidebar{position:static;max-height:none}
+.doc-playbook section{padding:22px 20px}}
+@media print{.doc-playbook .sidebar,.doc-playbook .top{display:none}
+.doc-playbook .layout{display:block;padding:0}
+.doc-playbook section{box-shadow:none;break-inside:avoid}
+.doc-playbook{background:#fff}}
+
+
+
+.doc-tableau .hero,.doc-qlik .hero,.doc-playbook .hero{padding:36px 28px 30px}
+.doc-tableau .hero h1,.doc-qlik .hero h1,.doc-playbook .hero h1{font-size:clamp(25px,2.6vw,34px)}
+.doc-tableau .hero p,.doc-qlik .hero p,.doc-playbook .hero p{font-size:15px}
+
+</style>
+</head>
+<body>
+<header class="mega-hero">
+  <div class="mega-inner">
+    <h1>Tableau &amp; Qlik 三合一實戰套裝</h1>
+    <p>三份文件合而為一：<strong>先用分頁切換</strong>——建議先讀「上手路線圖」，卡關時再查 Tableau / Qlik 教學大全。左側目錄會跟著分頁切換，可直達該份文件的每一章。</p>
+    <nav class="doc-tabs" role="tablist" aria-label="切換文件">
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-doc="playbook">📙 BI 上手路線圖</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-doc="tableau">📘 Tableau 教學大全</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-doc="qlik">📗 Qlik 教學大全</button>
+    </nav>
+  </div>
+</header>
+<div class="mega-layout">
+<nav class="mega-sidebar"><div class="grp" data-doc="tableau"><h3><a href="#doc-tableau">📘 Tableau 教學大全</a></h3><ol>
+    <li><a href="#t-s1">Tableau 生態系全景</a></li>
+    <li><a href="#t-s2">安裝、授權與介面導覽</a></li>
+    <li><a href="#t-s3">資料連接與資料模型</a></li>
+    <li><a href="#t-s4">Tableau Prep（對應 Power Query）</a></li>
+    <li><a href="#t-s5">檢視基礎：Shelves / Marks / Show Me</a></li>
+    <li><a href="#t-s6">圖表大全與選圖指南</a></li>
+    <li><a href="#t-s7">計算大全：Functions / LOD</a></li>
+    <li><a href="#t-s8">表計算 Table Calculations</a></li>
+    <li><a href="#t-s9">參數、集合、群組、階層</a></li>
+    <li><a href="#t-s10">分析功能：趨勢/預測/群集</a></li>
+    <li><a href="#t-s11">篩選與互動 Filter / Action</a></li>
+    <li><a href="#t-s12">地圖與空間分析</a></li>
+    <li><a href="#t-s13">儀表板與故事設計</a></li>
+    <li><a href="#t-s14">進階技巧與疑難排序</a></li>
+    <li><a href="#t-s15">發布、協作與治理</a></li>
+    <li><a href="#t-s16">效能優化效能調校</a></li>
+    <li><a href="#t-s17">AI：Tableau Agent / Pulse</a></li>
+    <li><a href="#t-s18">Excel/PQ/PP 對照表 & 學習路線</a></li>
+  </ol></div>
+<div class="grp" data-doc="qlik"><h3><a href="#doc-qlik">📗 Qlik 教學大全</a></h3><ol>
+    <li><a href="#q-s1">Qlik 生態系全景</a></li>
+    <li><a href="#q-s2">安裝、授權與介面導覽</a></li>
+    <li><a href="#q-s3">Associative 關聯式模型（核心）</a></li>
+    <li><a href="#q-s4">Load Script（對應 Power Query）</a></li>
+    <li><a href="#q-s5">資料模型設計最佳實踐</a></li>
+    <li><a href="#q-s6">工作表與視覺化大全</a></li>
+    <li><a href="#q-s7">Set Analysis 深度解析</a></li>
+    <li><a href="#q-s8">Aggr 與巢狀聚合</a></li>
+    <li><a href="#q-s9">Range 函數與 Variables</a></li>
+    <li><a href="#q-s10">選擇、Bookmark 與探索</a></li>
+    <li><a href="#q-s11">Sheet / Story / 互動設計</a></li>
+    <li><a href="#q-s12">Section Access 資料安全</a></li>
+    <li><a href="#q-s13">發布、Hub 與協作</a></li>
+    <li><a href="#q-s14">進階技巧與疑難排序</a></li>
+    <li><a href="#q-s15">效能優化與增量載入</a></li>
+    <li><a href="#q-s16">Qlik 周邊產品地圖</a></li>
+    <li><a href="#q-s17">AI：Insight Advisor / Answers</a></li>
+    <li><a href="#q-s18">Excel/PQ/PP/DAX 對照表 & 學習路線</a></li>
+  </ol></div>
+<div class="grp" data-doc="playbook"><h3><a href="#doc-playbook">📙 BI 實戰上手路線圖</a></h3><ol>
+    <li><a href="#p-s0">起跑點：你已經會 70%</a></li>
+    <li><a href="#p-s1">上任第一天：先別學功能</a></li>
+    <li><a href="#p-s2">四週作戰計畫（路線圖）</a></li>
+    <li><a href="#p-s3">第一週 Day-by-Day 腳本</a></li>
+    <li><a href="#p-s4">最強捷徑：逆向工程舊報表</a></li>
+    <li><a href="#p-s5">計算關卡速成：LOD ↔ Set</a></li>
+    <li><a href="#p-s6">Cheat Sheet A：快捷鍵</a></li>
+    <li><a href="#p-s7">Cheat Sheet B：函數翻譯機</a></li>
+    <li><a href="#p-s8">Cheat Sheet C：任務→功能</a></li>
+    <li><a href="#p-s9">急救表 + 術語詞典</a></li>
+    <li><a href="#p-s10">30 / 60 / 90 天目標</a></li>
+  </ol></div></nav>
+<div class="mega-main">
+<article class="doc-tableau" id="doc-tableau" data-doc="tableau">
+<header class="hero"><div class="hero-inner">
+  <div class="hero-inner">
+    <span class="eyebrow">DEEP RESEARCH · 繁體中文 + English Professional Terms</span>
+    <h1>Tableau 教學大全</h1>
+    <p>從資料連接、Tableau Prep 清理、計算（LOD / Table Calculation）、視覺化、儀表板互動，到 Server / Cloud 治理、效能調校與 AI（Tableau Agent / Pulse）。以你已熟悉的 <strong>Excel、Power Query、Power Pivot / DAX</strong> 作為對照橋梁，完整覆蓋每一個功能與細節。</p>
+    <div class="hero-meta"><span>📊 適用版本：Tableau Desktop / Cloud / Server 2025.x</span><span>🧭 章節：18</span><span>💡 含 SVG 示意圖 & 實作範例</span><span>🈶 繁中 + English</span></div>
+  </div>
+</div></header>
+<div class="doc-desc">18 章完整功能覆蓋：生態系、Prep、計算與 LOD、表計算、互動、儀表板、Server/Cloud 治理、效能與 AI。</div>
+<main>
+
+<section id="t-s1">
+  <h2><span class="num">1</span>Tableau 生態系全景 <span class="en">Tableau Ecosystem</span></h2>
+  <p class="lead">Tableau 是 Salesforce 旗下的視覺分析平台。先建立全局地圖，你才知道每一個工具在流程中的位置。</p>
+
+  <div class="figure">
+    <svg viewBox="0 0 900 380" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Tableau 生態系流程圖">
+      <defs><marker id="t-ar" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon points="0 0,10 3.5,0 7" fill="#1f7a8c"/></marker></defs>
+      <rect x="10" y="20" width="170" height="70" rx="12" fill="#eef4ff" stroke="#2563eb"/><text x="95" y="48" text-anchor="middle" font-size="14" font-weight="bold" fill="#1e40af">Data Sources</text><text x="95" y="68" text-anchor="middle" font-size="11" fill="#475569">Excel · SQL · SaaS · Files</text>
+      <rect x="230" y="20" width="180" height="70" rx="12" fill="#f5f0ff" stroke="#7c3aed"/><text x="320" y="48" text-anchor="middle" font-size="14" font-weight="bold" fill="#5b21b6">Tableau Prep</text><text x="320" y="68" text-anchor="middle" font-size="11" fill="#475569">Clean · Shape · Union · Join</text>
+      <rect x="460" y="20" width="190" height="70" rx="12" fill="#eefaf6" stroke="#059669"/><text x="555" y="48" text-anchor="middle" font-size="14" font-weight="bold" fill="#065f46">Tableau Desktop</text><text x="555" y="68" text-anchor="middle" font-size="11" fill="#475569">Author · Analyze · Visualize</text>
+      <rect x="700" y="20" width="180" height="70" rx="12" fill="#fff6ec" stroke="#d97706"/><text x="790" y="48" text-anchor="middle" font-size="14" font-weight="bold" fill="#92400e">Server / Cloud</text><text x="790" y="68" text-anchor="middle" font-size="11" fill="#475569">Publish · Share · Govern</text>
+      <line x1="180" y1="55" x2="228" y2="55" stroke="#1f7a8c" stroke-width="2" marker-end="url(#t-ar)"/>
+      <line x1="410" y1="55" x2="458" y2="55" stroke="#1f7a8c" stroke-width="2" marker-end="url(#t-ar)"/>
+      <line x1="650" y1="55" x2="698" y2="55" stroke="#1f7a8c" stroke-width="2" marker-end="url(#t-ar)"/>
+      <rect x="230" y="150" width="180" height="60" rx="10" fill="#f8fafc" stroke="#94a3b8"/><text x="320" y="176" text-anchor="middle" font-size="13" font-weight="bold">Extract (.hyper)</text><text x="320" y="194" text-anchor="middle" font-size="11" fill="#64748b">高效能快取 / 離線</text>
+      <rect x="460" y="150" width="190" height="60" rx="10" fill="#f8fafc" stroke="#94a3b8"/><text x="555" y="176" text-anchor="middle" font-size="13" font-weight="bold">Workbook (.twb/.twbx)</text><text x="555" y="194" text-anchor="middle" font-size="11" fill="#64748b">檢視 · 儀表板 · 故事</text>
+      <rect x="700" y="150" width="180" height="60" rx="10" fill="#f8fafc" stroke="#94a3b8"/><text x="790" y="176" text-anchor="middle" font-size="13" font-weight="bold">Consumers</text><text x="790" y="194" text-anchor="middle" font-size="11" fill="#64748b">Reader · Mobile · Browser</text>
+      <rect x="60" y="270" width="200" height="60" rx="10" fill="#fff" stroke="#e11d48"/><text x="160" y="296" text-anchor="middle" font-size="13" font-weight="bold" fill="#9f1239">Tableau Public</text><text x="160" y="314" text-anchor="middle" font-size="11" fill="#64748b">免費 · 公開 · 學習展示</text>
+      <rect x="330" y="270" width="200" height="60" rx="10" fill="#fff" stroke="#0ea5a4"/><text x="430" y="296" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f766e">Prep Builder / Web Prep</text><text x="430" y="314" text-anchor="middle" font-size="11" fill="#64748b">ETL 流程 Flow</text>
+      <rect x="600" y="270" width="240" height="60" rx="10" fill="#fff" stroke="#7c3aed"/><text x="720" y="296" text-anchor="middle" font-size="13" font-weight="bold" fill="#5b21b6">Tableau Agent / Pulse</text><text x="720" y="314" text-anchor="middle" font-size="11" fill="#64748b">生成式 AI · 自然語言問答</text>
+      <text x="450" y="365" text-anchor="middle" font-size="12" fill="#94a3b8">圖 1.1　Tableau 資料流與產品地圖</text>
+    </svg>
+    <figcaption>資料由左至右流動；Prep 可選（也可直接在 Desktop 連資料）；最終发布到 Server/Cloud 供 Reader 消費。</figcaption>
+  </div>
+
+  <div class="grid g3">
+    <div class="card"><h4>🖥️ Desktop</h4><p>authoring 主力。建立 worksheet、dashboard、story、calculation，輸出 .twb / .twbx。</p></div>
+    <div class="card"><h4>🧹 Prep Builder</h4><p>視覺化 ETL（對應 Power Query）。輸出 .hyper 或 .tds，排程由 Server/Cloud 執行。</p></div>
+    <div class="card"><h4>☁️ Cloud / Server</h4><p>发布、權限、排程重新整理、訂閱、警示、Catalog 血緣（lineage）。</p></div>
+    <div class="card"><h4>📱 Reader / Mobile</h4><p>免授權消費端，可查看、篩選、 Comment、商行銷；Mobile 針對觸控版型設計。</p></div>
+    <div class="card"><h4>🌐 Public</h4><p>免費但資料公開。適合作品集；不能連私有的 Server 資料源。</p></div>
+    <div class="card"><h4>🤖 Agent / Pulse</h4><p>2025 起的生成式 AI：對話建立視圖、摘要見解、指標追蹤（metric insights）。</p></div>
+  </div>
+
+  <div class="callout bridge"><span class="t">🔗 與你熟悉的 Excel 世界對照</span>
+    Tableau Desktop ≈ <strong>Power BI Desktop 的報表畫布 + DAX 計算</strong>；Tableau Prep ≈ <strong>Power Query Editor</strong>；Tableau Server/Cloud ≈ <strong>Power BI Service + SharePoint 權限</strong>；.hyper 擷取 ≈ <strong>Power Pivot 的 VertiPaq 快取</strong>（都是欄式壓縮、記憶體內分析引擎）。
+  </div>
+</section>
+
+<section id="t-s2">
+  <h2><span class="num">2</span>安裝、授權與介面導覽 <span class="en">Workspace & UI</span></h2>
+  <p class="lead">Tableau Desktop 有 Personal / Professional / Enterprise 三種授權；功能差異主要在可連接的資料源數量與发布目標。</p>
+
+  <h3>2.1 版本與授權（License）</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th>版本</th><th>可連資料源</th><th>发布目標</th><th>適用情境</th></tr></thead>
+    <tbody>
+      <tr><td>Personal</td><td>檔案類（Excel/CSV/Text）、Google Sheets</td><td>Tableau Public</td><td>個人學習、公開作品</td></tr>
+      <tr><td>Professional</td><td>檔案 + 關係資料庫、ODBC</td><td>Public / Server / Cloud</td><td>一般分析師</td></tr>
+      <tr><td>Enterprise</td><td>全部，含 Big Data / SAP HANA 等</td><td>全部 + 企業治理功能</td><td>企業級部署</td></tr>
+      <tr><td>Tableau+ (2025)</td><td>雲端訂閱，含 AI / Data 360 整合</td><td>Cloud</td><td>需要 Tableau Agent 等 AI 功能</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>2.2 啟動後的四大區域</h3>
+  <ol class="steps">
+    <li><strong>Data pane（資料窗格）</strong>：左側。維度 <span class="en">Dimensions</span> 與度量 <span class="en">Measures</span> 分層；可在這裡建立 <span class="en">Calculated Field / Set / Group / Hierarchy / Parameter</span>。</li>
+    <li><strong>Shelves（架子）</strong>：上方 <span class="en">Columns / Rows</span>，左側 <span class="en">Filters / Pages</span>。把欄位拖進架子即形成 <span class="en">Viz</span>。</li>
+    <li><strong>Marks card（標記卡）</strong>：控制 <span class="en">Color / Size / Label / Detail / Tooltip / Shape / Text / Angle / Opacity / Path</span>。是所有視覺編碼的核心。</li>
+    <li><strong>Analytics pane（分析窗格）</strong>：拖曳 <span class="en">Reference Line / Trend Line / Forecast / Cluster / Box Plot / Average Line</span> 到圖上。</li>
+  </ol>
+
+  <div class="figure">
+    <svg viewBox="0 0 880 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Tableau Desktop 介面示意">
+      <rect x="10" y="10" width="860" height="310" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+      <rect x="10" y="10" width="860" height="36" rx="12" fill="#0e5a6b"/><text x="30" y="33" font-size="13" fill="#fff">File　Data　Worksheet　Dashboard　Story　Analysis　Map　Format　Server　Window　Help</text>
+      <rect x="20" y="58" width="180" height="250" rx="8" fill="#fff" stroke="#94a3b8"/><text x="30" y="80" font-size="12" font-weight="bold" fill="#0e5a6b">Data pane</text>
+      <text x="34" y="104" font-size="11" fill="#64748b">▾ Dimensions</text><text x="44" y="124" font-size="11">Category · Region · Order Date</text>
+      <text x="34" y="150" font-size="11" fill="#64748b">▾ Measures</text><text x="44" y="170" font-size="11">Sales · Profit · Quantity</text>
+      <text x="34" y="196" font-size="11" fill="#7c3aed">▾ Calculations</text><text x="44" y="216" font-size="11">Profit Ratio</text>
+      <rect x="212" y="58" width="646" height="46" rx="8" fill="#eef4ff" stroke="#2563eb"/><text x="224" y="86" font-size="12">Columns: [Region]　　Rows: [SUM(Sales)]</text>
+      <rect x="212" y="112" width="480" height="196" rx="8" fill="#fff" stroke="#94a3b8"/><text x="452" y="210" text-anchor="middle" font-size="13" fill="#94a3b8">Viz 畫布（Worksheets / Dashboards）</text>
+      <rect x="700" y="112" width="158" height="196" rx="8" fill="#f5f0ff" stroke="#7c3aed"/><text x="712" y="134" font-size="12" font-weight="bold" fill="#5b21b6">Marks card</text>
+      <text x="718" y="158" font-size="11">Color　Size　Label</text><text x="718" y="178" font-size="11">Detail　Tooltip　Shape</text><text x="718" y="198" font-size="11">Text　Angle　Path</text>
+      <rect x="212" y="316" width="646" height="0"/><text x="860" y="306" text-anchor="end" font-size="11" fill="#94a3b8">圖 2.1　Tableau Desktop 工作區配置</text>
+    </svg>
+    <figcaption>拖曳動作為 Tableau 核心操作：欄位 → Shelf → Viz；Marks card 負責English所見的編碼。</figcaption>
+  </div>
+
+  <h3>2.3 四种檔案類型</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th>副檔名</th><th>內容</th><th>何時使用</th></tr></thead>
+    <tbody>
+      <tr><td><span class="en">.twb</span></td><td>Workbook：僅定義（計算、版面、連線資訊），不含資料</td><td>資料源連線穩定、資料量大</td></tr>
+      <tr><td><span class="en">.twbx</span></td><td>Packaged Workbook：含資料擷取 / 檔案資料</td><td>分享給別人一次打開就能看</td></tr>
+      <tr><td><span class="en">.tds</span> / <span class="en">.tdsx</span></td><td>Data Source（封裝 / 未封裝）</td><td>重複使用同一資料源定義</td></tr>
+      <tr><td><span class="en">.hyper</span></td><td>Extract 資料檔（欄式儲存）</td><td>高效能分析、離線</td></tr>
+      <tr><td><span class="en">.tfl</span></td><td>Tableau Prep Flow</td><td>重複執行的清理流程</td></tr>
+    </tbody>
+  </table></div>
+  <div class="callout tip"><span class="t">💡 實務建議</span>用 <span class="kbd">Data → Export Data Source</span> 把常用連線存成 <span class="en">.tds</span>；团队共用時搭配 Server 的 <strong>Published Data Source</strong>，計算欄位改一次全部報告同步。</div>
+</section>
+
+<section id="t-s3">
+  <h2><span class="num">3</span>資料連接與資料模型 <span class="en">Data Connection & Data Model</span></h2>
+  <p class="lead">這是 Tableau 與 Power Pivot 差異最大的地方：Tableau 用 <strong>Relationship（邏輯關係）</strong> 為主，而不是先 Join 成一張大表。</p>
+
+  <h3>3.1 兩大連線模式</h3>
+  <div class="grid g2">
+    <div class="card"><h4>🔴 Live Connection</h4><p>查詢直接下到資料庫（產生 SQL）。資料永遠最新，但受限資料庫效能與網路。<br><strong>對應：</strong>Excel 外部連線 / Power Query DirectQuery。</p></div>
+    <div class="card"><h4>🔵 Extract（.hyper）</h4><p>把資料複製到本機欄式引擎，速度快、可離線、可做 Extract 層級計算。<br><strong>對應：</strong>Power Pivot 匯入模式（VertiPaq）。</p></div>
+  </div>
+
+  <h3>3.2 Relationship vs Join（最重要的觀念）</h3>
+  <p>在 Data Source 畫面中，_tableau_ 以「餅乾拼圖」(noodles) 連接邏輯表。這類似 Power Pivot 的 <span class="en">Relationship</span>，但 Tableau 的 Relationship 是 <strong>flexible / polymorphic</strong>：查詢時才按目前視圖用到的欄位自動決定Join粒度，避免重複計算。</p>
+
+  <div class="figure">
+    <svg viewBox="0 0 880 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Relationship 與 Join 比較">
+      <text x="220" y="30" text-anchor="middle" font-size="15" font-weight="bold" fill="#0e5a6b">Relationship（Tableau 邏輯層）</text>
+      <rect x="90" y="60" width="140" height="80" rx="10" fill="#eef4ff" stroke="#2563eb"/><text x="160" y="90" text-anchor="middle" font-size="12" font-weight="bold">Orders</text><text x="160" y="112" text-anchor="middle" font-size="10" fill="#475569">OrderID · Sales</text>
+      <rect x="220" y="170" width="140" height="80" rx="10" fill="#eefaf6" stroke="#059669"/><text x="290" y="200" text-anchor="middle" font-size="12" font-weight="bold">Customers</text><text x="290" y="222" text-anchor="middle" font-size="10" fill="#475569">CustID · Name</text>
+      <rect x="360" y="60" width="140" height="80" rx="10" fill="#fff6ec" stroke="#d97706"/><text x="430" y="90" text-anchor="middle" font-size="12" font-weight="bold">Products</text><text x="430" y="112" text-anchor="middle" font-size="10" fill="#475569">ProdID · Category</text>
+      <line x1="230" y1="120" x2="262" y2="178" stroke="#1f7a8c" stroke-width="3" stroke-dasharray="6,4"/>
+      <line x1="230" y1="100" x2="358" y2="100" stroke="#1f7a8c" stroke-width="3" stroke-dasharray="6,4"/>
+      <text x="160" y="270" text-anchor="middle" font-size="11" fill="#64748b">查詢時自動選粒度 ▸ 不會因 Join 放大 Sales</text>
+      <line x1="470" y1="30" x2="470" y2="270" stroke="#cbd5e1" stroke-dasharray="4"/>
+      <text x="660" y="30" text-anchor="middle" font-size="15" font-weight="bold" fill="#b45309">Physical Join（必須小心）</text>
+      <rect x="540" y="60" width="240" height="170" rx="10" fill="#fffaf3" stroke="#d97706"/>
+      <text x="660" y="86" text-anchor="middle" font-size="12" font-weight="bold">Orders ⋈ Customers ⋈ Products</text>
+      <text x="556" y="112" font-size="11">OrderID | Sales | Name | Category</text>
+      <text x="556" y="136" font-size="11">1001 | 100 | Amy | A</text>
+      <text x="556" y="160" font-size="11">1001 | 100 | Amy | B　← 金額被複製！</text>
+      <text x="556" y="190" font-size="11" fill="#b91c1c">SUM(Sales) 可能高估 → 需用 LOD / 去重</text>
+      <text x="660" y="270" text-anchor="middle" font-size="11" fill="#64748b">1 對多 Join 會造成 fan-out（資料膨脹）</text>
+    </svg>
+    <figcaption>圖 3.1　Relationship 延後決定粒度，能避免物理 Join 的資料膨脹問題。</figcaption>
+  </div>
+
+  <div class="callout bridge"><span class="t">🔗 Power Pivot 對照</span>
+    Power Pivot 的 Relationship 是 <strong>一對多、單向篩選</strong>；Tableau Relationship 是 <strong>多對多皆可、雙向、查詢時決定</strong>。若你在 Power Pivot 習慣先做星型模型再寫 DAX，在 Tableau 可以直接丟進多張表讓 Relationship 處理，但 <strong>必要時仍可用 Physical Join（Inner / Left / Right / Full / Cross）</strong> 處理特殊邏輯。
+  </div>
+
+  <h3>3.3 Join 類型速查</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Join</th><th>結果</th><th>常見用途</th></tr></thead>
+    <tbody>
+      <tr><td>Inner</td><td>只保留兩邊都有的 key</td><td>只要有效交易</td></tr>
+      <tr><td>Left</td><td>保留左表全部，右表無值為 NULL</td><td>保留所有訂單，即使沒有產品資料</td></tr>
+      <tr><td>Right / Full Outer</td><td>保留右表 / 兩邊全部</td><td>找孤兒資料（orphan records）</td></tr>
+      <tr><td>Cross</td><td>笛卡兒積</td><td>產生日期矩陣、 sculpting 資料</td></tr>
+    </tbody>
+  </table></div>
+  <p>進階還有 <span class="en">Union</span>（垂直堆叠，比對欄名自動對應）、<span class="en">Wildcard Union</span>（用 <span class="en">*</span> 比對多個檔案，例如 <code>Orders_*.csv</code>）與 <span class="en">Join on Null</span>（NULL 對 NULL 是否配對）。</p>
+
+  <h3>3.4 資料來源頁面進階設定</h3>
+  <ul>
+    <li><strong>Aggregate Visible Fields Only</strong>：Visualization 只載入用到的欄位，提效。等同 Power Query 的「移除其他資料行」。</li>
+    <li><strong>Data Engine</strong>：<span class="en">Extract</span> 可選 <em>Optimize for performance</em>（預先聚合）或 <em>Optimize for flexibility</em>（保留明細）。</li>
+    <li><strong>Custom SQL</strong>：直接寫 SQL 而非拖表（Professional+），可下 <span class="en">WHERE</span> 先減量。</li>
+    <li><strong>Connection Cloning / Published Data Source</strong>：重複使用連線與計算欄位，集中治理。</li>
+  </ul>
+</section>
+<section id="t-s4">
+  <h2><span class="num">4</span>Tableau Prep：視覺化 ETL <span class="en">Data Preparation</span></h2>
+  <p class="lead">Tableau Prep 就是 Tableau 版的 Power Query。差別是：Prep 用「流程圖（Flow）」而不是「套用的步驟（Applied Steps）」來表達轉換。</p>
+
+  <div class="figure">
+    <svg viewBox="0 0 880 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Tableau Prep 流程示意">
+      <defs><marker id="t-ar2" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon points="0 0,10 3.5,0 7" fill="#7c3aed"/></marker></defs>
+      <rect x="20" y="70" width="130" height="70" rx="10" fill="#eef4ff" stroke="#2563eb"/><text x="85" y="98" text-anchor="middle" font-size="12" font-weight="bold">Input</text><text x="85" y="118" text-anchor="middle" font-size="10" fill="#475569">Excel / DB / .hyper</text>
+      <rect x="190" y="70" width="130" height="70" rx="10" fill="#eefaf6" stroke="#059669"/><text x="255" y="98" text-anchor="middle" font-size="12" font-weight="bold">Clean</text><text x="255" y="118" text-anchor="middle" font-size="10" fill="#475569">Replace / Split / Pivot</text>
+      <rect x="360" y="70" width="130" height="70" rx="10" fill="#fff6ec" stroke="#d97706"/><text x="425" y="98" text-anchor="middle" font-size="12" font-weight="bold">Aggregate / Join</text><text x="425" y="118" text-anchor="middle" font-size="10" fill="#475569">Group · Union · Join</text>
+      <rect x="530" y="70" width="130" height="70" rx="10" fill="#f5f0ff" stroke="#7c3aed"/><text x="595" y="98" text-anchor="middle" font-size="12" font-weight="bold">Filter / Calc</text><text x="595" y="118" text-anchor="middle" font-size="10" fill="#475569">計算欄位加入</text>
+      <rect x="700" y="70" width="150" height="70" rx="10" fill="#fff" stroke="#e11d48"/><text x="775" y="98" text-anchor="middle" font-size="12" font-weight="bold">Output</text><text x="775" y="118" text-anchor="middle" font-size="10" fill="#475569">.hyper / .tds / 資料源</text>
+      <line x1="150" y1="105" x2="188" y2="105" stroke="#7c3aed" stroke-width="2" marker-end="url(#t-ar2)"/>
+      <line x1="320" y1="105" x2="358" y2="105" stroke="#7c3aed" stroke-width="2" marker-end="url(#t-ar2)"/>
+      <line x1="490" y1="105" x2="528" y2="105" stroke="#7c3aed" stroke-width="2" marker-end="url(#t-ar2)"/>
+      <line x1="660" y1="105" x2="698" y2="105" stroke="#7c3aed" stroke-width="2" marker-end="url(#t-ar2)"/>
+      <text x="440" y="190" text-anchor="middle" font-size="12" fill="#64748b">圖 4.1　Prep Flow：Input → Clean → Shape → Output</text>
+    </svg>
+    <figcaption>每一步都在右側 <span class="en">Changes pane</span> 留下可撤銷的記錄，等同 Power Query 的 Applied Steps。</figcaption>
+  </div>
+
+  <h3>4.1 四大工作區</h3>
+  <ol class="steps">
+    <li><strong>Connections pane</strong>：列出所有可連資料源（檔案、資料庫、Snowflake、Salesforce…）。</li>
+    <li><strong>Flow pane</strong>：畫布，把 Input / Clean / Aggregate / Join / Union / Output 拖進來連線。</li>
+    <li><strong>Profile pane</strong>：上方「長條覆盖率 Bar」顯示每個欄位的 NULL、離群值、資料品質；點欄位可展開值分布。</li>
+    <li><strong>Data grid</strong>：實際資料列，可直接右鍵進行清理。</li>
+  </ol>
+
+  <h3>4.2 常見清理動作（對應 Power Query）</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Tableau Prep 動作</th><th>Power Query 對照</th><th>說明</th></tr></thead>
+    <tbody>
+      <tr><td>Keep / Remove Fields</td><td>Choose / Remove Columns</td><td>選欄位</td></tr>
+      <tr><td>Filter（值 / 計算 / wildcard）</td><td>Filter Rows</td><td>列篩選，可選 Wildcard / Calculation</td></tr>
+      <tr><td>Split（自動 / 自訂 / 正則）</td><td>Split Column</td><td>分割欄位，例如 FullName → First / Last</td></tr>
+      <tr><td>Pivot（Rows to Columns / Columns to Rows）</td><td>Unpivot / Pivot Column</td><td>長寬表互換</td></tr>
+      <tr><td>Aggregate</td><td>Group By</td><td>Group by + SUM / COUNT / AVG…</td></tr>
+      <tr><td>Union / Join</td><td>Append / Merge Queries</td><td>垂直堆叠 / 水平合併</td></tr>
+      <tr><td>Clean step（Trim / Replace / Upper…）</td><td>Transform Column</td><td>批次修字串、填 NULL</td></tr>
+      <tr><td>Calculated Field</td><td>Custom Column</td><td>寫 Prep 運算式（函數略少於 Desktop）</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="callout tip"><span class="t">💡 例子：拆解混亂欄位</span>
+    假設 <code>FlightDetails = "CI123|2025-03-01|Economy|5200"</code>，右鍵 → <strong>Split → Custom → 分隔符號 <code>|</code></strong>，一次拆成 4 欄。若格式不固定，選 <strong>Split → Regex</strong>（Prep 2023+ 支援 Regular Expression）。也可直接請 <strong>Tableau Agent</strong>：「把 FlightDetails 拆成 Flight / Date / Cabin / Price」它會建議步驟（2025.2+）。
+  </div>
+
+  <h3>4.3 Output 與排程</h3>
+  <ul>
+    <li><strong>Output type</strong>：<span class="en">.hyper</span>（供 Tableau 高速讀取）、<span class="en">.csv</span>、或 <strong>Published Data Source</strong>（直接发布到 Server/Cloud）。</li>
+    <li><strong>Write mode</strong>：<em>Overwrite</em>（覆寫）或 <em>Append</em>（累加，適合增量資料）。</li>
+    <li>发布 Flow 到 Server/Cloud 後，可設定 <strong>Schedule（排程）</strong>自動重跑，等於 Power Query 重新整理。</li>
+  </ul>
+  <div class="callout note"><span class="t">📌 限制提醒</span>Prep 的計算函數較 Desktop 少（沒有 LOD、Table Calculation）。若需要複雜運算，建議在 Prep 做乾淨的基礎表，再把 LOD 留在 Desktop 寫。</div>
+</section>
+
+<section id="t-s5">
+  <h2><span class="num">5</span>檢視基礎：Shelves / Marks / Show Me <span class="en">Viz Fundamentals</span></h2>
+  <p class="lead">Tableau 的設計哲理：<strong>「拖曳即分析」</strong>。理解三個觀念，就能看懂 90% 的操作。</p>
+
+  <h3>5.1 維度 vs 度量；離散 vs 連續</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th></th><th>離散 Discrete（藍色）</th><th>連續 Continuous（綠色）</th></tr></thead>
+    <tbody>
+      <tr><th>維度 Dimension</th><td>藍色膠囊：表格標題（header），例如 Category</td><td>綠色膠囊：軸（axis），例如 Order Date 轉 continuous</td></tr>
+      <tr><th>度量 Measure</th><td>藍色：個別標記（mark），例如 SUM(Sales) 當標籤</td><td>綠色：軸上的數值，例如 SUM(Sales) 條形長度</td></tr>
+    </tbody>
+  </table></div>
+  <p>右鍵欄位可切換 <span class="en">Discrete / Continuous</span>。<strong>藍 → 表格；綠 → 軸</strong>。這是 Tableau 最關鍵的視覺提示。</p>
+
+  <div class="callout bridge"><span class="t">🔗 Power Pivot 對照</span>
+    維度 ≈ 資料表中的 <strong>欄位（Columns）</strong>；度量 ≈ <strong>Measure / DAX 量值</strong>。Excel 樞紐分析把欄位拖到「列 / 欄 / 值」；Tableau 把欄位拖到 <strong>Columns / Rows / Marks</strong>，概念非常接近，只是 Tableau 多了一層「離散/連續」決定它變成表格標題還是座標軸。
+  </div>
+
+  <h3>5.2 Marks Card 的 11 種通道</h3>
+  <div class="grid g3">
+    <div class="card"><h4>🎨 Color</h4><p>用顏色編碼維度或度量；可設透明度、漸層、步階、調色盤。</p></div>
+    <div class="card"><h4>📏 Size</h4><p>大小對應數值；常用於泡泡圖。</p></div>
+    <div class="card"><h4>🏷️ Label / Text</h4><p>標記上顯示文字；可勾選 Allow labels to overlap other marks。</p></div>
+    <div class="card"><h4>🔍 Detail</h4><p>增加視圖粒度但不改變外觀（等同 GROUP BY 多加一個欄位）。</p></div>
+    <div class="card"><h4>💬 Tooltip</h4><p>滑鼠移入的提示框，可插入欄位、總計、Viz in Tooltip。</p></div>
+    <div class="card"><h4>🔷 Shape</h4><p>用圖示區分類別（16 種內建 + 自訂 PNG 放到 <code>My Tableau Repository/Shapes</code>）。</p></div>
+    <div class="card"><h4>📐 Angle</h4><p>餅圖/圓形條碼的角度。</p></div>
+    <div class="card"><h4>〰️ Path</h4><p>決定連線順序，用於樹狀圖、粒子軌跡、Sankey。</p></div>
+    <div class="card"><h4>🌫️ Opacity</h4><p>透明度，可有趣的效果（散點密度）。</p></div>
+  </div>
+
+  <h3>5.3 Show Me 與建議圖表</h3>
+  <p>右上角的 <strong>Show Me</strong> 會根據你選取的欄位型別推薦圖表。它還會告訴你「需要幾個維度、幾個度量」，是初學者最好的導覽員。</p>
+  <div class="callout tip"><span class="t">💡 快速起手式</span>
+    選 <code>Region</code>（維度）+ <code>SUM(Sales)</code>（度量）→ Show Me 推薦 <strong>Horizontal Bar</strong>。再加 <code>Category</code> 到 Color → 變成堆疊條形圖。全程不用寫程式。
+  </div>
+
+  <h3>5.4 彙總與粒度（Aggregation & Granularity）</h3>
+  <ul>
+    <li>度量預設自動 <span class="en">SUM</span>；可右鍵改 AVG / MIN / MAX / COUNT / COUNTD / MEDIAN / ATTR。</li>
+    <li><span class="en">Analysis → Aggregate Measures</span> 取消勾選時，Tableau 會顯示每一列明細（等同 Excel 不勾「加總值」）。</li>
+    <li><strong>粒度（Level of Detail）</strong>由視圖上所有離散維度決定。Detail 架上的欄位也會影響粒度。</li>
+  </ul>
+</section>
+
+<section id="t-s6">
+  <h2><span class="num">6</span>圖表大全與選圖指南 <span class="en">Chart Types</span></h2>
+  <p class="lead">Tableau 內建 20+ 種圖表。重點不是「會做」，而是「選對」。</p>
+
+  <h3>6.1 比較類</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th>圖表</th><th>適合</th><th>設定關鍵</th></tr></thead>
+    <tbody>
+      <tr><td>Bar / Stacked Bar</td><td>類別比較</td><td>維度 → Columns/Rows，度量 → 另一軸，Category → Color 即堆疊</td></tr>
+      <tr><td>Side-by-side Bar</td><td>兩組並排比較</td><td>把第二個維度拖到 Rows 或 Columns 形成分面</td></tr>
+      <tr><td>Line</td><td>時間趨勢</td><td>日期設 Continuous（綠色），連續軸才有折線</td></tr>
+      <tr><td>Area</td><td>時間 + 累積</td><td>Line 改 Area；堆疊 Area 看占比變化</td></tr>
+      <tr><td>Bullet</td><td>實際 vs 目標</td><td>Analytics  pane 拖 Reference Line 或用 Gantt Bar</td></tr>
+      <tr><td>Gantt</td><td>專案時程</td><td>維度 → Rows，SUM(天數) → Size，勾 Analysis → Gantt Bar</td></tr>
+      <tr><td>Waterfall</td><td>增減變化</td><td>用 Gantt +  Running Total 表計算 + 正負色</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>6.2 分布與關係類</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th>圖表</th><th>適合</th><th>設定關鍵</th></tr></thead>
+    <tbody>
+      <tr><td>Scatter Plot</td><td>兩度量相關性</td><td>兩度量放 Columns/Rows；可加 Trend Line 與 Correlation</td></tr>
+      <tr><td>Bubble</td><td>三維度資訊</td><td>第三個度量放到 Size</td></tr>
+      <tr><td>Histogram</td><td>數值分布</td><td>度量 → Columns，右鍵 <strong>Create Bins</strong>，把 Bin 拖到 Rows，加 COUNT</td></tr>
+      <tr><td>Box Plot</td><td>五數摘要 / 離群值</td><td>Analytics pane 拖 Box Plot；可 Show All Outliers</td></tr>
+      <tr><td>Heatmap / Highlight Table</td><td>交叉矩陣密度</td><td>兩維度 + 度量，Marks 選 Square + Color</td></tr>
+      <tr><td>Treemap</td><td>部分對全體</td><td>Show Me → Treemap；Size = 度量，Color = 類別</td></tr>
+      <tr><td>Pie / Donut</td><td>少數類別占比</td><td>Category → Color，度量 → Size；建議 ≤ 5 類</td></tr>
+      <tr><td>Density / Hexbin</td><td>大量點重疊</td><td>Marks 選 Density 或 Hexbin（2021+）</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>6.3 特殊圖表</h3>
+  <ul>
+    <li><strong>Dual Axis（雙軸）</strong>：把兩個度量都放 Rows → 右軸標題右鍵 <span class="en">Dual Axis</span> → 再 <span class="en">Synchronize Axis</span>。可做 Line + Bar  combo。</li>
+    <li><strong>Combo Chart</strong>：Show Me → Combo，或 Dual Axis 後改 Marks type。</li>
+    <li><strong>Funnel</strong>：用 Stacked Bar + each step 相對值；或用 Polygon / Step Line 自製。</li>
+    <li><strong>Sankey / Network</strong>：需要 Path + 自訂計算（進階），或直接用 Tableau Public 上的範本。</li>
+    <li><strong>Word Cloud / Tag Cloud</strong>：Text 標記 + Size 依頻率（需外掛或手動）。</li>
+    <li><strong>Radial / Donut with inner ring</strong>：Dual Axis + Pie + 一個小的白色圓。</li>
+  </ul>
+
+  <div class="figure">
+    <svg viewBox="0 0 880 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="選圖決策樹">
+      <rect x="350" y="10" width="180" height="42" rx="10" fill="#0e5a6b"/><text x="440" y="37" text-anchor="middle" font-size="13" fill="#fff" font-weight="bold">你想回答什麼問題？</text>
+      <rect x="30" y="90" width="170" height="60" rx="10" fill="#eef4ff" stroke="#2563eb"/><text x="115" y="115" text-anchor="middle" font-size="12" font-weight="bold">比較類別</text><text x="115" y="135" text-anchor="middle" font-size="11">→ Bar / Column</text>
+      <rect x="240" y="90" width="170" height="60" rx="10" fill="#eefaf6" stroke="#059669"/><text x="325" y="115" text-anchor="middle" font-size="12" font-weight="bold">看時間趨勢</text><text x="325" y="135" text-anchor="middle" font-size="11">→ Line / Area</text>
+      <rect x="450" y="90" width="170" height="60" rx="10" fill="#fff6ec" stroke="#d97706"/><text x="535" y="115" text-anchor="middle" font-size="12" font-weight="bold">看兩度量關係</text><text x="535" y="135" text-anchor="middle" font-size="11">→ Scatter</text>
+      <rect x="660" y="90" width="190" height="60" rx="10" fill="#f5f0ff" stroke="#7c3aed"/><text x="755" y="115" text-anchor="middle" font-size="12" font-weight="bold">看分布</text><text x="755" y="135" text-anchor="middle" font-size="11">→ Histogram / Box</text>
+      <rect x="135" y="190" width="240" height="60" rx="10" fill="#fff" stroke="#94a3b8"/><text x="255" y="215" text-anchor="middle" font-size="12" font-weight="bold">部分對全體</text><text x="255" y="235" text-anchor="middle" font-size="11">→ Treemap / Pie / Stacked</text>
+      <rect x="505" y="190" width="240" height="60" rx="10" fill="#fff" stroke="#94a3b8"/><text x="625" y="215" text-anchor="middle" font-size="12" font-weight="bold">地理分布</text><text x="625" y="235" text-anchor="middle" font-size="11">→ Filled / Symbol Map</text>
+      <text x="440" y="275" text-anchor="middle" font-size="11" fill="#94a3b8">圖 6.1　選圖決策樹（先問問題，再選圖表）</text>
+    </svg>
+  </div>
+  <div class="callout warn"><span class="t">⚠️ 常見錯誤</span>用 Pie 呈現 10 個以上類別；用 Line 連接沒有時間順序的類別；Dual Axis 忘記 <strong>Synchronize Axis</strong> 導致讀者誤判。記住：<strong>先有問題，才有圖表</strong>。</div>
+</section>
+
+<section id="t-s7">
+  <h2><span class="num">7</span>計算大全：Functions / LOD <span class="en">Calculations & LOD Expressions</span></h2>
+  <p class="lead">Tableau 有三種計算層級，理解差異等於理解 Tableau 的計算引擎。</p>
+
+  <div class="figure">
+    <svg viewBox="0 0 880 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="三種計算類型">
+      <rect x="20" y="60" width="250" height="150" rx="12" fill="#eef4ff" stroke="#2563eb"/>
+      <text x="145" y="90" text-anchor="middle" font-size="14" font-weight="bold" fill="#1e40af">Row-level 計算</text>
+      <text x="145" y="118" text-anchor="middle" font-size="11">每一列資料算一次</text>
+      <text x="145" y="142" text-anchor="middle" font-size="11" font-family="monospace">[Sales] - [Cost]</text>
+      <text x="145" y="170" text-anchor="middle" font-size="11">≈ Excel 試算表欄位</text>
+      <text x="145" y="192" text-anchor="middle" font-size="10" fill="#64748b">粒度：DataSource（最細）</text>
+      <rect x="310" y="60" width="250" height="150" rx="12" fill="#f5f0ff" stroke="#7c3aed"/>
+      <text x="435" y="90" text-anchor="middle" font-size="14" font-weight="bold" fill="#5b21b6">LOD 計算</text>
+      <text x="435" y="118" text-anchor="middle" font-size="11">指定粒度算完再带回</text>
+      <text x="435" y="142" text-anchor="middle" font-size="11" font-family="monospace">{ FIXED [Cust] : SUM([Sales]) }</text>
+      <text x="435" y="170" text-anchor="middle" font-size="11">≈ Power Pivot CALCULATE</text>
+      <text x="435" y="192" text-anchor="middle" font-size="10" fill="#64748b">粒度：自訂（Independent of viz）</text>
+      <rect x="600" y="60" width="250" height="150" rx="12" fill="#eefaf6" stroke="#059669"/>
+      <text x="725" y="90" text-anchor="middle" font-size="14" font-weight="bold" fill="#065f46">Table Calculation</text>
+      <text x="725" y="118" text-anchor="middle" font-size="11">在視覺結果上再算</text>
+      <text x="725" y="142" text-anchor="middle" font-size="11" font-family="monospace">RUNNING_SUM(SUM([Sales]))</text>
+      <text x="725" y="170" text-anchor="middle" font-size="11">≈ Excel 累計公式 / 視窗函數</text>
+      <text x="725" y="192" text-anchor="middle" font-size="10" fill="#64748b">粒度：Viz（最粗，最後算）</text>
+      <text x="440" y="255" text-anchor="middle" font-size="12" fill="#475569">執行順序：Row-level → LOD → 聚合 → Table Calculation</text>
+    </svg>
+    <figcaption>圖 7.1　Tableau 三種計算層級與執行順序。</figcaption>
+  </div>
+
+  <h3>7.1 基本函數速查</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th>類別</th><th>常用函數</th><th>例子</th></tr></thead>
+    <tbody>
+      <tr><td>數學</td><td>ROUND, ABS, CEILING, FLOOR, POWER, SQRT, SIGN, ZN</td><td><code>ZN([Sales])</code> 把 NULL 當 0</td></tr>
+      <tr><td>字串</td><td>LEFT, RIGHT, MID, LEN, TRIM, UPPER/LOWER, REPLACE, SPLIT, REGEXP_MATCH</td><td><code>SPLIT([Name], ' ', 1)</code></td></tr>
+      <tr><td>日期</td><td>YEAR, MONTH, DAY, DATEADD, DATEDIFF, DATENAME, DATEPART, TODAY, MAKEDATE</td><td><code>DATEADD('month', 3, [Order Date])</code></td></tr>
+      <tr><td>邏輯</td><td>IF / THEN / ELSEIF / ELSE / END, CASE, IIF, ISNULL, IFNULL, COALESCE</td><td><code>IF [Profit] < 0 THEN 'Loss' ELSE 'Profit' END</code></td></tr>
+      <tr><td>彙總</td><td>SUM, AVG, MIN, MAX, COUNT, COUNTD, MEDIAN, STDEV, ATTR</td><td><code>COUNTD([Customer ID])</code></td></tr>
+      <tr><td>型別轉換</td><td>STR, INT, FLOAT, DATE, DATETIME, BOOL</td><td><code>INT([String Number])</code></td></tr>
+      <tr><td>表計算</td><td>RUNNING_SUM, WINDOW_AVG, INDEX, RANK, LOOKUP, PREVIOUS_VALUE, FIRST, LAST</td><td>見第 8 章</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="callout bridge"><span class="t">🔗 DAX 對照</span>
+    <table style="margin:8px 0"><thead><tr><th>Tableau</th><th>DAX（Power Pivot）</th></tr></thead><tbody>
+      <tr><td><code>IF [Profit] < 0 THEN ... END</code></td><td><code>IF([Profit] < 0, ..., ...)</code></td></tr>
+      <tr><td><code>{ FIXED [Category] : SUM([Sales]) }</code></td><td><code>CALCULATE(SUM(Sales), ALLEXCEPT(Category))</code></td></tr>
+      <tr><td><code>{ INCLUDE [Customer] : SUM([Sales]) }</code></td><td><code>AVERAGEX(VALUES(Customer), CALCULATE(SUM(Sales)))</code></td></tr>
+      <tr><td><code>COUNTD([Customer ID])</code></td><td><code>DISTINCTCOUNT(Customer[ID])</code></td></tr>
+      <tr><td>Parameter</td><td>What-if 參數表 + SELECTEDVALUE()</td></tr>
+    </tbody></table>
+  </div>
+
+  <h3>7.2 LOD Expressions（最重要也最難）</h3>
+  <p>語法：<code>{ [FIXED | INCLUDE | EXCLUDE] [維度...] : 聚合運算式 }</code></p>
+  <div class="grid g3">
+    <div class="card"><h4><span class="badge">FIXED</span>固定粒度</h4><p>完全忽略視圖維度，依照你指定的欄位計算。<br>例：<code>{ FIXED [Customer ID] : SUM([Sales]) }</code> → 每位客戶的總銷售，不管畫面是區域還是月份。<br><strong>≈ CALCULATE + ALLEXCEPT</strong></p></div>
+    <div class="card"><h4><span class="badge g">INCLUDE</span>增加粒度</h4><p>在視圖粒度「之外」再加入欄位計算，再聚合回視圖。<br>例：<code>{ INCLUDE [Customer ID] : SUM([Sales]) }</code> → 先算每個客戶，再平均。<br><strong>≈ AVERAGEX(VALUES())</strong></p></div>
+    <div class="card"><h4><span class="badge o">EXCLUDE</span>排除粒度</h4><p>從視圖維度中排除某些欄位。<br>例：<code>{ EXCLUDE [Month] : SUM([Sales]) }</code> → 每月都顯示該季總額。<br><strong>≈ ALL(月份)</strong></p></div>
+  </div>
+
+  <div class="figure">
+    <svg viewBox="0 0 880 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="LOD 粒度比較">
+      <text x="440" y="26" text-anchor="middle" font-size="14" font-weight="bold">視圖粒度：Region（東/西）× Year（2024/2025）</text>
+      <rect x="30" y="50" width="820" height="60" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+      <text x="45" y="72" font-size="12" font-weight="bold">SUM([Sales]) 一般聚合</text><text x="45" y="94" font-size="11" fill="#475569">依視圖 4 格各自加總：100 / 120 / 90 / 110</text>
+      <rect x="30" y="120" width="820" height="60" rx="8" fill="#eef4ff" stroke="#2563eb"/>
+      <text x="45" y="142" font-size="12" font-weight="bold" fill="#1e40af">FIXED [Customer] : SUM([Sales])</text><text x="45" y="164" font-size="11" fill="#475569">先算每個客戶總額（Amy 200, Bob 220…），再依 view 呈現 → 不論月份都一樣</text>
+      <rect x="30" y="190" width="820" height="60" rx="8" fill="#f5f0ff" stroke="#7c3aed"/>
+      <text x="45" y="212" font-size="12" font-weight="bold" fill="#5b21b6">INCLUDE [Customer] : SUM([Sales])</text><text x="45" y="234" font-size="11" fill="#475569">在 Region×Year 內再拆 Customer 算總額，再加總回去 → 結果通常等於一般 SUM，但搭配 AVG 才有意义</text>
+      <text x="440" y="280" text-anchor="middle" font-size="11" fill="#94a3b8">圖 7.2　同一份資料，不同 LOD 得到不同數字</text>
+    </svg>
+  </div>
+
+  <h4>經典範例：客戶首購日期（First Order Date）</h4>
+  <pre><span class="c">// 計算每位客戶第一次下單的日期</span>
+{ FIXED [Customer ID] : MIN([Order Date]) }
+
+<span class="c">// 計算「回購客戶」：訂單日期 > 首購日期</span>
+IF [Order Date] > { FIXED [Customer ID] : MIN([Order Date]) }
+THEN 'Repeat' ELSE 'New' END
+
+<span class="c">// 每個客戶的客單價（Customer Lifetime Value 雛形）</span>
+{ FIXED [Customer ID] : SUM([Sales]) } / { FIXED [Customer ID] : COUNTD([Order ID]) }</pre>
+
+  <h4>LOD 與篩選的互動（Filter Order）</h4>
+  <p>這是 LOD 最容易出錯的地方。<strong>FIXED LOD 在大部分 Filter 之前計算</strong>，只有 <span class="en">Context Filter</span> 會在 FIXED 之前執行。</p>
+  <div class="callout warn"><span class="t">⚠️ 實務陷阱</span>
+    你想算「2025 年每位客戶的總額」，若直接把 Order Date 拖到 Filter 選 2025，<code>FIXED [Customer]: SUM(Sales)</code> 算出的是「客戶所有年份」的總額。<br><strong>解法：</strong>把 Order Date 過濾器右鍵 → <span class="en">Add to Context</span>，或把條件寫進 LOD：<code>{ FIXED [Customer] : SUM( IF YEAR([Order Date])=2025 THEN [Sales] END ) }</code>。
+  </div>
+
+  <h4>快速 LOD（Quick LOD）</h4>
+  <p>在資料窗格中直接把度量拖到 Columns/Rows，右鍵 → <span class="en">Create Calculated Field</span> 會出現快速 LOD 精靈，可選 <em>Fixed / Include / Exclude</em> 與維度，不用手打語法。</p>
+</section>
+
+<section id="t-s8">
+  <h2><span class="num">8</span>表計算 Table Calculations <span class="en">Window Calculations</span></h2>
+  <p class="lead">Table Calculation 是「在圖表已經算完之後，再對這張表做運算」。等同 Excel 的累計公式或 SQL 的 <span class="en">OVER()</span> 視窗函數。</p>
+
+  <h3>8.1 核心概念：Compute Using</h3>
+  <p>建立表計算後，右鍵欄位 → <span class="en">Edit Table Calculation</span>，最重要的是 <strong>Compute Using</strong>：決定計算沿著哪個方向走。</p>
+  <div class="figure">
+    <svg viewBox="0 0 880 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="表計算方向">
+      <text x="440" y="24" text-anchor="middle" font-size="14" font-weight="bold">Compute Using 方向示意（表格：Region × Month）</text>
+      <rect x="60" y="50" width="760" height="150" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+      <text x="80" y="75" font-size="11" fill="#64748b">Region \ Month</text>
+      <text x="250" y="75" font-size="11">Jan</text><text x="400" y="75" font-size="11">Feb</text><text x="550" y="75" font-size="11">Mar</text><text x="700" y="75" font-size="11">Apr</text>
+      <text x="80" y="115" font-size="11">East</text><text x="80" y="165" font-size="11">West</text>
+      <line x1="250" y1="95" x2="730" y2="95" stroke="#2563eb" stroke-width="3" marker-end="url(#t-ar)"/>
+      <text x="490" y="90" text-anchor="middle" font-size="11" fill="#1e40af">Table Across（沿列）</text>
+      <line x1="230" y1="110" x2="230" y2="185" stroke="#059669" stroke-width="3" marker-end="url(#t-ar)"/>
+      <text x="240" y="150" font-size="11" fill="#065f46">Table Down（沿欄）</text>
+      <text x="440" y="230" text-anchor="middle" font-size="11" fill="#94a3b8">圖 8.1　Compute Using 決定 RUNNING_SUM 往右累計或往下累計</text>
+    </svg>
+  </div>
+
+  <h3>8.2 常用表計算函數</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th>函數</th><th>用途</th><th>對應 Excel / SQL</th></tr></thead>
+    <tbody>
+      <tr><td><code>RUNNING_SUM()</code></td><td>累計加總</td><td><code>SUM($B$2:B2)</code> / <code>SUM() OVER(ORDER BY)</code></td></tr>
+      <tr><td><code>RUNNING_AVG()</code></td><td>累計平均</td><td><code>AVERAGE($B$2:B2)</code></td></tr>
+      <tr><td><code>WINDOW_SUM(expr, start, end)</code></td><td>視窗加總（如近 3 個月）</td><td><code>SUM() OVER(ROWS BETWEEN 2 PRECEDING AND CURRENT)</code></td></tr>
+      <tr><td><code>WINDOW_AVG / WINDOW_MAX / WINDOW_MIN</code></td><td>移動平均等</td><td>同上</td></tr>
+      <tr><td><code>INDEX()</code></td><td>目前位置索引</td><td>ROW_NUMBER()</td></tr>
+      <tr><td><code>RANK(expr)</code> / <code>RANK_DENSE</code> / <code>RANK_MODIFIED</code></td><td>排名</td><td>RANK() / DENSE_RANK()</td></tr>
+      <tr><td><code>LOOKUP(expr, offset)</code></td><td>取前/後幾列值</td><td>LAG() / LEAD()</td></tr>
+      <tr><td><code>PREVIOUS_VALUE(expr)</code></td><td>遞迴（如複利）</td><td>自行迭代</td></tr>
+      <tr><td><code>FIRST() / LAST()</code></td><td>距離第一/最後</td><td>—</td></tr>
+      <tr><td><code>SIZE()</code></td><td>分區大小</td><td>COUNT() OVER(PARTITION)</td></tr>
+      <tr><td><code>TOTAL(expr)</code></td><td>不論方向回傳總計</td><td>固定總和</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>8.3 實作：YTD 累計與 YoY 成長率</h3>
+  <pre><span class="c">// YTD 累計（Compute Using = Order Date，選 Month/Year）</span>
+RUNNING_SUM(SUM([Sales]))
+
+<span class="c">// 去年同期（Lookup -12 期）</span>
+LOOKUP(SUM([Sales]), -12)
+
+<span class="c">// YoY 成長率</span>
+( SUM([Sales]) - LOOKUP(SUM([Sales]), -12) ) / LOOKUP(SUM([Sales]), -12)
+
+<span class="c">// 佔全體百分比</span>
+SUM([Sales]) / TOTAL(SUM([Sales]))</pre>
+  <p>完成後右鍵計算欄位 → <span class="en">Default Properties → Number Format → Percentage</span>，並在 Marks card 設定颜色的正负（紅/綠依台灣習慣可自訂）。</p>
+
+  <div class="callout bridge"><span class="t">🔗 與 DAX 對照</span>
+    <code>RUNNING_SUM</code> ≈ <code>CALCULATE(SUM(Sales), FILTER(ALL(Date), Date <= MAX(Date)))</code>；<code>LOOKUP(-12)</code> ≈ <code>SAMEPERIODLASTYEAR()</code>（若按月就是要 <code>DATEADD(Date, -12, MONTH)</code>）。差別是 Tableau 的表計算發生在視覺層，換一個圖形結果可能不同；DAX 的量值是資料模型層，走到哪都一致。
+  </div>
+
+  <h3>8.4 Addressing 與 Partitioning</h3>
+  <ul>
+    <li><strong>Addressing（定址）</strong>：計算走過的維度（Compute Using 選的）。</li>
+    <li><strong>Partitioning（分區）</strong>：把表格切成多塊，每塊獨立計算。其餘維度自動成為 Partition。</li>
+    <li>進階可用 <span class="en">Specific Dimensions</span> 精確指定哪些維度 Addressing、哪些 Partition，並可勾選 <em>Reorder</em> 改變先後。</li>
+  </ul>
+</section>
+<section id="t-s9">
+  <h2><span class="num">9</span>參數、集合、群組、階層 <span class="en">Parameters / Sets / Groups / Hierarchies</span></h2>
+  <p class="lead">這四個物件讓靜態報表變成「可操作的分析工具」。</p>
+
+  <h3>9.1 Parameter（參數）</h3>
+  <p>參數是一個可由使用者輸入的單值變數，用來替換常數。資料窗格右鍵 → <span class="en">Create Parameter</span>。</p>
+  <pre><span class="c">// 建立參數 [Top N]，DataType=Integer，Allowable Values=Range 1~20</span>
+<span class="c">// 建立計算欄位：只顯示前 N 名</span>
+RANK(SUM([Sales])) <= [Top N]
+
+<span class="c">// 動態切换度量：參數 [Metric] 字串值 Sales / Profit / Quantity</span>
+CASE [Metric]
+WHEN 'Sales' THEN SUM([Sales])
+WHEN 'Profit' THEN SUM([Profit])
+WHEN 'Quantity' THEN SUM([Quantity])
+END</pre>
+  <ol class="steps">
+    <li>建立 Parameter（可在 Dashboard 上顯示為滑桿 / 下拉。</li>
+    <li>在計算欄位中引用 <code>[Parameter Name]</code>。</li>
+    <li>把計算欄位拖到 Filter 架上選 True。</li>
+    <li>在 Dashboard 加入 <span class="en">Parameter Control</span> 即可互動。</li>
+  </ol>
+  <div class="callout bridge"><span class="t">🔗 Power BI 對照</span>等同 <strong>What-if 參數</strong>（建立一個總表 + <code>SELECTEDVALUE()</code>），但 Tableau 參數不用額外建表，且能直接接受字串與日期。</div>
+
+  <h3>9.2 Set（集合）</h3>
+  <p>Set 是滿足條件的資料成員集合，可分為 <strong>Static</strong>（固定清單）與 <strong>Dynamic / Computed</strong>（依條件自動更新）。</p>
+  <ul>
+    <li>建立：右鍵維度 → <span class="en">Create → Set</span>。</li>
+    <li>可 <strong>Combine Sets</strong>：Union / Intersection / Difference / Symmetric Difference。</li>
+    <li>常見用法：<code>Top 10 Customers by Sales</code>、<code>Profit < 0 的產品</code>。</li>
+    <li>Set 可放進 Filter、Rows、Color，也可被 Dashboard Action 動態改寫（<span class="en">Set Action</span>）。</li>
+  </ul>
+
+  <h3>9.3 Group（群組）與 Bin（資料桶）</h3>
+  <div class="grid g2">
+    <div class="card"><h4>🧩 Group</h4><p>把離散值手動合併成一類，例如把 4 個區域合併成「北區 / 南區」。右鍵維度 → Create → Group。也可「Other」自動分組。</p></div>
+    <div class="card"><h4>🪣 Bin</h4><p>把連續數值切成區間，例如 Sales 每 100 元一桶。右鍵度量 → Create → Bins，設定 Size of bins。是 Histogram 的基礎。</p></div>
+  </div>
+
+  <h3>9.4 Hierarchy（階層）與 Drill-down</h3>
+  <p>把多個相關維度拖成階層，例如 <code>Category → Sub-Category → Product Name</code> 或 <code>Year → Quarter → Month → Day</code>。在 Viz 中按 <strong>+</strong> 即可逐層展開（Drill Down）。</p>
+  <div class="callout note"><span class="t">📌 日期階層的小提醒</span>Order Date 本身就有內建階層（Year / Quarter / Month / Day / Week）。右鍵日期欄位可切換 <span class="en">Year / Quarter / Month / Day / Week / Weekday</span>，或切到 Continuous 變成時間軸。</div>
+</section>
+
+<section id="t-s10">
+  <h2><span class="num">10</span>分析功能 <span class="en">Analytics Pane</span></h2>
+  <p class="lead">Analysis 不是另一種圖表，而是「統計上一層」的輔助線與模型。</p>
+
+  <div class="table-wrap"><table>
+    <thead><tr><th>功能</th><th>用途</th><th>拖曳位置</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Summarization</strong>（Average / Median / Total / Min / Max Line）</td><td>在軸上畫參考線</td><td>拖到 Viz 或 Symbols 區</td></tr>
+      <tr><td><strong>Reference Line / Band / Distribution Band</strong></td><td>目標線、標準差帶、四分位帶</td><td>拖到 Viz；可選 Per Cell / Pane / Entire Table</td></tr>
+      <tr><td><strong>Trend Line</strong></td><td>線性/指數/對數/多項式迴歸</td><td>需至少一個度量 + 一個連續欄位；可 Show Equation / R²</td></tr>
+      <tr><td><strong>Forecast</strong></td><td>預測未來（指數平滑）</td><td>僅可用於 Continuous Date 的線圖；可調 Prediction Interval / Ignore Last N</td></tr>
+      <tr><td><strong>Clustering</strong></td><td>K-means 分群（2–10 群）</td><td>需至少兩個度量；結果變成 Cluster 維度可再分析</td></tr>
+      <tr><td><strong>Box Plot</strong></td><td>中位數、四分位、離群值</td><td>Analytics → Box Plot</td></tr>
+      <tr><td><strong>Decompose</strong> (2021.2+)</td><td>時間序列分解：Trend / Seasonality / Cycle / Residual</td><td>需 Continuous Date + 度量，拖到 Viz</td></tr>
+      <tr><td><strong>Data Stories</strong>（2025.1 淘汰）</td><td>自然語言描述變化</td><td>已被 Tableau Pulse / Agent 取代</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="callout tip"><span class="t">💡 例子：Add a Target Line</span>
+    把 <span class="en">Analytics → Reference Line → Line</span> 拖到 Sales 條形圖上，右鍵該線 → <span class="en">Edit Reference Line</span> → Value 選 <em>Constant = 500000</em>，Label 填「年度目標」。再勾 <em>Fill Above / Below</em> 用紅綠标示達標與未達標。
+  </div>
+
+  <h3>10.1 Trend Line 的統計含義</h3>
+  <pre><span class="c">// 建立 Trend Line 後，右鍵 → Show Equation 可看到：</span>
+Sales = 1250.4 * OrderDate + 32000
+R² = 0.87   <span class="c">// 解釋力 87%</span>
+
+<span class="c">// 若想自己算相關係數：</span>
+WINDOW_CORR(SUM([Sales]), SUM([Profit]))</pre>
+  <p>可選 Model：<em>Linear / Exponential / Logarithmic / Polynomial (2–5) / Power</em>，也可勾 <em>Show confidence intervals</em>。</p>
+
+  <h3>10.2 Forecast 注意事項</h3>
+  <ul>
+    <li>只對 <strong>Continuous Date</strong> 有效，且維度必須是日期（不能是字串）。</li>
+    <li>忽略季節性可調 <span class="en">Forecast → Advanced → Seasonality: Automatic / None</span>。</li>
+    <li>Tableau 用 <strong>Holt-Winters 指數平滑</strong>，資料至少需要 2 個完整週期；太短的資料會拒絕預測。</li>
+  </ul>
+</section>
+
+<section id="t-s11">
+  <h2><span class="num">11</span>篩選與互動 <span class="en">Filtering & Dashboard Actions</span></h2>
+  <p class="lead">Filter 決定「看什麼」；Action 決定「點了之後發生什麼」。</p>
+
+  <h3>11.1 篩選順序（Filter Order）— 超級重要</h3>
+  <div class="figure">
+    <svg viewBox="0 0 880 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Tableau 篩選順序">
+      <defs><marker id="t-ar3" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon points="0 0,10 3.5,0 7" fill="#1f7a8c"/></marker></defs>
+      <rect x="20" y="90" width="130" height="60" rx="10" fill="#eef4ff" stroke="#2563eb"/><text x="85" y="115" text-anchor="middle" font-size="12" font-weight="bold">Extract Filters</text><text x="85" y="135" text-anchor="middle" font-size="10">最快，直接減資料</text>
+      <rect x="180" y="90" width="140" height="60" rx="10" fill="#eefaf6" stroke="#059669"/><text x="250" y="115" text-anchor="middle" font-size="12" font-weight="bold">Data Source Filters</text><text x="250" y="135" text-anchor="middle" font-size="10">連線層級</text>
+      <rect x="350" y="90" width="140" height="60" rx="10" fill="#f5f0ff" stroke="#7c3aed"/><text x="420" y="115" text-anchor="middle" font-size="12" font-weight="bold">Context Filters</text><text x="420" y="135" text-anchor="middle" font-size="10">在 FIXED LOD 之前</text>
+      <rect x="520" y="90" width="150" height="60" rx="10" fill="#fff6ec" stroke="#d97706"/><text x="595" y="115" text-anchor="middle" font-size="12" font-weight="bold">FIXED LOD</text><text x="595" y="135" text-anchor="middle" font-size="10">計算執行</text>
+      <rect x="700" y="90" width="160" height="60" rx="10" fill="#fff" stroke="#94a3b8"/><text x="780" y="115" text-anchor="middle" font-size="12" font-weight="bold">Dimension / Measure Filters</text><text x="780" y="135" text-anchor="middle" font-size="10">一般 Filter 架</text>
+      <line x1="150" y1="120" x2="178" y2="120" stroke="#1f7a8c" stroke-width="2" marker-end="url(#t-ar3)"/>
+      <line x1="320" y1="120" x2="348" y2="120" stroke="#1f7a8c" stroke-width="2" marker-end="url(#t-ar3)"/>
+      <line x1="490" y1="120" x2="518" y2="120" stroke="#1f7a8c" stroke-width="2" marker-end="url(#t-ar3)"/>
+      <line x1="670" y1="120" x2="698" y2="120" stroke="#1f7a8c" stroke-width="2" marker-end="url(#t-ar3)"/>
+      <text x="440" y="210" text-anchor="middle" font-size="12" fill="#475569">Table Calculation Filters 永遠最後（在聚合之後）</text>
+      <text x="440" y="240" text-anchor="middle" font-size="11" fill="#94a3b8">圖 11.1　Tableau 篩選執行順序（由左而右）</text>
+    </svg>
+  </div>
+
+  <h3>11.2 過濾器類型</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th>類型</th><th>位置</th><th>作用範圍</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Quick Filter</strong></td><td>Filter 架 → Show Filter</td><td>工作表上可操作的下拉/清單/滑桿</td></tr>
+      <tr><td><strong>Global Filter</strong></td><td>套用到多个工作表</td><td>右鍵 Filter → Apply to Worksheets → All / Selected</td></tr>
+      <tr><td><strong>Local Filter</strong></td><td>只對單一工作表</td><td>預設行為</td></tr>
+      <tr><td><strong>Context Filter</strong></td><td>Filter 架 → Add to Context</td><td>提前執行，會影響 FIXED LOD 結果；代價是產生暫存表</td></tr>
+      <tr><td><strong>Data Source Filter</strong></td><td>Data Source 頁面</td><td>整份資料源都適用</td></tr>
+      <tr><td><strong>Extract Filter</strong></td><td>建立 Extract 時</td><td>最快，實體減少資料</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>11.3 Dashboard Actions（四大動作）</h3>
+  <div class="grid g2">
+    <div class="card"><h4>🔻 Filter Action</h4><p>點來源圖表的標記 → 過濾目標工作表。最常用。可選 Multi-select、Clear selection 時保留/清除。</p></div>
+    <div class="card"><h4>🔆 Highlight Action</h4><p>點來源 → 目標只「強調」相關標記，其餘變灰，不過濾掉資料。</p></div>
+    <div class="card"><h4>🔗 URL Action</h4><p>點標記 → 開網頁。可把欄位值放入 URL，例如 <code>http://maps.google.com/?q=[City]</code>。</p></div>
+    <div class="card"><h4>🧩 Set Action</h4><p>點標記 → 即時改寫一個 Set 的成員。可做「選取像是」(Like this) 的分析。</p></div>
+  </div>
+  <ol class="steps">
+    <li>Dashboard → <span class="en">Actions → Add Action → Filter</span>。</li>
+    <li>選 Source Sheets（可指定資料源 only）與 Target Sheets。</li>
+    <li>設定 Run action on：Select / Hover / Menu。</li>
+    <li>勾選 <em>Show a "Clear selection" button</em> 提升使用者體驗。</li>
+  </ol>
+
+  <h3>11.4 其他互動</h3>
+  <ul>
+    <li><strong>Highlight（ hiking ）</strong>：工具列的手電筒圖示，點一下 Color 圖例即只凸顯該值。</li>
+    <li><strong>Show/Hide Containers</strong>：用浮動容器 + 按鈕做出展開式篩選面板。</li>
+    <li><strong>Viz in Tooltip</strong>：在 Tooltip 中嵌入另一張圖（見第 14 章）。</li>
+    <li><strong>Selection</strong>：Ctrl+Click 多選，右鍵選「Filter by Selection / Keep Only / Exclude」。</li>
+  </ul>
+</section>
+
+<section id="t-s12">
+  <h2><span class="num">12</span>地圖與空間分析 <span class="en">Maps & Spatial</span></h2>
+  <p class="lead">Tableau 內建地理編碼（Geocoding）與空間函數，能直接在圖上做位置分析。</p>
+
+  <h3>12.1 三種地圖型態</h3>
+  <div class="grid g3">
+    <div class="card"><h4>📍 Symbol Map</h4><p>用圓點表示數量。把城市/郵遞區號拖進來，Tableau 自動產生 Latitude / Longitude 度量。Size 可對應 Sales。</p></div>
+    <div class="card"><h4>🗺️ Filled Map</h4><p>用颜色填滿行政區（國家/州/縣）。Show Me → Filled Map。適合看區域強弱。</p></div>
+    <div class="card"><h4>🔥 Density Map</h4><p>熱點密度，適合大量點重疊。Marks 選 Density，可調透明度與颜色階梯。</p></div>
+  </div>
+
+  <h3>12.2 地理資料準備</h3>
+  <ul>
+    <li>欄位需設為 <span class="en">Geographic Role</span>：右鍵欄位 → Geographic Role → Country / State / City / ZIP / Latitude / Longitude。</li>
+    <li>可直接拖 <strong>Generated Latitude / Longitude</strong> 到 Columns/Rows 做散點地圖。</li>
+    <li>支援 <strong>Spatial Files</strong>：GeoJSON / Shapefile / KML 可作為維度，畫自訂邊界（Tableau 2019.3+）。</li>
+    <li>離線環境可下載 <span class="en">Mapbox / Tableau map data</span> 或自訂底圖。</li>
+  </ul>
+
+  <h3>12.3 進階空間函數</h3>
+  <pre><span class="c">// 兩點距離（公里）</span>
+DISTANCE( [Origin Point], [Destination Point], 'km' )
+
+<span class="c">// 判斷點是否落在多邊形內</span>
+CONTAINS( [Store Location], [Sales Territory] )
+
+<span class="c">// 交會面積、緩衝區</span>
+INTERSECTS() / BUFFER() / AREA()</pre>
+  <div class="callout tip"><span class="t">💡 例子：門市服務範圍</span>
+    用 <code>BUFFER([Store Point], 5000, 'm')</code> 產生 5 公里緩衝圈，再用 <code>CONTAINS([Customer Point], [Buffer])</code> 找出涵蓋的客戶，最後用 Symbol Map 上色。這在選址分析非常實用。
+  </div>
+
+  <h3>12.4 地圖設定</h3>
+  <ul>
+    <li>Map → <strong>Background Maps</strong>：選 Tableau / Mapbox / 自訂。</li>
+    <li>Map → <strong>Map Layers</strong>：可疊 Architectural / Streets / Terrain / Satellite。</li>
+    <li>Map → <strong>Search</strong>：直接輸入地址/地名定位。</li>
+    <li>Map → <strong>Edit Locations</strong>：修正 geographic role 與模糊地名。</li>
+  </ul>
+</section>
+
+<section id="t-s13">
+  <h2><span class="num">13</span>儀表板與故事設計 <span class="en">Dashboard & Story</span></h2>
+  <p class="lead">Dashboard 是多張 worksheet 的組合舞台；Story 是用來「說一個有順序的結論」。</p>
+
+  <div class="figure">
+    <svg viewBox="0 0 880 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="儀表板版面結構">
+      <rect x="20" y="20" width="840" height="260" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+      <rect x="40" y="40" width="200" height="220" rx="8" fill="#eef4ff" stroke="#2563eb"/><text x="140" y="150" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e40af">Filter Pane</text>
+      <rect x="260" y="40" width="270" height="100" rx="8" fill="#eefaf6" stroke="#059669"/><text x="395" y="95" text-anchor="middle" font-size="12" font-weight="bold" fill="#065f46">KPI / BAN</text>
+      <rect x="550" y="40" width="290" height="100" rx="8" fill="#fff6ec" stroke="#d97706"/><text x="695" y="95" text-anchor="middle" font-size="12" font-weight="bold" fill="#92400e">Trend Line Chart</text>
+      <rect x="260" y="160" width="380" height="100" rx="8" fill="#f5f0ff" stroke="#7c3aed"/><text x="450" y="215" text-anchor="middle" font-size="12" font-weight="bold" fill="#5b21b6">Filled Map</text>
+      <rect x="660" y="160" width="180" height="100" rx="8" fill="#fff" stroke="#94a3b8"/><text x="750" y="215" text-anchor="middle" font-size="12" font-weight="bold">Detail Table</text>
+      <text x="440" y="290" text-anchor="middle" font-size="11" fill="#94a3b8">圖 13.1　典型儀表板配置：左篩選 → 上 KPI → 中地圖 → 右明細</text>
+    </svg>
+  </div>
+
+  <h3>13.1 版面配置：Tiled vs Floating</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th>模式</th><th>行為</th><th>適用</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Tiled（並排）</strong></td><td>物件自動吸附對齊，改变大小時其他物件跟著調整</td><td>結構穩定、需要響應式</td></tr>
+      <tr><td><strong>Floating（浮動）</strong></td><td>自由定位，可疊在別的物件上</td><td>註解、按鈕、標題列、Popup 效果</td></tr>
+    </tbody>
+  </table></div>
+  <p>可用 <span class="en">Layout → Containers</span> 新增 Horizontal / Vertical 容器，搭配浮動做出可折疊面板。</p>
+
+  <h3>13.2 裝置設計師（Device Designer）</h3>
+  <p>Dashboard → <span class="en">Device Designer</span>，可為 Desktop / Tablet / Phone 建立不同版型，共用同一份資料與計算。手機版建議：</p>
+  <ul>
+    <li>改為單欄縱向捲動。</li>
+    <li>把 Quick Filter 改成下拉或 Full Screen  Select。</li>
+    <li>避免過多同時顯示的圖表，改成分頁（Story 或 Navigation Action）。</li>
+  </ul>
+
+  <h3>13.3 Story（故事）</h3>
+  <ol class="steps">
+    <li>點下方 <strong>New Story</strong>，選擇起點（空白或複製既有 Dashboard）。</li>
+    <li>每一頁 Story Point 可以放不同 Worksheet 或 Dashboard。</li>
+    <li>右側 <span class="en">Story Settings</span> 控制大小（Automatic / Fixed / Custom）與導覽按鈕。</li>
+    <li>用 <span class="en">Story Point → Duplicate / Remove</span> 安排順序。</li>
+  </ol>
+  <div class="callout note"><span class="t">📌 何時用 Story？</span>當你需要「帶著讀者走」：先說現況 → 再說原因 → 最後說行動建議。若只是要讓使用者自己探索，Dashboard 就夠了。</div>
+
+  <h3>13.4 儀表板最佳實踐</h3>
+  <ul>
+    <li>遵守 <strong>3 秒法則</strong>：3 秒內看出重點。用 BAN（Big Number）放核心 KPI。</li>
+    <li>颜色語意一致：正/負、達標/未達標全站統一（可存成 <span class="en">Favorite Palette</span>）。</li>
+    <li>標題直接寫結論（「東區營收落後 12%」勝過「各地區營收」）。</li>
+    <li>留白（whitespace）比塞滿更重要。</li>
+    <li>加上 <strong>Last Updated</strong> 文字（可用 <code>MAX([Update Time])</code>）建立信任感。</li>
+  </ul>
+</section>
+
+<section id="t-s14">
+  <h2><span class="num">14</span>進階技巧與疑難排序 <span class="en">Advanced Techniques</span></h2>
+  <p class="lead">這些是「從會用」到「用得漂亮」的關鍵技巧。</p>
+
+  <h3>14.1 Viz in Tooltip</h3>
+  <p>在特定標記的 Tooltip 中嵌入另一張工作表。例如滑過「區域」長條時，Tooltip 裡出現該區域的每月趨勢。</p>
+  <ol class="steps">
+    <li>建立一張「趨勢」worksheet，並設定好 Filter（例如 Region）。</li>
+    <li>回到主圖，在 Marks → Tooltip → 點 <span class="en">Insert → Sheets → 選該工作表</span>。</li>
+    <li>在巢狀物件上右鍵 → <span class="en">Edit Tooltip Sheet</span> 可設定要傳入哪些欄位。</li>
+    <li>調整大小，避免 Tooltip 太大遮住畫面。</li>
+  </ol>
+
+  <h3>14.2 資料密集化（Data Densification）</h3>
+  <p>當你需要在「沒有資料的格子」也畫出點（例如填滿折線圖的空洞、做出 Gantt 的連續軸），就要用 densification。最常見技巧是做一個 <code> scaffold </code> 表（例如 1~100 的數字）再 Cross Join，配合 <span class="en">INDEX()</span> 控制顯示。</p>
+
+  <h3>14.3 雙軸 + 參考帶做出 Waterfall</h3>
+  <pre><span class="c">// 1. 建立 Running Total</span>
+RUNNING_SUM(SUM([Profit]))
+
+<span class="c">// 2. 用 Gantt Bar：Size = 前一期的 RUNNING_SUM</span>
+<span class="c">//    (用 LOOKUP(RUNNING_SUM(SUM([Profit])), -1))</span>
+<span class="c">// 3. 顏色用 IF SUM([Profit]) >= 0 THEN 'green' ELSE 'red' END</span>
+<span class="c">// 4. 再加上一條 Reference Line = 0</span></pre>
+
+  <h3>14.4 常見疑難排解</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th>症狀</th><th>可能原因</th><th>解法</th></tr></thead>
+    <tbody>
+      <tr><td>SUM(Sales) 數字比實際大</td><td>Physical Join 造成 fan-out</td><td>改用 Relationship；或用 FIXED LOD 去重</td></tr>
+      <tr><td>FIXED LOD 不理會篩選</td><td>Filter 沒加進 Context</td><td>右鍵 Filter → Add to Context，或把條件寫進 LOD</td></tr>
+      <tr><td>表計算結果在另一張圖不同</td><td>Compute Using / 維度順序不同</td><td>改用 Specific Dimensions 明確指定</td></tr>
+      <tr><td>日期顯示 Q1 2024 Q1 2025 重複</td><td>Year 與 Quarter 都離散但未排序</td><td>用連續日期或建立 Date Hierarchy</td></tr>
+      <tr><td>地圖上城市跑到海裡</td><td>Geographic Role 誤判</td><td>Map → Edit Locations 手動指定</td></tr>
+      <tr><td>Publish 後資料過期</td><td>Extract 沒排程更新</td><td>Server → Data Sources → Refresh Schedule</td></tr>
+      <tr><td>圖表很慢</td><td>過多 mark / 高粒度</td><td>Aggregate、Extract、Context Filter、Performance Recording</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>14.5 快捷鍵精選</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th>快捷鍵</th><th>功能</th></tr></thead>
+    <tbody>
+      <tr><td><span class="kbd">Ctrl + D</span></td><td>Duplicate 選取的 worksheet / 欄位</td></tr>
+      <tr><td><span class="kbd">Ctrl + Shift + B</span></td><td>隐藏/顯示 Marks card</td></tr>
+      <tr><td><span class="kbd">Ctrl + Enter</span></td><td>快速建立計算欄位</td></tr>
+      <tr><td><span class="kbd">Alt + Enter</span></td><td>在欄位架上切換 Continuous / Discrete</td></tr>
+      <tr><td><span class="kbd">Ctrl + Shift + B</span></td><td>關/開 Blanking（快捷移除所有 shelf 內容）</td></tr>
+      <tr><td><span class="kbd">F6</span></td><td>在 shelf 與資料窗格間切換</td></tr>
+      <tr><td><span class="kbd">Ctrl + 1/2/3</span></td><td>Switch to Worksheet / Dashboard / Story</td></tr>
+    </tbody>
+  </table></div>
+</section>
+<section id="t-s15">
+  <h2><span class="num">15</span>發布、協作與治理 <span class="en">Publishing & Governance</span></h2>
+  <p class="lead">做得出來只是一半，能安全、穩定地被使用才算完成。</p>
+
+  <h3>15.1 发布流程</h3>
+  <ol class="steps">
+    <li>File → <span class="en">Save to Tableau Server / Tableau Cloud</span>。</li>
+    <li>選擇要发布的 Worksheets / Dashboards（可只发布部分）。</li>
+    <li>选择資料源：<em>Publish as a new data source</em> 或 <em>Use an existing published data source</em>。</li>
+    <li>設定 <strong>Permissions</strong>：群組/使用者的能力（View / Download / Filter / Edit / Delete）。</li>
+    <li>設定 <strong>Refresh Schedule</strong>（Extract）與 <strong>Subscriptions / Alerts</strong>。</li>
+  </ol>
+
+  <h3>15.2 權限模型</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th>物件</th><th>可授權能力</th><th>備註</th></tr></thead>
+    <tbody>
+      <tr><td>Workbook</td><td>View, Download, Filter, Annotate, Edit, Delete, Move</td><td>可針對個別工作表覆寫</td></tr>
+      <tr><td>Data Source</td><td>Connect, View, Download, Edit, Delete</td><td>Published Data Source 集中管理</td></tr>
+      <tr><td>Project</td><td>Inherit / 自訂</td><td>建議用 Project + Group 管理，而非逐人設定</td></tr>
+      <tr><td>Row Level Security</td><td>User Filter / Data Source Filter with <code>USERNAME()</code></td><td>見 15.3</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>15.3 資料列層級安全（RLS）</h3>
+  <pre><span class="c">// 最常見做法：建立 User Mapping 表（User, Region）</span>
+<span class="c">// 在資料源 Join 或 Relationship 中加入此表</span>
+<span class="c">// 建立計算欄位：</span>
+[USERNAME()] = [User Email]   <span class="c">// Tableau Cloud 回傳登入信箱</span>
+
+<span class="c">// 把此計算拖到 Filter 架 → 選 True</span>
+<span class="c">// Publish 後，每個登入者只看得到自己負責的 Region</span></pre>
+  <div class="callout bridge"><span class="t">🔗 Power BI 對照</span>等同 Power BI 的 <strong>RLS role + USERPRINCIPALNAME()</strong>。Tableau 用 <code>USERNAME()</code>（Server 也可能是 <code>AD\account</code>），需搭配 Published Data Source 才安全。</div>
+
+  <h3>15.4 治理與血緣</h3>
+  <ul>
+    <li><strong>Tableau Catalog</strong>（Enterprise / Tableau+）：記錄資料血緣（Lineage）、影響分析（Impact Analysis）、資料品質警示（Data Quality Warnings）。</li>
+    <li><strong>Data Source Roles / Certification</strong>：標記「Certified / Deprecated」，協助使用者選對資料。</li>
+    <li><strong>External Tokens</strong>：讓 Snowflake / BigQuery 用 Tableau 發出的 token 做 SSO。</li>
+    <li><strong>Content Migration Tool / Tableau Content Migration Tool</strong>：批次搬移 Server 內容。</li>
+    <li><strong>REST API / Python <code>tableauserverclient</code></strong>：自動化发布、權限、重新整理。</li>
+  </ul>
+
+  <h3>15.5 訂閱與警示</h3>
+  <ul>
+    <li><strong>Subscription</strong>：定期 Email 寄送快照（每日/週）。</li>
+    <li><strong>Data Alert</strong>：當 KPI 超過閾值時發通知（需管理人開啟）。</li>
+    <li><strong>Slack / Teams 整合</strong>：Tableau Cloud 可將見解推到協作平台。</li>
+  </ul>
+</section>
+
+<section id="t-s16">
+  <h2><span class="num">16</span>效能優化 <span class="en">Performance Tuning</span></h2>
+  <p class="lead">慢，通常不是 Tableau 慢，而是資料粒度、計算順序、設計方式造成。</p>
+
+  <h3>16.1 optimize 的優先順序</h3>
+  <ol class="steps">
+    <li><strong>先用 Extract</strong>：欄式 <span class="en">.hyper</span> 通常比 Live 快 3–10 倍。必要時只提取需要的欄位與日期範圍。</li>
+    <li><strong>降低 Mark 數量</strong>：超過 10,000 個 mark 就該聚合。用 Bin / Group / 提高粒度。</li>
+    <li><strong>善用 Context Filter 與 Data Source Filter</strong>：先減資料再算。</li>
+    <li><strong>避免不必要的 Detail</strong>：Detail 架上的欄位會增加粒度。</li>
+    <li><strong>减少 LOD 的 FIXED 層級數量</strong>：可用 Prep 先算好。</li>
+    <li><strong>Server 端：Extract 排程離峰執行、啟用 Indexes（Tableau 2021+ 自動）</strong>。</li>
+  </ol>
+
+  <h3>16.2 Performance Recording</h3>
+  <ol class="steps">
+    <li>Help → <span class="en">Start Performance Recording</span>。</li>
+    <li>操作你要診斷的動作（載入圖表、切換篩選）。</li>
+    <li>Help → <span class="en">Stop Performance Recording</span>。</li>
+    <li>會產生一個 <code>.tde</code>，用 Tableau 開啟，看各事件的 <strong>Duration</strong> 與 <strong>Query</strong> 內容。</li>
+  </ol>
+  <div class="callout tip"><span class="t">💡 看什麼？</span>找 <code>Executing Query</code> 時間最長的事件，點開看產生的 SQL：是否 SELECT 了太多欄？是否沒有 WHERE？也可看 <code>Computing VizQL</code>（視覺算繪）是否過久。</div>
+
+  <h3>16.3 常见效能地雷</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th>地雷</th><th>影響</th><th>改善</th></tr></thead>
+    <tbody>
+      <tr><td>Cross Join 笛卡兒積</td><td>資料量爆炸</td><td>避免，或先用 Prep 聚合</td></tr>
+      <tr><td>高基數 COUNTD</td><td>很慢</td><td>先用 LOD 去重，或換成 COUNT(ID)</td></tr>
+      <tr><td>过多 Quick Filter（每個都發查詢）</td><td>來回多次</td><td>合併成單一 Parameter / 用 Apply 按鈕</td></tr>
+      <tr><td>Tooltip 放太多欄位</td><td>每个 mark 都額外查詢</td><td>只放必要欄位</td></tr>
+      <tr><td>Live 連線 + 大型資料庫</td><td>每次操作都查 DB</td><td>改 Extract 或 Aggregate Visible Fields</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="t-s17">
+  <h2><span class="num">17</span>AI：Tableau Agent / Pulse <span class="en">Generative AI in Tableau</span></h2>
+  <p class="lead">2025 年起，Tableau 的 AI 從Einstein 演進為 <strong>Tableau Agent</strong>（對話式建立/探索）與 <strong>Tableau Pulse</strong>（個人化指標見解）。</p>
+
+  <h3>17.1 Tableau Agent 能做什麼</h3>
+  <div class="grid g2">
+    <div class="card"><h4>🗣️ 制作中（Authoring）</h4><p>用自然語言要求「畫一個各地區每月銷售的折線圖並標註成長率」，Agent 直接建立 viz 與計算。Tableau Desktop 2025.1+、Web 編輯、Prep 2025.2+ 支援。</p></div>
+    <div class="card"><h4>📊 儀表中（Dashboard）</h4><p>自動摘要、見解，並讓使用者用自然語言問資料。作者可控制哪些工作表開放給 AI 查詢。</p></div>
+    <div class="card"><h4>🧹 Prep 中</h4><p>描述清理需求，Agent 建議步驟（最多 10 步），逐條套用，亦可undo。你仍是「human in the loop」。</p></div>
+    <div class="card"><h4>📚 Catalog 中</h4><p>自動草擬資料源/工作簿的說明（description），提升治理文件的完整度。</p></div>
+  </div>
+
+  <h3>17.2 Tableau Pulse</h3>
+  <ul>
+    <li>針對 <strong>Metric（指標）</strong> 做個人化追蹤，例如「營收、毛利、流失率」。</li>
+    <li>自動產生 <strong>Insight Digest（見解摘要）</strong>：告知变化幅度、異常、關鍵驅動因素。</li>
+    <li><strong>Ask（Q&A）</strong>：用自然語言提問，Pulse 以 metric 為核心回傳答案（「Pulse 語意配對」支援多語言）。</li>
+    <li>與 Slack / Email 整合，主動推送。</li>
+  </ul>
+
+  <div class="callout warn"><span class="t">⚠️ 啟用前提</span>
+    需 Tableau Cloud 站点管理員在 <span class="en">Settings → AI</span> 開啟；部分功能需 <strong>Tableau+</strong> 授權與 Salesforce 組織設定；Government Cloud 不適用。Data Stories 已於 2025.1 淘汰，由 Pulse 取代。
+  </div>
+
+  <h3>17.3 實務建議</h3>
+  <ol class="steps">
+    <li>先把 <strong>資料源描述、欄位同義詞（synonyms）</strong> 寫清楚，AI 問答才準。</li>
+    <li>在 Pulse 定義 Metric 時，明確設定維度（ Breakdowns）與比較區間。</li>
+    <li>AI 產生的計算欄位仍要人工複核語意，特別是 LOD 與 Filter 順序。</li>
+  </ol>
+</section>
+
+<section id="t-s18">
+  <h2><span class="num">18</span>Excel / Power Query / Power Pivot 對照表 & 學習路線 <span class="en">Cheat Sheet & Roadmap</span></h2>
+  <p class="lead">把你已經會的知識，直接搬到 Tableau。</p>
+
+  <h3>18.1 全方位對照表</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th>你的既有知識</th><th>Tableau 對應</th><th>關鍵差異</th></tr></thead>
+    <tbody>
+      <tr><td>Excel 試算表公式</td><td>Calculated Field（Row-level）</td><td>Tableau 是欄式运算、自動聚合，沒有儲存格概念</td></tr>
+      <tr><td>Excel 樞紐分析 Columns/Rows/Values</td><td>Columns / Rows / Marks</td><td>多出 Marks card 可控制 Color/Size/Detail 等通道</td></tr>
+      <tr><td>Power Query 的 Applied Steps</td><td>Tableau Prep 的 Changes pane</td><td>Prep 用流程圖節點，步驟可重排成分支</td></tr>
+      <tr><td>Power Query Append / Merge</td><td>Union / Join</td><td>Tableau 另有 Relationship（邏輯關係）</td></tr>
+      <tr><td>Power Pivot 資料模型 Relationship</td><td>Tableau Relationship</td><td>Tableau 多對多、查詢時決定粒度</td></tr>
+      <tr><td>DAX CALCULATE / ALL / ALLEXCEPT</td><td>LOD：FIXED / INCLUDE / EXCLUDE</td><td>LOD 写在計算欄位，不依赖篩選內容順序（除 Context）</td></tr>
+      <tr><td>DAX 時間智慧 SAMEPERIODLASTYEAR</td><td>LOOKUP(SUM([Sales]), -12)</td><td>Tableau 表計算在視圖層，DAX 在模型層</td></tr>
+      <tr><td>DAX What-if 參數</td><td>Parameter</td><td>Tableau 参数不需额外表</td></tr>
+      <tr><td>Power BI Service 資料集重新整理</td><td>Server/Cloud Extract Refresh</td><td>需設定排程與憑證</td></tr>
+      <tr><td>VertiPaq 欄式壓縮</td><td>.hyper Extract Engine</td><td>兩者都是記憶體內欄式引擎</td></tr>
+      <tr><td>rlS（資料列層級安全）</td><td>USERNAME() + User mapping + Filter</td><td>Tabular 用 DAX filter；Tableau 用計算欄位</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>18.2 學習路線圖（建議 4 週）</h3>
+  <div class="figure">
+    <svg viewBox="0 0 880 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Tableau 學習路線圖">
+      <defs><marker id="t-ar4" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon points="0 0,10 3.5,0 7" fill="#1f7a8c"/></marker></defs>
+      <rect x="20" y="70" width="180" height="80" rx="10" fill="#eef4ff" stroke="#2563eb"/><text x="110" y="98" text-anchor="middle" font-size="13" font-weight="bold">Week 1</text><text x="110" y="120" text-anchor="middle" font-size="11">介面 + 資料連接</text><text x="110" y="138" text-anchor="middle" font-size="10">基本圖表 + Show Me</text>
+      <rect x="230" y="70" width="180" height="80" rx="10" fill="#eefaf6" stroke="#059669"/><text x="320" y="98" text-anchor="middle" font-size="13" font-weight="bold">Week 2</text><text x="320" y="120" text-anchor="middle" font-size="11">計算 + LOD</text><text x="320" y="138" text-anchor="middle" font-size="10">Table Calc + 參數</text>
+      <rect x="440" y="70" width="180" height="80" rx="10" fill="#fff6ec" stroke="#d97706"/><text x="530" y="98" text-anchor="middle" font-size="13" font-weight="bold">Week 3</text><text x="530" y="120" text-anchor="middle" font-size="11">Filter + Action</text><text x="530" y="138" text-anchor="middle" font-size="10">Dashboard + Story</text>
+      <rect x="650" y="70" width="200" height="80" rx="10" fill="#f5f0ff" stroke="#7c3aed"/><text x="750" y="98" text-anchor="middle" font-size="13" font-weight="bold">Week 4</text><text x="750" y="120" text-anchor="middle" font-size="11">Prep + Publish</text><text x="750" y="138" text-anchor="middle" font-size="10">效能 + RLS + AI</text>
+      <line x1="200" y1="110" x2="228" y2="110" stroke="#1f7a8c" stroke-width="2" marker-end="url(#t-ar4)"/>
+      <line x1="410" y1="110" x2="438" y2="110" stroke="#1f7a8c" stroke-width="2" marker-end="url(#t-ar4)"/>
+      <line x1="620" y1="110" x2="648" y2="110" stroke="#1f7a8c" stroke-width="2" marker-end="url(#t-ar4)"/>
+      <text x="440" y="195" text-anchor="middle" font-size="12" fill="#475569">每天用「Sample - Superstore」資料練習 30 分鐘，效果最好</text>
+      <text x="440" y="215" text-anchor="middle" font-size="11" fill="#94a3b8">圖 18.1　四週學習路線</text>
+    </svg>
+  </div>
+
+  <h3>18.3 建議練習資料</h3>
+  <ul>
+    <li><strong>Sample - Superstore</strong>：Tableau 內建，最適合練 LOD 與儀表板。</li>
+    <li><strong>World Indicators / Global Superstore</strong>：練地圖與時間序列。</li>
+    <li><strong>Tableau Public Gallery</strong>：找作品拆解（Download workbook 研究別人的計算）。</li>
+    <li><strong>官方 Tableau Help（help.tableau.com，有繁中）</strong>：本文件多數細節即取自該處。</li>
+  </ul>
+
+  <div class="callout tip"><span class="t">🎯 最後提醒</span>
+    Tableau 的學習曲線在 <strong>LOD</strong> 與 <strong>Filter Order</strong> 這兩關。只要你能解釋「為什麼這個 FIXED LOD 沒被篩選影響」，你就已經超越大多數使用者了。把 Excel/Power Pivot 的直觉带来，但记得 Tableau 的計算是「視圖驱动」的。
+  </div>
+</section>
+
+</main>
+</article>
+<article class="doc-qlik" id="doc-qlik" data-doc="qlik">
+<header class="hero"><div class="hero-inner">
+  <div class="hero-inner">
+    <span class="eyebrow">DEEP RESEARCH · 繁體中文 + English Professional Terms</span>
+    <h1>Qlik 教學大全</h1>
+    <p>從 <strong>Associative 關聯式模型</strong>、Load Script、Set Analysis、Aggr、Range 函數，到 Sheet / Story、Section Access 安全、Hub 发布與效能調校。以你已熟悉的 <strong>Excel、Power Query、Power Pivot / DAX</strong> 作為對照橋梁，完整覆蓋每一個功能與細節。</p>
+    <div class="hero-meta"><span>📊 適用版本：Qlik Sense Cloud / Enterprise / Desktop（2025–2026）</span><span>🧭 章節：18</span><span>💡 含 SVG 示意圖 & 實作範例</span><span>🈶 繁中 + English</span></div>
+  </div>
+</div></header>
+<div class="doc-desc">18 章完整功能覆蓋：Associative 模型、Load Script、資料模型、Set Analysis、Aggr、Range、Section Access、QVD 與 AI。</div>
+<main>
+
+<section id="q-s1">
+  <h2><span class="num">1</span>Qlik 生態系全景 <span class="en">Qlik Ecosystem</span></h2>
+  <p class="lead">Qlik 的核心差異化是 <strong>Associative Engine（關聯式引擎）</strong>：資料 model 載入後，每個欄位值之間的關聯計算都即時存在，使用者點哪裡，引擎就立刻算出「哪些值可能、哪些被排除」。</p>
+
+  <div class="figure">
+    <svg viewBox="0 0 900 390" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Qlik 生態系流程圖">
+      <defs><marker id="q-ar" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon points="0 0,10 3.5,0 7" fill="#0a8f5b"/></marker></defs>
+      <rect x="10" y="20" width="180" height="70" rx="12" fill="#eef4ff" stroke="#2563eb"/><text x="100" y="48" text-anchor="middle" font-size="14" font-weight="bold" fill="#1e40af">Data Sources</text><text x="100" y="68" text-anchor="middle" font-size="11" fill="#475569">DB · Files · SaaS · QVD</text>
+      <rect x="230" y="20" width="200" height="70" rx="12" fill="#f5f0ff" stroke="#7c3aed"/><text x="330" y="48" text-anchor="middle" font-size="14" font-weight="bold" fill="#5b21b6">Data Load Editor</text><text x="330" y="68" text-anchor="middle" font-size="11" fill="#475569">Load Script · Transform · QVD</text>
+      <rect x="470" y="20" width="200" height="70" rx="12" fill="#eefaf6" stroke="#059669"/><text x="570" y="48" text-anchor="middle" font-size="14" font-weight="bold" fill="#065f46">Associative Engine</text><text x="570" y="68" text-anchor="middle" font-size="11" fill="#475569">In-memory · Selections</text>
+      <rect x="710" y="20" width="170" height="70" rx="12" fill="#fff6ec" stroke="#d97706"/><text x="795" y="48" text-anchor="middle" font-size="14" font-weight="bold" fill="#92400e">Sheets / Story</text><text x="795" y="68" text-anchor="middle" font-size="11" fill="#475569">Visualizations</text>
+      <line x1="190" y1="55" x2="228" y2="55" stroke="#0a8f5b" stroke-width="2" marker-end="url(#q-ar)"/>
+      <line x1="430" y1="55" x2="468" y2="55" stroke="#0a8f5b" stroke-width="2" marker-end="url(#q-ar)"/>
+      <line x1="670" y1="55" x2="708" y2="55" stroke="#0a8f5b" stroke-width="2" marker-end="url(#q-ar)"/>
+      <rect x="230" y="150" width="200" height="60" rx="10" fill="#f8fafc" stroke="#94a3b8"/><text x="330" y="176" text-anchor="middle" font-size="13" font-weight="bold">App（.qvf）</text><text x="330" y="194" text-anchor="middle" font-size="11" fill="#64748b">資料模型 + 指令碼 + 視覺化</text>
+      <rect x="470" y="150" width="200" height="60" rx="10" fill="#f8fafc" stroke="#94a3b8"/><text x="570" y="176" text-anchor="middle" font-size="13" font-weight="bold">Data Model Viewer</text><text x="570" y="194" text-anchor="middle" font-size="11" fill="#64748b">Tables · Keys · Synthetic</text>
+      <rect x="710" y="150" width="170" height="60" rx="10" fill="#f8fafc" stroke="#94a3b8"/><text x="795" y="176" text-anchor="middle" font-size="13" font-weight="bold">Consumers</text><text x="795" y="194" text-anchor="middle" font-size="11" fill="#64748b">Hub · Mobile · Embed</text>
+      <rect x="60" y="270" width="200" height="60" rx="10" fill="#fff" stroke="#e11d48"/><text x="160" y="296" text-anchor="middle" font-size="13" font-weight="bold" fill="#9f1239">QlikView</text><text x="160" y="314" text-anchor="middle" font-size="11" fill="#64748b">舊世代 · Dashboard 為主</text>
+      <rect x="330" y="270" width="200" height="60" rx="10" fill="#fff" stroke="#0d9488"/><text x="430" y="296" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f766e">Qlik Cloud / Enterprise</text><text x="430" y="314" text-anchor="middle" font-size="11" fill="#64748b">发布 · 權限 · Streams</text>
+      <rect x="600" y="270" width="240" height="60" rx="10" fill="#fff" stroke="#7c3aed"/><text x="720" y="296" text-anchor="middle" font-size="13" font-weight="bold" fill="#5b21b6">Insight Advisor / Answers</text><text x="720" y="314" text-anchor="middle" font-size="11" fill="#64748b">AI 建議圖表 · 自然語言問答</text>
+      <text x="450" y="375" text-anchor="middle" font-size="12" fill="#94a3b8">圖 1.1　Qlik 資料流與產品地圖</text>
+    </svg>
+    <figcaption>資料透過 Load Script 進入 Associative Engine，再以 Sheet 呈現；发布由 Qlik Cloud / Enterprise 的 Hub 管理。</figcaption>
+  </div>
+
+  <div class="grid g3">
+    <div class="card"><h4>🖥️ Qlik Sense Desktop</h4><p>免費單機版，上限 5 個 App / 10 個資料來源。適合學習與原型。</p></div>
+    <div class="card"><h4>☁️ Qlik Cloud Analytics</h4><p>SaaS 主流。含 Hub、Auth、Sharing、Insight Advisor、Answers、Alert。</p></div>
+    <div class="card"><h4>🏢 Qlik Sense Enterprise</h4><p>地端 / Kubernetes 部署，含 QMC（Management Console）、Streams、Section Access。</p></div>
+    <div class="card"><h4>📱 QlikView</h4><p>舊世代產品，以開發導向的高速 Dashboard 聞名。新專案多半走 Sense。</p></div>
+    <div class="card"><h4>🔗 Qlik Data Integration</h4><p>前身 Attunity / Qlik Replicate：CDC 異動資料擷取、自動化 Data Warehouse。</p></div>
+    <div class="card"><h4>📄 Qlik NPrinting / Answers</h4><p>NPrinting 做排程報表（PDF/Excel）；Answers 做自然語言問答。</p></div>
+  </div>
+
+  <div class="callout bridge"><span class="t">🔗 與你熟悉的 Excel 世界對照</span>
+    Qlik 的 <strong>Associative Engine</strong> ≈ Power Pivot 的 <strong>VertiPaq + 雙向 Relationship</strong>，但更激進：沒有預先定義的「Active Relationship」，所有欄位間的關聯都存在。Load Script ≈ <strong>Power Query M + Power Pivot 計算欄位</strong> 的混合體；Set Analysis ≈ <strong>CALCULATE 的篩選覆寫</strong>。
+  </div>
+</section>
+
+<section id="q-s2">
+  <h2><span class="num">2</span>安裝、授權與介面導覽 <span class="en">UI & Workspace</span></h2>
+  <p class="lead">Qlik Sense 的介面分成三個模式：<span class="en">Hub（瀏覽/探索）</span>、<span class="en">App Overview</span>、<span class="en">Sheet Editor（编辑模式）</span>。</p>
+
+  <h3>2.1 三種建構視角</h3>
+  <div class="grid g3">
+    <div class="card"><h4>🧭 Discover</h4><p>一般使用者視角：點 Filter、看圖表、探索資料。可切換 Sheet、Bookmark。</p></div>
+    <div class="card"><h4>🛠️ App Overview</h4><p>列出 Data model、Load script、Sheets、Variables；按 <strong>Prepare</strong> 進入。</p></div>
+    <div class="card"><h4>🎨 Sheet Editor</h4><p>拖曳視覺化物件到畫布，右側面板設定 Dimension / Measure / Appearance。</p></div>
+  </div>
+
+  <h3>2.2 Sheet Editor 四大區塊</h3>
+  <div class="figure">
+    <svg viewBox="0 0 880 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Qlik Sense Sheet Editor 介面">
+      <rect x="10" y="10" width="860" height="310" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+      <rect x="10" y="10" width="860" height="36" rx="12" fill="#076b45"/><text x="30" y="33" font-size="13" fill="#fff">Qlik Sense　·　App: Sales Analysis　·　[Discover] [Prepare] [Script] [Edit]</text>
+      <rect x="20" y="58" width="170" height="250" rx="8" fill="#fff" stroke="#94a3b8"/><text x="30" y="80" font-size="12" font-weight="bold" fill="#076b45">Assets panel</text>
+      <text x="30" y="106" font-size="11">Charts（Bar / Line / KPI…）</text><text x="30" y="126" font-size="11">Filters</text><text x="30" y="146" font-size="11">Text &amp; images</text><text x="30" y="166" font-size="11">Containers</text>
+      <text x="30" y="200" font-size="11" font-weight="bold">Fields</text><text x="30" y="222" font-size="11">▾ Dimensions</text><text x="40" y="242" font-size="11">Year · Region · Product</text><text x="30" y="266" font-size="11">▾ Measures</text><text x="40" y="286" font-size="11">Sales · Profit</text>
+      <rect x="202" y="58" width="480" height="250" rx="8" fill="#fff" stroke="#94a3b8"/><text x="442" y="190" text-anchor="middle" font-size="13" fill="#94a3b8">Sheet 畫布（拖曳物件到此）</text>
+      <rect x="694" y="58" width="176" height="250" rx="8" fill="#f5f0ff" stroke="#7c3aed"/><text x="706" y="80" font-size="12" font-weight="bold" fill="#5b21b6">Properties panel</text>
+      <text x="706" y="106" font-size="11">Data：Dimension / Measure</text><text x="706" y="126" font-size="11">Sorting</text><text x="706" y="146" font-size="11">Appearance</text><text x="706" y="166" font-size="11">Colors / Labels</text>
+      <text x="706" y="200" font-size="11" font-weight="bold">Add data</text><text x="706" y="222" font-size="11">Fields / Expressions</text><text x="706" y="242" font-size="11">Master items</text>
+      <text x="440" y="325" text-anchor="middle" font-size="11" fill="#94a3b8">圖 2.1　Qlik Sense Sheet Editor 配置</text>
+    </svg>
+  </div>
+
+  <h3>2.3 三種資料物件來源</h3>
+  <ul>
+    <li><strong>Fields（欄位）</strong>：直接從資料模型拖欄位。</li>
+    <li><strong>Expressions（運算式）</strong>：即時寫 <code>Sum(Sales)</code> 之類的表達式。</li>
+    <li><strong>Master Items（主項目）</strong>：集中定義 Master Dimension / Master Measure，全 App 重用，改一次全部同步。<br><strong>對應：</strong>Power BI 的 <em>資料集量值 / Calculation Group</em>。</li>
+  </ul>
+
+  <div class="callout note"><span class="t">📌 版本差異</span>Qlik Sense Desktop 免費但有限制；Qlik Cloud 的 Hub 以瀏覽器為主；Enterprise 另有 <span class="en">QMC</span> 做使用者、授權、Stream、排程管理。學習階段用 Desktop 或 Cloud Trial 即可。</div>
+</section>
+
+<section id="q-s3">
+  <h2><span class="num">3</span>Associative 關聯式模型（核心） <span class="en">The Associative Difference</span></h2>
+  <p class="lead">這是 Qlik 與其他 BI 工具最根本的差異，也是你必須先建立的思維模型。</p>
+
+  <h3>3.1 什麼是 Associative？</h3>
+  <p>傳統工具（含 Power Pivot / Tableau）的路徑是：<strong>先由模型/查詢決定 filtered set，再算出結果</strong>。Qlik 則是把所有欄位值放進一個關聯矩陣，任何 selection 都會即在算出四種狀態：</p>
+  <div class="grid g2">
+    <div class="card"><h4>🟢 Selected（已選取）</h4><p>綠底 + 勾號。你主動點的值。</p></div>
+    <div class="card"><h4>⚪ Possible（可能）</h4><p>白色。與目前 selection 相關聯、可以再點的值。</p></div>
+    <div class="card"><h4>🔘 Alternative（替代）</h4><p>淺灰。在同一欄位中「未被選取但本來可能」的值，點它會展開而不是縮小選擇。</p></div>
+    <div class="card"><h4>⚫ Excluded（排除）</h4><p>深灰。與 selection 無關聯，被邏輯排除。</p></div>
+  </div>
+
+  <div class="figure">
+    <svg viewBox="0 0 880 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Qlik 關聯選擇狀態示意">
+      <text x="440" y="28" text-anchor="middle" font-size="15" font-weight="bold" fill="#076b45">點選 Decade = 1910s 後的連鎖反應</text>
+      <rect x="40" y="60" width="240" height="200" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+      <text x="160" y="85" text-anchor="middle" font-size="13" font-weight="bold">Filter：Decade</text>
+      <rect x="60" y="100" width="200" height="30" rx="6" fill="#16a34a"/><text x="160" y="120" text-anchor="middle" font-size="12" fill="#fff">✓ 1910s（Selected）</text>
+      <rect x="60" y="136" width="200" height="28" rx="6" fill="#e2e8f0"/><text x="160" y="155" text-anchor="middle" font-size="12" fill="#64748b">1920s（Alternative）</text>
+      <rect x="60" y="170" width="200" height="28" rx="6" fill="#e2e8f0"/><text x="160" y="189" text-anchor="middle" font-size="12" fill="#64748b">1930s（Alternative）</text>
+      <rect x="330" y="60" width="240" height="200" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+      <text x="450" y="85" text-anchor="middle" font-size="13" font-weight="bold">Filter：Year</text>
+      <rect x="350" y="100" width="200" height="28" rx="6" fill="#fff" stroke="#94a3b8"/><text x="450" y="119" text-anchor="middle" font-size="12">1914（Possible）</text>
+      <rect x="350" y="134" width="200" height="28" rx="6" fill="#fff" stroke="#94a3b8"/><text x="450" y="153" text-anchor="middle" font-size="12">1918（Possible）</text>
+      <rect x="350" y="168" width="200" height="28" rx="6" fill="#475569"/><text x="450" y="187" text-anchor="middle" font-size="12" fill="#fff">1920（Excluded）</text>
+      <rect x="350" y="202" width="200" height="28" rx="6" fill="#475569"/><text x="450" y="221" text-anchor="middle" font-size="12" fill="#fff">1921（Excluded）</text>
+      <rect x="620" y="60" width="220" height="200" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+      <text x="730" y="85" text-anchor="middle" font-size="13" font-weight="bold">Filter：Product</text>
+      <rect x="640" y="100" width="180" height="28" rx="6" fill="#fff" stroke="#94a3b8"/><text x="730" y="119" text-anchor="middle" font-size="12">A（Possible）</text>
+      <rect x="640" y="134" width="180" height="28" rx="6" fill="#475569"/><text x="730" y="153" text-anchor="middle" font-size="12" fill="#fff">B（Excluded）</text>
+      <text x="440" y="295" text-anchor="middle" font-size="11" fill="#94a3b8">圖 3.1　不同欄位間為邏輯 AND；同一欄位內為 OR</text>
+    </svg>
+    <figcaption>選 1910s 後，Year 中 1914–1919 變白（possible），1920+ 變深灰（excluded）。若再選 1918，Decade 中其他值會從「替代」轉成「排除」。</figcaption>
+  </div>
+
+  <h3>3.2 第五種狀態：Selected Excluded</h3>
+  <p>當你先選了 <code>1910s</code> 與 <code>1920s</code>，再選 <code>Year = 1918</code>，此時 <code>1920s</code> 仍是「已選取」但被邏輯排除 → <strong>深灰底 + 勾號</strong>。这是 Qlik 獨有的状態，用來避免使用者困惑「我明明點了它」。</p>
+
+  <h3>3.3 與 Power Pivot 的關鍵差異</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th>面向</th><th>Power Pivot / DAX</th><th>Qlik Associative</th></tr></thead>
+    <tbody>
+      <tr><td>Relationship</td><td>需明確定義，單向篩選（預設）</td><td>載入時自動建立，所有欄位關聯皆存在，雙向</td></tr>
+      <tr><td>篩選</td><td>Slicer 先过滤再算量值</td><td>任何 selection 即時重算 entire association</td></tr>
+      <tr><td>排除的能見度</td><td>看不到「被排除的值」</td><td>看得到（深灰），這是 Qlik 的核心洞察</td></tr>
+      <tr><td>跨欄位邏輯</td><td>AND（不同 slicer）</td><td>AND；同欄位內為 OR</td></tr>
+      <tr><td>Context 覆寫</td><td>CALCULATE + ALL()</td><td>Set Analysis <code>{1&lt;Year={2025}&gt;}</code></td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="callout tip"><span class="t">💡 快速体验</span>在 Qlik Sense 點任一 Filter 值，注意其他 Filter 面板的顏色變化；按 <span class="kbd">Ctrl + 0</span> 清除所有選取。這就是 Associative 最快的理解方式。</div>
+</section>
+<section id="q-s4">
+  <h2><span class="num">4</span>Load Script：資料載入與轉換 <span class="en">Data Load Editor</span></h2>
+  <p class="lead">Load Script 是你與 Qlik 資料模型的接觸點。它同時具備 Power Query 的 ETL 能力和 Power Pivot 的計算欄位能力。</p>
+
+  <h3>4.1 基本語法</h3>
+  <pre><span class="c">// 標準載入：FROM 資料源</span>
+Sales:
+LOAD
+    OrderID,
+    OrderDate,
+    CustomerID,
+    Product,
+    Sales,
+    Profit,
+    Year(OrderDate) <span class="k">as</span> Year,
+    Month(OrderDate) <span class="k">as</span> Month
+FROM [lib://DataFiles/orders.xlsx]
+(ooxml, embedded labels, table is Sheet1);
+
+<span class="c">// 內嵌載入（inline），適合練習</span>
+Budget:
+LOAD * <span class="k">inline</span> [
+    Year, Budget
+    2024, 1000000
+    2025, 1200000
+];</pre>
+  <div class="callout bridge"><span class="t">🔗 Power Query 對照</span>
+    <code>LOAD ... FROM ...</code> ≈ <code>Source → Csv.Document / Excel.Workbook</code>；<code>as</code> 建立新欄位 ≈ <strong>Added Custom Column</strong>；<code>Where</code> ≈ <strong>Filtered Rows</strong>；<code>Group By</code> ≈ <strong>Grouped By</strong>。差別是 Qlik 用 <strong>腳本語言</strong>（可變數、迴圈、條件），Power Query 用 M 函數式語言。
+  </div>
+
+  <h3>4.2 常用前綴（Prefixes）</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th>前綴</th><th>用途</th><th>例子</th></tr></thead>
+    <tbody>
+      <tr><td><span class="en">WHERE</span></td><td>列篩選</td><td><code>LOAD * WHERE Sales &gt; 0;</code></td></tr>
+      <tr><td><span class="en">WHILE</span></td><td>重複產生列</td><td><code>LOAD * WHILE IterNo() &lt;= 12;</code></td></tr>
+      <tr><td><span class="en">GROUP BY</span></td><td>聚合</td><td><code>LOAD Year, Sum(Sales) as Total GROUP BY Year;</code></td></tr>
+      <tr><td><span class="en">ORDER BY</span></td><td>排序</td><td><code>LOAD * ORDER BY OrderDate;</code></td></tr>
+      <tr><td><span class="en">DISTINCT</span></td><td>去重</td><td><code>LOAD DISTINCT CustomerID;</code></td></tr>
+      <tr><td><span class="en">RESIDENT</span></td><td>從已載入表再讀</td><td><code>LOAD * RESIDENT Sales;</code></td></tr>
+      <tr><td><span class="en">CONCATENATE</span></td><td>垂直合併（Union）</td><td><code>CONCATENATE(Sales) LOAD * FROM ...;</code></td></tr>
+      <tr><td><span class="en">JOIN / KEEP</span></td><td>水平合併</td><td><code>LEFT JOIN (Sales) LOAD ...;</code></td></tr>
+      <tr><td><span class="en">MAPPING ... USING</span></td><td>查表映射</td><td><code>ApplyMap('MapRegion', [Region])</code></td></tr>
+      <tr><td><span class="en">INCREMENTAL</span>（QVD）</td><td>增量載入</td><td>見第 15 章</td></tr>
+      <tr><td><span class="en">QUALIFY / UNQUALIFY</span></td><td>欄位名前綴（避免自動關聯）</td><td><code>QUALIFY *;</code></td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>4.3 實際例子：清理 + 映射 + 聚合</h3>
+  <pre><span class="c">// Step 1: 建立映射表（如同 VLOOKUP）</span>
+RegionMap:
+MAPPING LOAD * <span class="k">inline</span> [
+    Code, Region
+    N, 北區
+    S, 南區
+    E, 東區
+    W, 西區
+];
+
+<span class="c">// Step 2: 載入並清理</span>
+Orders:
+LOAD
+    OrderID,
+    Trim(CustomerName) <span class="k">as</span> Customer,
+    ApplyMap('RegionMap', RegionCode, '未知') <span class="k">as</span> Region,
+    Date#(OrderDateStr, 'YYYY/MM/DD') <span class="k">as</span> OrderDate,
+    Sales,
+    <span class="k">if</span>(Sales &gt; 10000, '大額', '一般') <span class="k">as</span> OrderSize
+FROM [lib://Data/orders.csv] (txt, delimiter is ',', embedded labels)
+WHERE IsNum(Sales);
+
+<span class="c">// Step 3: 以 Resident 產生年度彙總表</span>
+Yearly:
+LOAD
+    Year(OrderDate) <span class="k">as</span> Year,
+    Sum(Sales) <span class="k">as</span> YearSales,
+    Count(DISTINCT OrderID) <span class="k">as</span> OrderCount
+RESIDENT Orders
+GROUP BY Year(OrderDate);
+
+<span class="c">// Step 4: 丟掉不需要的中間表</span>
+DROP TABLE Orders;</pre>
+
+  <h3>4.4 變數與控制語句</h3>
+  <pre><span class="k">SET</span> vCurrentYear = 2025;         <span class="c">// SET 不計算，直接存字串</span>
+<span class="k">LET</span>  vStartDate = MakeDate(2025,1,1); <span class="c">// LET 會計算</span>
+
+<span class="k">IF</span> vCurrentYear &gt;= 2025 <span class="k">THEN</span>
+    LOAD * FROM [lib://Data/2025.qvd] (qvd);
+<span class="k">ELSE</span>
+    LOAD * FROM [lib://Data/archive.qvd] (qvd);
+<span class="k">END IF</span>
+
+<span class="k">FOR</span> i = 1 <span class="k">TO</span> 12
+    LOAD * FROM [lib://Data/month_$(i).qvd] (qvd);
+<span class="k">NEXT</span> i</pre>
+  <div class="callout note"><span class="t">📌 SET vs LET</span><code>SET x = 1+1;</code> → x 是字串 "1+1"；<code>LET x = 1+1;</code> → x 是數值 2。這是初學者最常踩的坑。<br>另外 <code>$(變數)</code> 是「展開（expansion）」語法，在載入前就替換成值。</div>
+</section>
+
+<section id="q-s5">
+  <h2><span class="num">5</span>資料模型設計最佳實踐 <span class="en">Data Model Design</span></h2>
+  <p class="lead">Qlik 會自動以「同名字欄位」建立關聯。好的模型 = 好的欄位命名 + 避免環狀與合成鍵。</p>
+
+  <h3>5.1 星型模型（Star Schema）</h3>
+  <div class="figure">
+    <svg viewBox="0 0 880 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Qlik 星型模型">
+      <rect x="340" y="110" width="200" height="80" rx="10" fill="#0a8f5b"/><text x="440" y="142" text-anchor="middle" font-size="14" fill="#fff" font-weight="bold">Fact: Sales</text><text x="440" y="164" text-anchor="middle" font-size="11" fill="#d5f2e3">OrderID · DateKey · CustKey · Amount</text>
+      <rect x="60" y="30" width="190" height="70" rx="10" fill="#eef4ff" stroke="#2563eb"/><text x="155" y="58" text-anchor="middle" font-size="12" font-weight="bold">DimDate</text><text x="155" y="78" text-anchor="middle" font-size="10">DateKey · Year · Month</text>
+      <rect x="630" y="30" width="190" height="70" rx="10" fill="#eefaf6" stroke="#059669"/><text x="725" y="58" text-anchor="middle" font-size="12" font-weight="bold">DimCustomer</text><text x="725" y="78" text-anchor="middle" font-size="10">CustKey · Name · Region</text>
+      <rect x="60" y="210" width="190" height="70" rx="10" fill="#fff6ec" stroke="#d97706"/><text x="155" y="238" text-anchor="middle" font-size="12" font-weight="bold">DimProduct</text><text x="155" y="258" text-anchor="middle" font-size="10">ProdKey · Category</text>
+      <rect x="630" y="210" width="190" height="70" rx="10" fill="#f5f0ff" stroke="#7c3aed"/><text x="725" y="238" text-anchor="middle" font-size="12" font-weight="bold">DimStore</text><text x="725" y="258" text-anchor="middle" font-size="10">StoreKey · City</text>
+      <line x1="250" y1="65" x2="360" y2="125" stroke="#0a8f5b" stroke-width="2"/>
+      <line x1="630" y1="65" x2="520" y2="125" stroke="#0a8f5b" stroke-width="2"/>
+      <line x1="250" y1="245" x2="360" y2="175" stroke="#0a8f5b" stroke-width="2"/>
+      <line x1="630" y1="245" x2="520" y2="175" stroke="#0a8f5b" stroke-width="2"/>
+      <text x="440" y="295" text-anchor="middle" font-size="11" fill="#94a3b8">圖 5.1　Qlik 推薦星型模型（Key 欄位同名自動關聯）</text>
+    </svg>
+  </div>
+  <p>Qlik 不需要額外宣告 Relationship；只要有相同欄名（例如 <code>CustKey</code>），關聯就自動建立。這點比 Power Pivot 省事，但也更容易因為欄名不小心相同而產生错误关联。</p>
+
+  <h3>5.2 Synthetic Keys（合成鍵）</h3>
+  <p>當兩張表共享 <strong>兩個以上</strong>相同欄位時，Qlik 會建立一個合成鍵表（如 <code>$Synth1</code>）。</p>
+  <div class="callout warn"><span class="t">⚠️ 該不該擔心？</span>
+    少數合成鍵是正常的；但若出現 <code>$Synth1</code>、<code>$Synth2</code> 一堆，通常代表資料模型有問題。<br><strong>解法：</strong>用 <span class="en">QUALIFY</span> 讓不需要關聯的欄位加上前綴，或重新命名欄位（例如 <code>OrderDate</code> vs <code>ShipDate</code> 不該同名）。
+  </div>
+  <pre><span class="c">// 避免兩張表因 OrderDate + CustomerID 同時相同而產生合成鍵</span>
+<span class="k">QUALIFY</span> *;
+<span class="k">UNQUALIFY</span> CustomerID;   <span class="c">// 只保留 CustomerID 做關聯</span>
+LOAD * FROM [shipments.qvd] (qvd);
+<span class="k">UNQUALIFY</span> *;</pre>
+
+  <h3>5.3 Circular References（環狀參考）</h3>
+  <p>當 A→B→C→A 形成閉環，Qlik 會警告 <em>Circular reference</em> 並可能給出錯誤數字。解法：</p>
+  <ul>
+    <li>用 <span class="en">Link Table</span>：把所有 key 抽到一張osine中間表，打破環。</li>
+    <li>或用 <span class="en">Concatenate</span> 把事實表合併。</li>
+    <li>或在欄位上用 <code>`欄位`</code>（反引號）切斷特定關聯。</li>
+  </ul>
+
+  <h3>5.4 欄位命名守則</h3>
+  <ul>
+    <li>Key 用一致名稱：<code>CustomerID</code>、<code>ProductID</code>、<code>DateKey</code>。</li>
+    <li>度量不要和維度同名（<code>Sales</code> 欄位 vs <code>Sum(Sales)</code> 量值）。</li>
+    <li>用 <span class="en">Master Items</span> 統一命名與描述，避免同義不同名。</li>
+    <li>日期欄位用 <code>Date</code> type 並統一格式，方便 <code>Year()/Month()</code>。</li>
+  </ul>
+
+  <div class="callout bridge"><span class="t">🔗 Power Pivot 對照</span>
+    Power Pivot 也要星型模型，但你需要 <strong>手動建立 Relationship</strong> 且要注意單向篩選；Qlik 是 <strong>自動關聯</strong>，但代價是要自己避免合成鍵與環狀參考。兩者都 favor「事实表 + 维度表」的設計。
+  </div>
+</section>
+
+<section id="q-s6">
+  <h2><span class="num">6</span>工作表與視覺化大全 <span class="en">Sheets & Visualizations</span></h2>
+  <p class="lead">Qlik Sense 內建 30+ 種圖表。重點是理解 <strong>Dimension / Measure / Expression</strong> 三件組。</p>
+
+  <h3>6.1 核心圖表速查</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th>圖表</th><th>適合</th><th>關鍵設定</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Bar / Column</strong></td><td>類別比較</td><td>Dimension = Region，Measure = Sum(Sales)；可 Group / Stack</td></tr>
+      <tr><td><strong>Line</strong></td><td>時間趨勢</td><td>Dimension = Year/Month，可多條線</td></tr>
+      <tr><td><strong>Area</strong></td><td>累積趨勢</td><td>Line 改 Area；可 Stacked</td></tr>
+      <tr><td><strong>Pie / Donut</strong></td><td>占比（少類別）</td><td>Dimension + Measure；可 Other 合併</td></tr>
+      <tr><td><strong>Scatter Plot</strong></td><td>兩度量相關</td><td>X = Sum(Sales)，Y = Sum(Profit)，Bubble size 可加第三度量</td></tr>
+      <tr><td><strong>Treemap</strong></td><td>部分對全體</td><td>Dimension 階層 + Measure = Size + Color</td></tr>
+      <tr><td><strong>KPI</strong></td><td>單一數字 + 趨勢</td><td>Measure + 比較（vs 前期 / vs 目標）</td></tr>
+      <tr><td><strong>Table / Straight Table</strong></td><td>明細 + 小計</td><td>可加 Total / Subtotal、Conditional 顯示</td></tr>
+      <tr><td><strong>Pivot Table</strong></td><td>交叉分析</td><td> Columns 與 Rows 都可放維度，展開/收合</td></tr>
+      <tr><td><strong>Filter Pane</strong></td><td>選取控制</td><td>可設 Search / Lock / Cell style</td></tr>
+      <tr><td><strong>Map</strong></td><td>地理</td><td>Geographic dimension；可泡泡/填色/路線</td></tr>
+      <tr><td><strong>Combo Chart</strong></td><td>Bar + Line</td><td>雙 Y 軸，可同步</td></tr>
+      <tr><td><strong>Box Plot</strong></td><td>分布</td><td>需 Calculate quartiles 設定</td></tr>
+      <tr><td><strong>Distribution Plot</strong></td><td>密度 / 常態</td><td>可選 Density / Box / Normal</td></tr>
+      <tr><td><strong>Histogram</strong></td><td>次數分布</td><td>Bins 自動或自訂</td></tr>
+      <tr><td><strong>Waterfall</strong></td><td>增減變化</td><td>可累積 + 正負色</td></tr>
+      <tr><td><strong>Funnel</strong></td><td>convertion 階段</td><td>用 Bar + 標籤</td></tr>
+      <tr><td><strong>Gantt / Timeline</strong></td><td>時程</td><td>需StartDate/EndDate</td></tr>
+      <tr><td><strong>Bullet Chart</strong></td><td>實際 vs 目標</td><td>Measure + Target + ranges</td></tr>
+      <tr><td><strong>Network / Sankey</strong></td><td>關係流</td><td>Extension 或 2023+ 原生</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>6.2 Dimension 與 Measure 的寫法</h3>
+  <pre><span class="c">// Dimension：可用 expression 產生</span>
+<span class="k">if</span>(Year &gt;= 2024, '近期', '早期')
+
+<span class="c">// Measure：標準聚合</span>
+Sum(Sales) / Sum(Quantity)      <span class="c">// 平均單價</span>
+Count(DISTINCT CustomerID)      <span class="c">// 客戶數</span>
+
+<span class="c">// 條件式 Measure（只算某个條件）</span>
+Sum( <span class="k">if</span>(Region = '北區', Sales, 0) )
+
+<span class="c">// AGGR 產生的虚拟維度（見第 8 章）</span>
+Aggr( Sum(Sales), CustomerID )</pre>
+
+  <h3>6.3 Appearance 設定重點</h3>
+  <ul>
+    <li><strong>Colors</strong>：By dimension / By measure / Custom；可用 <code> if </code>  expression 指定颜色，例如 <code>if(Sum(Profit)&lt;0, red(), green())</code>。</li>
+    <li><strong>Data labels</strong>：可顯示數值、百分比、標籤。</li>
+    <li><strong>Sorting</strong>：By measure / By dimension / By expression，可自訂升序降序。</li>
+    <li><strong>Show conditions</strong>：用 expression 控制物件是否顯示（例如 <code>GetSelectedCount(Region)&gt;0</code>）。</li>
+    <li><strong>Alternate states（進階）</strong>：建立多個selection state 做 A/B 比較（例如 State A 選 2024，State B 選 2025，同一圖並排）。</li>
+  </ul>
+
+  <div class="callout tip"><span class="t">💡 Master Items 的重要性</span>
+    把常用 <code>Sum(Sales)</code> 存成 Master Measure「營收」，並寫 Description。之後所有圖表直接拖「營收」；若要改成 <code>Sum(Sales)-Sum(Return)</code>，只改一處。這是 Qlik 版的「單一真相來源」。
+  </div>
+</section>
+
+<section id="q-s7">
+  <h2><span class="num">7</span>Set Analysis 深度解析 <span class="en">Set Analysis</span></h2>
+  <p class="lead">Set Analysis 是 Qlik 最強大的功能，也是門檻最高的地方。它讓你「暫時無視或覆寫目前選取」來做計算。</p>
+
+  <h3>7.1 基本語法</h3>
+  <pre>Sum( {&lt;Year={2025}&gt;} Sales )</pre>
+  <p>花括號 <code>{...}</code> 內就是 set expression，放在聚合函數裡。完整結構：</p>
+  <pre>{ <span class="f">identifier</span>&lt;<span class="k">field</span>={<span class="s">element set</span>}; <span class="k">field2</span> -= {...}&gt; } 聚合(expr)</pre>
+  <div class="grid g3">
+    <div class="card"><h4>🔹 Identifier</h4><p><code>$</code> = 目前選取（預設）<br><code>1</code> = 全部資料（忽略所有選取）<br><code>BookmarkName</code> = 書籤狀態</p></div>
+    <div class="card"><h4>🔹 Operator</h4><p><code>=</code> 取代<br><code>+=</code> 加入<br><code>-=</code> 排除<br><code>*=</code> 交集<br><code>/=</code> 對稱差</p></div>
+    <div class="card"><h4>🔹 Modifier</h4><p><code>&lt;Year={2025}&gt;</code><br><code>&lt;Cust={'A','B'}&gt;</code><br><code>&lt;Region&gt;</code>（清空該欄位選取）</p></div>
+  </div>
+
+  <h3>7.2 常見範例</h3>
+  <pre><span class="c">// 1. 不管使用者選了哪一年，永遠算 2025 的銷售</span>
+Sum({1&lt;Year={2025}&gt;} Sales)
+
+<span class="c">// 2. 在目前選取基礎上，覆寫 Year 為 2025</span>
+Sum({$&lt;Year={2025}&gt;} Sales)      <span class="c">// $ 可省略</span>
+
+<span class="c">// 3. 排除某類別</span>
+Sum({&lt;Category-={'Clearance'}&gt;} Sales)
+
+<span class="c">// 4. 加入（不管目前是否選取）</span>
+Sum({&lt;Region+={'北區'}&gt;} Sales)
+
+<span class="c">// 5. 清空 Country 的選取，但保留其他欄位</span>
+Sum({&lt;Country&gt;} Sales)
+
+<span class="c">// 6. 今年 vs 去年（用到變數）</span>
+Sum({&lt;Year={$(vYear)}&gt;} Sales)
+Sum({&lt;Year={$(vYear)-1}&gt;} Sales)
+
+<span class="c">// 7. YoY 成長率</span>
+(Sum({&lt;Year={$(vYear)}&gt;} Sales) - Sum({&lt;Year={$(vYear)-1}&gt;} Sales))
+/ Sum({&lt;Year={$(vYear)-1}&gt;} Sales)
+
+<span class="c">// 8. P() / E()：可能值 / 排除值</span>
+Sum({&lt;Customer=P(Region={'北區'})&gt;} Sales)
+Sum({&lt;Customer=E(Region={'北區'})&gt;} Sales)
+
+<span class="c">// 9. 萬用字元與條件</span>
+Sum({&lt;Product={'A*'}&gt;} Sales)
+Sum({&lt;Sales={'&gt;1000'}&gt;} Sales)</pre>
+
+  <h3>7.3 新的 Set Analysis 語法（2022 年 8 月後）</h3>
+  <p>官方新增了「外層 set expression」，可寫在聚合外面，讓一個 set 影響後面所有聚合，並更容易重複運用 Master Measure：</p>
+  <pre><span class="c">// 舊語法：每個聚合都要寫一次</span>
+Sum({&lt;Year={2025}&gt;} Sales) / Count({&lt;Year={2025}&gt;} CustomerID)
+
+<span class="c">// 新語法：外層一次搞定</span>
+{&lt;Year={2025}&gt;} Sum(Sales) / Count(CustomerID)
+
+<span class="c">// 套用到 Master Measure</span>
+{&lt;Year={2025}&gt;} [Master Measure: 客單價]
+
+<span class="c">// 用括號限定 scope（不影響外面的 Avg）</span>
+( {&lt;Year={2025}&gt;} Sum(Sales) / Count(CustomerID) ) - Avg(CustomerSales)</pre>
+  <div class="callout note"><span class="t">📌 繼承規則</span>內層 set 若沒有 identifier（只有 modifier），會繼承外層 context；若有 <code>$</code> 或 <code>1</code>，就不繼承而是用自己的 identifier。<code>Aggr()</code> 內部的 set 不會繼承外層 aggregation 的 set，但會繼承写在最外面的 set。初學者先記「簡單用法」即可。</div>
+
+  <div class="figure">
+    <svg viewBox="0 0 880 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Set Analysis 概念示意">
+      <rect x="40" y="40" width="230" height="170" rx="12" fill="#eef4ff" stroke="#2563eb"/>
+      <text x="155" y="68" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e40af">目前選取（$）</text>
+      <circle cx="110" cy="130" r="45" fill="#93c5fd" opacity="0.6"/><text x="110" y="135" text-anchor="middle" font-size="11">Region=北區</text>
+      <circle cx="190" cy="130" r="45" fill="#bfdbfe" opacity="0.6"/><text x="190" y="135" text-anchor="middle" font-size="11">Year=2025</text>
+      <text x="155" y="195" text-anchor="middle" font-size="11" fill="#475569">只算交集資料</text>
+      <rect x="320" y="40" width="230" height="170" rx="12" fill="#f5f0ff" stroke="#7c3aed"/>
+      <text x="435" y="68" text-anchor="middle" font-size="13" font-weight="bold" fill="#5b21b6">全部資料（1）</text>
+      <circle cx="390" cy="130" r="55" fill="#c4b5fd" opacity="0.5"/><circle cx="470" cy="130" r="55" fill="#ddd6fe" opacity="0.5"/>
+      <text x="435" y="195" text-anchor="middle" font-size="11" fill="#475569">忽略所有選取</text>
+      <rect x="600" y="40" width="240" height="170" rx="12" fill="#eefaf6" stroke="#059669"/>
+      <text x="720" y="68" text-anchor="middle" font-size="13" font-weight="bold" fill="#065f46">Set Modifier</text>
+      <text x="620" y="105" font-size="11">&lt;Year={2025}&gt; → 覆寫</text>
+      <text x="620" y="133" font-size="11">&lt;Region+={'北'}&gt; → 加入</text>
+      <text x="620" y="161" font-size="11">&lt;Cat-={'X'}&gt; → 排除</text>
+      <text x="620" y="189" font-size="11">&lt;Country&gt; → 清空</text>
+      <text x="440" y="235" text-anchor="middle" font-size="11" fill="#94a3b8">圖 7.1　Set Analysis 的三種資料範圍</text>
+    </svg>
+  </div>
+
+  <div class="callout bridge"><span class="t">🔗 DAX 對照 table</span>
+    <table style="margin:8px 0"><thead><tr><th>Qlik Set Analysis</th><th>DAX</th></tr></thead><tbody>
+      <tr><td><code>Sum({&lt;Year={2025}&gt;} Sales)</code></td><td><code>CALCULATE(SUM(Sales), 'Date'[Year]=2025)</code></td></tr>
+      <tr><td><code>Sum({1} Sales)</code></td><td><code>CALCULATE(SUM(Sales), ALL())</code></td></tr>
+      <tr><td><code>Sum({$&lt;Year&gt;} Sales)</code></td><td><code>CALCULATE(SUM(Sales), ALL('Date'[Year]))</code></td></tr>
+      <tr><td><code>Sum({&lt;Cat-={'X'}&gt;} Sales)</code></td><td><code>CALCULATE(SUM(Sales), 'Product'[Cat]&lt;&gt;"X")</code></td></tr>
+      <tr><td><code>P() / E()</code></td><td><code>CALCULATETABLE(VALUES(), ...)</code></td></tr>
+    </tbody></table>
+  </div>
+</section>
+
+<section id="q-s8">
+  <h2><span class="num">8</span>Aggr 與巢狀聚合 <span class="en">Aggr() Function</span></h2>
+  <p class="lead">Aggr 讓你「先按某個維度算一層，再對結果做第二層聚合」。這是 Qlik 的終極武器，也是最容易頭痛的地方。</p>
+
+  <h3>8.1 語法</h3>
+  <pre>Aggr( <span class="f">aggregation_expr</span>, <span class="k">dimension1</span>, <span class="k">dimension2</span>, ... )</pre>
+  <p>它會回傳一個「虛擬表（virtual table）」的值陣列。</p>
+
+  <h3>8.2 經典範例</h3>
+  <pre><span class="c">// 1. 每位客戶的總銷售，再取最大（Top customer 的金額）</span>
+Max( Aggr( Sum(Sales), CustomerID ) )
+
+<span class="c">// 2. 找出有「單筆 &gt; 1000」的客戶數</span>
+Count( Aggr( <span class="k">if</span>(Max(Sales)&gt;1000, CustomerID), CustomerID ) )
+
+<span class="c">// 3. 加權平均：先算每個客戶的客單價，再平均</span>
+Avg( Aggr( Sum(Sales)/Count(OrderID), CustomerID ) )
+
+<span class="c">// 4. NODISTINCT：保留每一列（官方範例）</span>
+Aggr(NODISTINCT Max(UnitPrice), Customer, Product)
+
+<span class="c">// 5. Aggr + Set Analysis</span>
+Sum( {&lt;Year={2025}&gt;} Aggr( Max(Sales), CustomerID ) )
+
+<span class="c">// 6. 結構化參數排序（2023+）</span>
+Aggr( Sum(Sales), (Product, (NUMERIC, DESCENDING)) )</pre>
+
+  <h3>8.3 官方範例資料與結果</h3>
+  <pre>BudgetData:
+LOAD * <span class="k">inline</span> [
+    Customer|Product|UnitSales|UnitPrice
+    Astrida|AA|4|16
+    Astrida|AA|10|15
+    Astrida|BB|9|9
+    Betacab|BB|5|10
+    Betacab|CC|2|20
+    Betacab|DD|25|25
+] (delimiter is '|');
+
+<span class="c">// 圖表運算式：Aggr(NODISTINCT Max(UnitPrice), Customer, Product)</span>
+<span class="c">// 結果：Astrida-AA → 16（出現在兩列）；Betacab-BB → 12 等</span></pre>
+
+  <div class="callout warn"><span class="t">⚠️ 常見錯誤</span>
+    <code>Aggr()</code> 預設會 DISTINCT（去重）。若你以為它會對每一列回傳值，結果會少掉重複項 → 這時要加 <code>NODISTINCT</code>。另外 Aggr 內的維度若與圖表維度同名，可能發生「維度衝突」，解法是用不同維度名或包一層 <code> if </code>。
+  </div>
+
+  <div class="callout bridge"><span class="t">🔗 DAX 對照</span>
+    <code>Aggr(Sum(Sales), CustomerID)</code> ≈ <code>ADDCOLUMNS(VALUES(CustomerID), "Total", CALCULATE(SUM(Sales)))</code>，外面的 <code>Max()</code> ≈ <code>MAXX(...)</code>。Qlik 用一行的 expression 完成，DAX 則要寫完整的 table function。
+  </div>
+</section>
+
+<section id="q-s9">
+  <h2><span class="num">9</span>Range 函數與 Variables <span class="en">Range Functions & Variables</span></h2>
+  <p class="lead">Range 函數 = Qlik 的「視窗函數」，用於累計、移動平均、排名等，等同 Tableau Table Calculation。</p>
+
+  <h3>9.1 常用 Range 函數</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th>函數</th><th>用途</th><th>對應 Tableau / Excel</th></tr></thead>
+    <tbody>
+      <tr><td><code>RangeSum(expr)</code></td><td>累計加總</td><td>RUNNING_SUM / <code>SUM($A$1:A1)</code></td></tr>
+      <tr><td><code>RangeAvg(expr)</code></td><td>累計/移動平均</td><td>RUNNING_AVG</td></tr>
+      <tr><td><code>RangeMax / RangeMin</code></td><td>範圍最大最小</td><td>WINDOW_MAX/MIN</td></tr>
+      <tr><td><code>Above(expr, offset)</code></td><td>往上幾列的值</td><td>LOOKUP(-n) /  excel 上一列</td></tr>
+      <tr><td><code>Below(expr, offset)</code></td><td>往下幾列的值</td><td>LOOKUP(+n)</td></tr>
+      <tr><td><code>Top / Bottom</code></td><td>第一 / 最後一列</td><td>FIRST()/LAST()</td></tr>
+      <tr><td><code>Rank(expr)</code></td><td>排名</td><td>RANK()</td></tr>
+      <tr><td><code>NoOfRows / RowNo()</code></td><td>列數 / 列號</td><td>INDEX() / SIZE()</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>9.2 實作：YTD 與移動平均</h3>
+  <pre><span class="c">// YTD 累計（在 Year 內累計）</span>
+RangeSum( Above( Sum(Sales), 0, RowNo() ) )
+
+<span class="c">// 近 3 個月移動平均</span>
+RangeAvg( Above( Sum(Sales), 0, 3 ) )
+
+<span class="c">// 與前期比較</span>
+Sum(Sales) - Above(Sum(Sales))
+( Sum(Sales) - Above(Sum(Sales)) ) / Above(Sum(Sales))
+
+<span class="c">// 注意：Above 需要圖表有明確的維度順序（如 Month）</span></pre>
+
+  <h3>9.3 Variables（變數）</h3>
+  <pre><span class="c">// 在 App Overview → Variables 建立</span>
+vTarget = 1000000
+vCurrentYear = 2025
+vSalesExpr = Sum(Sales)
+
+<span class="c">// 在運算式中使用</span>
+Sum(Sales) / $(vTarget)
+Sum({&lt;Year={$(vCurrentYear)}&gt;} Sales)
+
+<span class="c">// 條件式變數（運算式變數）</span>
+vGrowth = (Sum(Sales) - Above(Sum(Sales))) / Above(Sum(Sales))</pre>
+  <ul>
+    <li><strong>Input Variable 物件</strong>：在 Sheet 上放一個輸入框，讓使用者改 <code>vTarget</code>，所有 KPI 即時更新（等同 Tableau Parameter）。</li>
+    <li>變數可用於 <strong>Show condition</strong>、<strong>Set Analysis</strong>、<strong>颜色</strong> 等各處。</li>
+  </ul>
+  <div class="callout bridge"><span class="t">🔗 對照</span>Qlik Variable ≈ Tableau Parameter + calculated field 的綜合體。差別是 Qlik 變數可在 Load Script 用 <code>SET / LET</code> 定義，也能在使用者端用 Input Box 改值。
+  </div>
+</section>
+<section id="q-s10">
+  <h2><span class="num">10</span>選擇、Bookmark 與探索 <span class="en">Selections & Bookmarks</span></h2>
+  <p class="lead">選擇（Selection）是 Qlik 的主要互動方式；Bookmark 則是把某個選擇狀態存起來。</p>
+
+  <h3>10.1 選擇操作</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th>操作</th><th>快捷鍵 / 方式</th><th>說明</th></tr></thead>
+    <tbody>
+      <tr><td>選取</td><td>點一下值</td><td>變綠（Selected）</td></tr>
+      <tr><td>多选</td><td><span class="kbd">Ctrl + 點</span></td><td>同欄位內 OR</td></tr>
+      <tr><td>排除</td><td>右鍵 → Exclude / <span class="kbd">Ctrl + Shift + 點</span></td><td>選「除了它以外」</td></tr>
+      <tr><td>清除全部</td><td><span class="kbd">Ctrl + 0</span></td><td>Clear all selections</td></tr>
+      <tr><td>锁定</td><td>值上的鎖頭圖示</td><td>Lock 後不能被清除（除非解鎖）</td></tr>
+      <tr><td>Select all</td><td><span class="kbd">Ctrl + A</span></td><td>選取該欄位所有值</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>10.2 Selection Toolbar</h3>
+  <p>畫面頂端會顯示目前所有選取條款。可從中直接 <strong>Clear / Lock / Remove</strong> 單一條件，也可 <strong>Back / Forward</strong> 瀏覽選擇歷史。</p>
+
+  <h3>10.3 Bookmark（書籤）</h3>
+  <ol class="steps">
+    <li>先做好一組選取，例如 Year=2025、Region=北區。</li>
+    <li>左側 Bookmarks 面板 → <span class="en">Create new bookmark</span>，命名「2025北區」。</li>
+    <li>日後點一下即可還原該選擇狀態。</li>
+  </ol>
+  <ul>
+    <li><strong>Shared Bookmark</strong>（Cloud/Enterprise）：发布給其他人共用，是協作常見做法。</li>
+    <li>Bookmark 可用在 Set Analysis：<code>Sum({BookmarkName} Sales)</code>。</li>
+    <li>進階：<strong>Alternate States</strong> 可建立獨立選擇狀態（State A vs State B），做「今年 vs 去年」並排比較而互不干擾。</li>
+  </ul>
+
+  <h3>10.4 探索功能（Explore / Visual Exploration）</h3>
+  <ul>
+    <li>對圖表按右鍵 → <span class="en">Explore</span>，可不進入编辑模式就換 Dimension / Measure、改颜色、改維度。</li>
+    <li><span class="en">View data</span>：把圖表切成表格看底層數據（Bar / Line / Pie / Scatter / Treemap / Pivot 等支援）。</li>
+    <li><strong>Insight Advisor</strong>：在 Explore 中讓 AI 自動推薦下一個圖表或說明差異（見第 17 章）。</li>
+  </ul>
+</section>
+
+<section id="q-s11">
+  <h2><span class="num">11</span>Sheet / Story / 互動設計 <span class="en">Sheets, Stories & Interactions</span></h2>
+  <p class="lead">Sheet 是分析畫布；Story 是把多個 Sheet 串成有敘事的簡報。</p>
+
+  <h3>11.1 Sheet 設計</h3>
+  <ul>
+    <li><strong>Add sheet</strong>：App Overview → Sheets → Create new sheet。</li>
+    <li><strong>Container</strong>：Horizontal / Vertical container 可折疊；可用 Button 控制顯示。</li>
+    <li><strong>Sheet properties</strong>：可設背景、標題、Show condition（依條件顯示整張 Sheet）。</li>
+    <li><strong>Snap to grid / Grid size</strong>：讓物件對齊，版面更整齊。</li>
+  </ul>
+
+  <h3>11.2 Story（故事）</h3>
+  <ol class="steps">
+    <li>App Overview → <span class="en">Stories → Create new story</span>。</li>
+    <li>每一頁可放入既有 Sheet 的「快照（snapshot）」或即時 Sheet。</li>
+    <li>右鍵 Story point 可 Duplicate / Delete / 設定 Transition。</li>
+    <li>簡報模式下可用方向鍵切換。</li>
+  </ol>
+  <div class="callout note"><span class="t">📌 與 Tableau Story 的差異</span>Qlik Story 的 snapshot 是「靜態截取」，適合固定敘事；Tableau Story 的每個 point 可直接連結 live worksheet。若你要的是「即時探索」，Qlik 建議直接用 Sheet + Bookmark 導覽。</div>
+
+  <h3>11.3 互動物件</h3>
+  <div class="grid g2">
+    <div class="card"><h4>🔘 Button</h4><p>可觸發 Action：Clear selections / Apply bookmark / Go to sheet / Execute script。做出「返回首頁」按鈕很好用。</p></div>
+    <div class="card"><h4>📝 Text &amp; Image</h4><p>放入標題、說明、公司 Logo；可插入變數 <code>$(vCurrentYear)</code> 顯示動態文字。</p></div>
+    <div class="card"><h4>🎚️ Input Variable</h4><p>讓使用者輸入數值/選擇值，綁定到變數，等同 Tableau Parameter。</p></div>
+    <div class="card"><h4>🔗 Extension</h4><p>可載入社群擴充套件（如 Sankey、Radar、地圖外掛），或用 mashup API 嵌入自家網站。</p></div>
+  </div>
+
+  <h3>11.4 最佳實踐</h3>
+  <ul>
+    <li>第一張 Sheet 放 <strong>KPI + 導覽按鈕</strong>，讓使用者知道從哪裡開始。</li>
+    <li>Filter pane 放在左側固定，且只放使用者真正會用的欄位。</li>
+    <li>顏色語意一致（賺錢=綠、賠錢=紅；注意台灣習慣可自訂）。</li>
+    <li>用 <strong>Master Items</strong> 統一Measure，避免每個圖表各寫一份 <code>Sum(Sales)</code>。</li>
+    <li>用 <span class="en">Show condition</span> 讓物件依權限或選擇狀態出現，降低雜訊。</li>
+  </ul>
+</section>
+
+<section id="q-s12">
+  <h2><span class="num">12</span>Section Access 資料安全 <span class="en">Row-Level Security</span></h2>
+  <p class="lead">Section Access 是 Qlik 的資料列層級安全機制：在 Load Script 中定義誰能看哪些資料。</p>
+
+  <h3>12.1 基本結構</h3>
+  <pre><span class="k">Section Access</span>;
+LOAD * <span class="k">inline</span> [
+    ACCESS, USER.EMAIL, REGION
+    ADMIN,  admin@example.com,  *
+    USER,   amy@example.com,    北區
+    USER,   bob@example.com,    南區
+];
+
+<span class="k">Section Application</span>;
+
+Sales:
+LOAD * FROM [lib://Data/sales.qvd] (qvd);</pre>
+  <p>登入後，Qlik 會比對 <code>USER.EMAIL</code>（或 <code>USERID</code>）並依照 <code>REGION</code> 欄位「永久篩選」資料。使用者 Amy 只看得到北區。</p>
+
+  <h3>12.2 三個核心欄位</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th>欄位</th><th>說明</th></tr></thead>
+    <tbody>
+      <tr><td><span class="en">ACCESS</span></td><td>ADMIN（可見全部、可讀 script）/ USER（受限制）</td></tr>
+      <tr><td><span class="en">USER.EMAIL</span> / <span class="en">USERID</span></td><td>使用者識別（Qlik Cloud 建議用 USER.EMAIL）</td></tr>
+      <tr><td><span class="en">資料縮減欄位</span></td><td>例如 REGION、COUNTRY；必须与資料表欄位同名（且大寫）</td></tr>
+      <tr><td><span class="en">OMIT</span></td><td>隱藏特定欄位（官方不建議用在 key 或視覺化欄位）</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="callout warn"><span class="t">⚠️ 重要規則</span>
+    <ul style="margin:6px 0">
+      <li>Section Access 內所有欄名與值<strong>自動轉大寫</strong>，所以資料表中的欄位也要一致（或用 <code>Upper()</code> 處理）。</li>
+      <li>萬用字元 <code>*</code> 代表「全部」；若安全表中沒有該使用者，就無法開啟 App。</li>
+      <li>不建議用多個縮減欄位，可能產生非預期的存取組合。</li>
+      <li>縮減欄位值若與資料 Model 完全不符，一般 USER 無法開啟；ADMIN 仍可開啟（但無資料縮減）。</li>
+    </ul>
+  </div>
+
+  <div class="callout bridge"><span class="t">🔗 Power BI / Tableau 對照</span>
+    Power BI 用 <strong>RLS role + USERPRINCIPALNAME()</strong>；Tableau 用 <code>USERNAME()</code> + 計算欄位 + Filter；Qlik 用 <strong>Section Access + 資料縮減欄位</strong> 寫在 Script 裡。三者都在「資料載入/模型層」做，而非前端圖表層。
+  </div>
+</section>
+
+<section id="q-s13">
+  <h2><span class="num">13</span>發布、Hub 與協作 <span class="en">Publishing & Collaboration</span></h2>
+  <p class="lead">Qlik Cloud 以 Hub 為中心；Enterprise 則有 QMC 做管理。</p>
+
+  <h3>13.1 发布流程</h3>
+  <ol class="steps">
+    <li>在 Sheet Editor 完成設計後，點 <span class="en">Publish</span>（或從 My Work 選擇 App → Publish）。</li>
+    <li>選擇目標 <strong>Stream</strong>（Enterprise）或 <strong>Shared space / Managed space</strong>（Cloud）。</li>
+    <li>設定誰可以 <em>View / Edit / Own</em>。</li>
+    <li>发布後使用者在 Hub 就能看到 App。</li>
+  </ol>
+
+  <h3>13.2 Streams vs Spaces</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th>環境</th><th>容器</th><th>說明</th></tr></thead>
+    <tbody>
+      <tr><td>Enterprise</td><td><strong>Stream</strong></td><td>Development / Testing / Production 常見三階段；可設 User access 與 Distribution。</td></tr>
+      <tr><td>Cloud</td><td><strong>Personal space</strong></td><td>私人工作區，只有自己看得到。</td></tr>
+      <tr><td>Cloud</td><td><strong>Shared space</strong></td><td>協作空間，成員可共同編輯。</td></tr>
+      <tr><td>Cloud</td><td><strong>Managed space</strong></td><td>正式生产，由管理員控管，可設 produtive、資料來源權限。</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>13.3 協作功能</h3>
+  <ul>
+    <li><strong>Shared Bookmark</strong>：共用選擇狀態。</li>
+    <li><strong>Comments / Collaborative sessions</strong>：在圖表上留言、多人同時探索（取決於版本）。</li>
+    <li><strong>Data Alerts</strong>：當 KPI 超過閾值時寄 Email（需在 QMC / Cloud 設定）。</li>
+    <li><strong>Subscriptions</strong>：定期寄送 Sheet 快照（Cloud 的 Subscription，或 NPrinting 做更精緻報表）。</li>
+    <li><strong>Embed / Mashup</strong>：用 Qlik Engine API / capri.js 把圖表嵌入企業入口網站。</li>
+  </ul>
+
+  <h3>13.4 重新整理</h3>
+  <ul>
+    <li>在 QMC / Cloud 建立 <strong>Reload task</strong>，排程執行 Load Script。</li>
+    <li>可搭配 <span class="en">Qlik Data Integration / Replicate</span> 做 CDC，把來源 DB 的異動即時同步到 QVD / Data Warehouse，再讓 Qlik reload。</li>
+    <li>Reload 失敗可看 <strong>Script log</strong>（QMC → Task → Log）排查。</li>
+  </ul>
+</section>
+
+<section id="q-s14">
+  <h2><span class="num">14</span>進階技巧與疑難排序 <span class="en">Advanced & Troubleshooting</span></h2>
+  <p class="lead">從「會寫」到「寫得穩」的關鍵細節。</p>
+
+  <h3>14.1 常見問題表</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th>症狀</th><th>可能原因</th><th>解法</th></tr></thead>
+    <tbody>
+      <tr><td>出現 $Synth 合成鍵</td><td>兩表共享 2+ 同名字段</td><td>用 QUALIFY 或重新命名欄位</td></tr>
+      <tr><td>Circular reference 警告</td><td>环路关联</td><td>做 Link Table 或 Concatenate</td></tr>
+      <tr><td>Set Analysis 沒生效</td><td>忘記加在聚合裡、或欄位大小寫/值格式不符</td><td>確認 <code>Sum({&lt;...&gt;} Sales)</code>；用 <code>Text(Count(...))</code> 檢查值</td></tr>
+      <tr><td>Aggr 結果少列</td><td>預設 DISTINCT 去重</td><td>加 <code>NODISTINCT</code></td></tr>
+      <tr><td>Above() 回傳 null</td><td>圖表沒有明確維度順序</td><td>加 Year/Month 維度並排序</td></tr>
+      <tr><td>數字不對，怪怪的</td><td>Synthetic key / Circular / 欄位名撞到</td><td>開 Data Model Viewer 檢查</td></tr>
+      <tr><td>Reload 很慢</td><td>讀太多列 / 沒用 QVD</td><td>增量載入 + 最適化 QVD</td></tr>
+      <tr><td>使用者看不到資料</td><td>Section Access 縮減欄位值不符</td><td>檢查大小寫與值；ADMIN 測試</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>14.2 除錯技巧</h3>
+  <ul>
+    <li><strong>Data Model Viewer</strong>：看表格、欄位、關聯線、合成鍵（最常第一步）。</li>
+    <li><strong>Script Debugger</strong>（Desktop / Enterprise QMC）：逐步執行，看每一步的資料列數與變數值。</li>
+    <li>用 <code>Trace</code> 在 script 中印訊息：<code>TRACE 'Rows loaded: ' $(vRows);</code>。</li>
+    <li>建立「測試 Sheet」放 <code>Count(Sales)</code>、<code>Concat(DISTINCT Year, ',')</code> 檢查資料範圍。</li>
+  </ul>
+
+  <h3>14.3 快捷鍵</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th>快捷鍵</th><th>功能</th></tr></thead>
+    <tbody>
+      <tr><td><span class="kbd">Ctrl + 0</span></td><td>清除所有選取</td></tr>
+      <tr><td><span class="kbd">Ctrl + A</span></td><td>選取所有</td></tr>
+      <tr><td><span class="kbd">Ctrl + Z / Y</span></td><td>復原 / 重做（编辑模式）</td></tr>
+      <tr><td><span class="kbd">Ctrl + D</span></td><td>複製選取物件</td></tr>
+      <tr><td><span class="kbd">F5</span></td><td>Reload（Desktop / Script 編輯）</td></tr>
+      <tr><td><span class="kbd">Ctrl + Shift + 點</span></td><td>排除該值</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>14.4 進階主題速覽</h3>
+  <ul>
+    <li><strong>Alternate States</strong>：多組獨立選擇狀態，做 A/B 比較。</li>
+    <li><strong>Direct Discovery</strong>：不把全部資料載入，而是查詢時才下 SQL 到 DB（適合超大資料）。</li>
+    <li><strong>On-demand Apps</strong>（Cloud）：先讓使用者選大範圍，再動態載入細節資料。</li>
+    <li><strong>Section Access + OMIT</strong>：欄位層級隱藏（小心使用）。</li>
+    <li><strong>Mashup / Engine API</strong>：把 Qlik 圖表嵌入自訂網頁應用。</li>
+  </ul>
+</section>
+
+<section id="q-s15">
+  <h2><span class="num">15</span>效能優化與增量載入 <span class="en">Performance & Incremental Load</span></h2>
+  <p class="lead">Qlik 快，是因為資料在記憶體；但只要模型或 script 設計差，照樣慢。</p>
+
+  <h3>15.1 最佳實踐</h3>
+  <ol class="steps">
+    <li><strong>用 QVD</strong>：Qlik 專有的欄式快取格式，讀取速度比 DB 快 10–100 倍。把穩定資料先存成 QVD。</li>
+    <li><strong>增量載入（Incremental Load）</strong>：只讀取新增/異動的資料，再合併到 QVD。</li>
+    <li><strong>減少欄位與列數</strong>：只載需要的欄位；早期用 <code>WHERE</code> 过滤。</li>
+    <li><strong>避免 Qlik 端的跨表 Join</strong>：盡量在 DB / Data Integration 層先处理。</li>
+    <li><strong>用 Optimized QVD Load</strong>：單純 <code>LOAD * FROM qvd</code> 最速；一旦加計算或 WHERE 就變成 unoptimized。</li>
+    <li><strong>避免高基數欄位</strong>（如 GUID、時間戳直接當維度）進圖表。</li>
+  </ol>
+
+  <h3>15.2 增量載入範例</h3>
+  <pre><span class="c">// 1. 讀取上一份 QVD，找出最大日期</span>
+LastQVD:
+LOAD Max(OrderDate) <span class="k">as</span> MaxDate
+FROM [lib://QVD/orders.qvd] (qvd);
+<span class="k">LET</span> vMaxDate = Date(Peek('MaxDate'), 'YYYY-MM-DD');
+DROP TABLE LastQVD;
+
+<span class="c">// 2. 只載入大於 vMaxDate 的新資料</span>
+NewOrders:
+LOAD *,
+    <span class="k">if</span>(IsNull(UpdatedAt), 1, 0) <span class="k">as</span> IsNew
+FROM [lib://Data/orders.sql]
+WHERE OrderDate &gt; '$(vMaxDate)';
+
+<span class="c">// 3. 合併舊 QVD（排除被更新/刪除的 key）並寫回</span>
+CONCATENATE(NewOrders)
+LOAD * FROM [lib://QVD/orders.qvd] (qvd)
+WHERE NOT Exists(OrderID);
+
+STORE NewOrders INTO [lib://QVD/orders.qvd] (qvd);
+DROP TABLE NewOrders;</pre>
+
+  <h3>15.3 監測工具</h3>
+  <ul>
+    <li><strong>QMC → Task log</strong>：看 Reload 時間、列數、錯誤。</li>
+    <li><strong>Script Debugger</strong>：逐步看每一 statement 的成本。</li>
+    <li><strong>Cloud → App → Reload status</strong>：查看成功/失敗與耗時。</li>
+  </ul>
+  <div class="callout bridge"><span class="t">🔗 對照</span>Power BI 用 <strong>Incremental Refresh 設定（Strategy + RangeStart/End 參數）</strong>；Qlik 用 <strong>LOAD + QVD + WHERE + Exists()</strong> 手動寫。彈性更大，但要自己處理更新/刪除邏輯。
+  </div>
+</section>
+
+<section id="q-s16">
+  <h2><span class="num">16</span>Qlik 周邊產品地圖 <span class="en">Product Landscape</span></h2>
+  <p class="lead">除了 Analytics，Qlik 還有資料整合與報表等周邊產品。</p>
+
+  <div class="grid g3">
+    <div class="card"><h4>🔄 Qlik Replicate</h4><p>CDC（Change Data Capture）即時複製 DB 異動到目標。前身 Attunity Replicate。</p></div>
+    <div class="card"><h4>🧱 Qlik Compose</h4><p>自動化 Data Warehouse / Data Lake 建模與 ETL 產生。</p></div>
+    <div class="card"><h4>📊 Qlik Sense Enterprise</h4><p>地端 BI 平台，含 QMC、Stream、Section Access、NPrinting。</p></div>
+    <div class="card"><h4>📄 Qlik NPrinting</h4><p>像素完美的靜態報表（PDF / Excel / Word / HTML），可排程寄送。已逐步由 Cloud 原生報告取代，但仍 widely used。</p></div>
+    <div class="card"><h4>🤖 Qlik Answers</h4><p>生成式 AI 問答，可針對非結構化文件 + 結構化資料回答（RAG 概念）。</p></div>
+    <div class="card"><h4>🧩 Qlik Application Automation</h4><p>視覺化自動化工作流程（類似 Zapier），串接 Qlik 與其他 SaaS。</p></div>
+  </div>
+
+  <div class="callout note"><span class="t">📌 選型建議</span>
+    新專案建議直接用 <strong>Qlik Cloud Analytics</strong>（SaaS，更新最快）；需要地端/法規要求才選 Enterprise；已有大量 QlikView 資產才考慮維護 QlikView。Data Integration 系列適合已有 Data Warehouse 現代化需求的企業。
+  </div>
+</section>
+
+<section id="q-s17">
+  <h2><span class="num">17</span>AI：Insight Advisor / Answers <span class="en">AI in Qlik</span></h2>
+  <p class="lead">Qlik 的 AI 分兩條線：<strong>Insight Advisor</strong>（幫你做圖表與解釋）與 <strong>Qlik Answers</strong>（自然語言問答）。</p>
+
+  <h3>17.1 Insight Advisor</h3>
+  <ul>
+    <li>在 Sheet 編輯時，點 <span class="en">Insight Advisor</span> 輸入自然語言（例如「每月營收趨勢，依區域分色」），它會自動建立圖表。</li>
+    <li><strong>Insight Advisor Chat</strong>：用對話問「為什麼上個月營收下降？」它會找出關鍵驅動維度並生成圖表。</li>
+    <li><strong>Analysis types</strong>：自動推薦適合的圖表類型，並可解釋。「Analysis type」可在 App 設定中調整。</li>
+    <li>需要管理員在 tenant / QMC 開啟，且需適當授權。</li>
+  </ul>
+
+  <h3>17.2 Qlik Answers</h3>
+  <ul>
+    <li>結合 <strong>RAG（Retrieval-Augmented Generation）</strong>：可針對你的文件（PDF、Wiki）+ 資料問答。</li>
+    <li>回答會附上引用來源（citations），降低幻覺（hallucination）。</li>
+    <li>與 Qlik Cloud 的資料權限整合，使用者只會得到自己有權限的內容。</li>
+  </ul>
+
+  <div class="callout warn"><span class="t">⚠️ 使用前提醒</span>
+    AI 建議的圖表與運算仍要人工複核，特別是牽涉 Set Analysis 與 Section Access 時。此外，欄位與 Master Item 的<strong>描述（Description / Synonyms）</strong>寫得越清楚，AI 的理解越準確。
+  </div>
+
+  <h3>17.3 與 Tableau AI 對照</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th>功能</th><th>Qlik</th><th>Tableau</th></tr></thead>
+    <tbody>
+      <tr><td>對話建立圖表</td><td>Insight Advisor</td><td>Tableau Agent（2025.1+）</td></tr>
+      <tr><td>指標追蹤/摘要</td><td>（部分由 Answers / Alerts 覆蓋）</td><td>Tableau Pulse</td></tr>
+      <tr><td>自然語言問答</td><td>Qlik Answers / Insight Advisor Chat</td><td>Pulse Ask / Tableau Agent</td></tr>
+      <tr><td>資料準備 AI</td><td>Data Integration 自動化</td><td>Tableau Prep 中的 Agent</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="q-s18">
+  <h2><span class="num">18</span>Excel / Power Query / Power Pivot / DAX 對照表 & 學習路線 <span class="en">Cheat Sheet & Roadmap</span></h2>
+  <p class="lead">把你已經會的知識，直接搬到 Qlik。</p>
+
+  <h3>18.1 全方位對照表</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th>你的既有知識</th><th>Qlik 對應</th><th>關鍵差異</th></tr></thead>
+    <tbody>
+      <tr><td>Excel 公式</td><td>Load Script <code>as</code> 計算欄位 / 圖表 expression</td><td>Qlik 欄式運算，自動聚合，沒有儲存格</td></tr>
+      <tr><td>Power Query Applied Steps</td><td>Load Script 的每個 LOAD 陳述式</td><td>Qlik 是程序式腳本，可變數/迴圈</td></tr>
+      <tr><td>Power Query Merge / Append</td><td>JOIN / CONCATENATE</td><td>Qlik 另有「自動關聯」（同名字段）</td></tr>
+      <tr><td>Power Pivot Relationship</td><td>同名字欄位自動關聯</td><td>不需宣告，但要注意合成鍵/環狀</td></tr>
+      <tr><td>DAX CALCULATE</td><td>Set Analysis <code>{&lt;...&gt;}</code></td><td>Set 写在聚合內，語法較緊湊</td></tr>
+      <tr><td>DAX ALL() / ALLEXCEPT()</td><td><code>{1}</code> / <code>{&lt;Field&gt;}</code></td><td>1 忽略全部選取</td></tr>
+      <tr><td>DAX 時間智慧</td><td><code>Above()</code> / Set Analysis Year</td><td>Above 是視窗函數，依賴排序</td></tr>
+      <tr><td>DAX ADDCOLUMNS + VALUES</td><td><code>Aggr(expr, dim)</code></td><td>Aggr 更精簡但較不易讀</td></tr>
+      <tr><td>DAX What-if 參數</td><td>Variable + Input Variable 物件</td><td>Qlik 變數可在 script 或前端改</td></tr>
+      <tr><td>Power BI RLS</td><td>Section Access</td><td>寫在 Script，用資料縮減欄位</td></tr>
+      <tr><td>VertiPaq</td><td>Qlik Associative Engine / QVD</td><td>皆為記憶體內欄式引擎</td></tr>
+      <tr><td>Power BI Service</td><td>Qlik Cloud Hub / QMC</td><td>Space / Stream 管理发布</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>18.2 學習路線圖（建議 4 週）</h3>
+  <div class="figure">
+    <svg viewBox="0 0 880 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Qlik 學習路線圖">
+      <defs><marker id="q-ar4" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon points="0 0,10 3.5,0 7" fill="#0a8f5b"/></marker></defs>
+      <rect x="20" y="70" width="180" height="80" rx="10" fill="#eef4ff" stroke="#2563eb"/><text x="110" y="98" text-anchor="middle" font-size="13" font-weight="bold">Week 1</text><text x="110" y="120" text-anchor="middle" font-size="11">介面 + Sheet</text><text x="110" y="138" text-anchor="middle" font-size="10">Associative 選擇体验</text>
+      <rect x="230" y="70" width="180" height="80" rx="10" fill="#eefaf6" stroke="#059669"/><text x="320" y="98" text-anchor="middle" font-size="13" font-weight="bold">Week 2</text><text x="320" y="120" text-anchor="middle" font-size="11">Load Script</text><text x="320" y="138" text-anchor="middle" font-size="10">資料模型 + QVD</text>
+      <rect x="440" y="70" width="180" height="80" rx="10" fill="#fff6ec" stroke="#d97706"/><text x="530" y="98" text-anchor="middle" font-size="13" font-weight="bold">Week 3</text><text x="530" y="120" text-anchor="middle" font-size="11">Set Analysis</text><text x="530" y="138" text-anchor="middle" font-size="10">Aggr + Range</text>
+      <rect x="650" y="70" width="200" height="80" rx="10" fill="#f5f0ff" stroke="#7c3aed"/><text x="750" y="98" text-anchor="middle" font-size="13" font-weight="bold">Week 4</text><text x="750" y="120" text-anchor="middle" font-size="11">Story + Section Access</text><text x="750" y="138" text-anchor="middle" font-size="10">发布 + 效能 + AI</text>
+      <line x1="200" y1="110" x2="228" y2="110" stroke="#0a8f5b" stroke-width="2" marker-end="url(#q-ar4)"/>
+      <line x1="410" y1="110" x2="438" y2="110" stroke="#0a8f5b" stroke-width="2" marker-end="url(#q-ar4)"/>
+      <line x1="620" y1="110" x2="648" y2="110" stroke="#0a8f5b" stroke-width="2" marker-end="url(#q-ar4)"/>
+      <text x="440" y="195" text-anchor="middle" font-size="12" fill="#475569">先熟悉 Associative 選擇，再學 Set Analysis，順序很重要</text>
+      <text x="440" y="215" text-anchor="middle" font-size="11" fill="#94a3b8">圖 18.1　四週學習路線</text>
+    </svg>
+  </div>
+
+  <h3>18.3 建議練習資源</h3>
+  <ul>
+    <li><strong>Qlik Sense Desktop</strong>：免費，內建 <em>Helpdesk / Sales</em> 範例 App。</li>
+    <li><strong>Qlik Community（community.qlik.com）</strong>：大量範例與 Q&A（本文件的 Set Analysis 新語法即取自官方社群）。</li>
+    <li><strong>Qlik Help（help.qlik.com，有繁中）</strong>：Script Syntax and Chart Functions Guide 是聖經。</li>
+    <li><strong>Qlik Learning</strong>：免費線上課程與認證（Qlik Sense Business Analyst / Developer）。</li>
+  </ul>
+
+  <div class="callout tip"><span class="t">🎯 最後提醒</span>
+    Qlik 的學習曲線在 <strong>Associative 思維</strong> 與 <strong>Set Analysis / Aggr</strong> 這兩關。只要你能解釋「為什麼這個值變灰（excluded）」以及「<code>{1&lt;Year={2025}&gt;}</code> 跟 <code>$</code> 差在哪」，你就已經掌握 Qlik 的精髓。把 Power Pivot 的 CALCULATE 直覺帶進來，但記得 Qlik 的關聯是「雙向、自動、即時」的。
+  </div>
+</section>
+</main>
+</article>
+<article class="doc-playbook" id="doc-playbook" data-doc="playbook">
+<header class="hero"><div class="hero-inner">
+  <div class="hero-inner">
+    <span class="eyebrow">ONBOARDING PLAYBOOK · 為已有 Excel / Power Query / Power Pivot 底子的你而寫</span>
+    <h1>BI 實戰上手路線圖</h1>
+    <p>新公司同時碰到 <strong>Tableau</strong> 同 <strong>Qlik</strong>，唔好由指標讀說明書。這份手冊給你一條最短路徑：<strong>先用心態轉移對號入座 → 第二天拆公司舊報表 → 一週內改出一張能交付的圖</strong>。附三組可直接印出貼位的 Cheat Sheet。</p>
+    <div class="hero-meta"><span>🎯 目標：30 天內能改公司報表</span><span>🧭 11 章 + 4 張對照表</span><span>⌨️ 快捷鍵 / 函數 / 任務 三合一</span><span>🈶 繁中 + English</span></div>
+  </div>
+</div></header>
+<div class="doc-desc">針對 Excel / Power Query / Power Pivot 使用者的 30 天上任劇本：心態轉移、逆向工程、四週計畫與四張 Cheat Sheet。</div>
+<main>
+
+<section id="p-s0">
+  <h2><span class="num">0</span>起跑點：你已經會 70% <span class="en">Your Transferable Skills</span></h2>
+  <p class="lead">先建立信心，再對症下藥。你不是從零開始——你只是要把「Excel 腦」切成「欄式分析腦」。</p>
+
+  <div class="callout tip"><span class="t">💡 一句話定位</span>
+    Tableau 的拖曳介面 ≈ <strong>Excel 樞紐分析 + Power Pivot 量值</strong>；Qlik 的 Associative 選擇 ≈ <strong>Power Pivot Relationship 的雙向、即時版</strong>。你懂資料模型，這是最大的優勢。
+  </div>
+
+  <h3>0.1 心態轉移表（先看這個，再看其他）</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th>你的 Excel / PQ / PP 直覺</th><th>在 Tableau 要改成</th><th>在 Qlik 要改成</th></tr></thead>
+    <tbody>
+      <tr><td>儲存格 / 範圍 <span class="en">A1:D100</span></td><td>欄位 + 聚合（<span class="en">SUM([Sales])</span>），沒有儲存格</td><td>欄位 + expression，同樣沒有儲存格</td></tr>
+      <tr><td>VLOOKUP 先合併成一張寬表</td><td>優先 <strong>Relationship</strong>（邏輯關聯），需要才 Physical Join</td><td>同名字段<strong>自動關聯</strong>，不一定要 JOIN</td></tr>
+      <tr><td>先清洗完才分析</td><td>可直接連原始資料邊探索邊清；Prep 只是選擇性</td><td>先 LOAD 再探索；script 可一直改</td></tr>
+      <tr><td>公式往下拉填上</td><td><span class="en">Calculated Field</span> 定義一次，全資料自動套用</td><td>圖表 expression / Load Script <code>as</code> 一處定義</td></tr>
+      <tr><td>篩選 = 把列隱藏</td><td>Filter 影響 LOD；要懂 <strong>Filter Order</strong></td><td>選擇會同時算出「可能 / 排除」，不是單純隱藏</td></tr>
+      <tr><td>Power Pivot Relationship 單向篩選</td><td>Relationship 查詢時才決定粒度（多對多）</td><td>所有欄位雙向關聯，随時重算 entire set</td></tr>
+      <tr><td>DAX <span class="en">CALCULATE(...)</span></td><td><span class="en">{ FIXED [Cust] : SUM([Sales]) }</span> 寫在計算欄位</td><td><span class="en">Sum({&lt;Year={2025}&gt;} Sales)</span> 寫在聚合裡</td></tr>
+      <tr><td>DAX 時間智慧 <span class="en">SAMEPERIODLASTYEAR</span></td><td><span class="en">LOOKUP(SUM([Sales]), -12)</span>（表計算）</td><td><span class="en">Above(Sum(Sales), 12)</span> 或 Set 年份</td></tr>
+      <tr><td>Power Query 的 Applied Steps</td><td>Tableau Prep 的 <span class="en">Changes pane</span></td><td>Load Script 的一個個 LOAD 陳述式</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>0.2 三個最容易踩的「舊腦袋陷阱」</h3>
+  <div class="grid g3">
+    <div class="card"><h4>⚠️ 陷阱一：先 JOIN 再說</h4><p>你習慣 VLOOKUP 合表。在 Tableau 直接 Join 會造成 fan-out，SUM 被複製放大。先問：「Relationship 能不能解決？」</p></div>
+    <div class="card"><h4>⚠️ 陷阱二：以為篩選只是hide</h4><p>在 Qlik 點一個值，其他欄位會即時變色。那不是 bug，是 Associative 在告訴你「哪些還可能、哪些被排除」。</p></div>
+    <div class="card"><h4>⚠️ 陷阱三：到處寫 DAX 思維</h4><p>CALCULATE 的 context 在 DAX 是模型層；Tableau LOD 是資料源層、Table Calc 是視圖層。同一個公式換張圖可能不同，這是正常的。</p></div>
+  </div>
+</section>
+
+<section id="p-s1">
+  <h2><span class="num">1</span>上任第一天：先別學功能 <span class="en">Day 1 Recon</span></h2>
+  <p class="lead">第一天目標不是「做出圖」，是「摸清戰場」。做對這一步，後面少走兩週冤枉路。</p>
+
+  <h3>1.1 先拿到 access（30 分鐘內搞定）</h3>
+  <ul class="check">
+    <li>Tableau：確認你有 <strong>Creator</strong> 授權（才能 author）；若只有 Explorer/Viewer，先申請。</li>
+    <li>Qlik：確認 <strong>Professional / Creator</strong> 角色（Cloud）或 Desktop 可裝（免費但上限 5 App）。</li>
+    <li>問 IT：有沒有 <strong>VPN / SSO / 資料源讀取權</strong>？很多時候卡在這裡，不是技術。</li>
+    <li>裝練習環境：Tableau Public（作品公開，別放公司資料）+ Qlik Sense Desktop。</li>
+  </ul>
+
+  <h3>1.2 一定要問上司／管理員的 5 個問題</h3>
+  <div class="steps">
+    <li><strong>公司主力是 Tableau 定 Qlik？定兩套都有？</strong><br>這決定你先學哪個。若兩套都有，先學有多人維護、有現成資料源那套。</li>
+    <li><strong>現有報表喺邊？誰是 owner？</strong><br>拿到 2–3 張「被認為做得好」的報表，這是你的教科書（見第 4 章逆向工程）。</li>
+    <li><strong>有沒有 Certified / Published Data Source？（Tableau）／Master Items + QVD？（Qlik）</strong><br>有的話，永遠從這裡開始，不要自己重連原始表格。</li>
+    <li><strong>我能不能拿到原始資料的讀取權？</strong><br>先申請唯讀即可； production 寫權限通常不需要。</li>
+    <li><strong>有沒有已知問題清單？（Known issues / 資料品質備註）</strong><br>老報表常有「某欄位不能信」的潛規則，問了才不會踩。</li>
+  </div>
+
+  <h3>1.3 先當 10 分鐘使用者</h3>
+  <p>打開 3 張公司報表，<strong>不要看程式，只做使用者</strong>：</p>
+  <ol class="steps">
+    <li>亂點篩選，看數字怎麼變（Tableau 看哪些圖連動；Qlik 看哪些值變灰）。</li>
+    <li>滑過 Tooltip，看它藏了什麼資訊。</li>
+    <li>注意颜色語意：紅/綠代表什麼？達標線在哪？</li>
+    <li>記下「我看不懂的地方」——那就是你第一週要搞懂的目標。</li>
+  </ol>
+  <div class="callout note"><span class="t">📌 為什麼先當使用者？</span>因為你接下來要改的，是「別人每天都在用的東西」。先理解它對使用者的意義，你改的時候才不會破壞別人的決策流程。</div>
+</section>
+
+<section id="p-s2">
+  <h2><span class="num">2</span>四週作戰計畫 <span class="en">4-Week Battle Plan</span></h2>
+  <p class="lead">與其「學完所有功能」，不如「每週產出一個可驗證的成果」。</p>
+
+  <div class="figure">
+    <svg aria-label="四週作戰計畫時間軸" role="img" viewBox="0 0 900 340" xmlns="http://www.w3.org/2000/svg">
+      <defs><marker id="p-ar" markerHeight="7" markerWidth="10" orient="auto" refX="9" refY="3.5"><polygon fill="#b45309" points="0 0,10 3.5,0 7"/></marker></defs>
+      <line marker-end="url(#p-ar)" stroke="#b45309" stroke-width="3" x1="60" x2="850" y1="70" y2="70"/>
+      <circle cx="130" cy="70" fill="#2563eb" r="9"/><circle cx="360" cy="70" fill="#059669" r="9"/><circle cx="590" cy="70" fill="#d97706" r="9"/><circle cx="810" cy="70" fill="#7c3aed" r="9"/>
+      <text fill="#1e40af" font-size="13" font-weight="bold" text-anchor="middle" x="130" y="45">Week 1</text>
+      <text fill="#065f46" font-size="13" font-weight="bold" text-anchor="middle" x="360" y="45">Week 2</text>
+      <text fill="#92400e" font-size="13" font-weight="bold" text-anchor="middle" x="590" y="45">Week 3</text>
+      <text fill="#5b21b6" font-size="13" font-weight="bold" text-anchor="middle" x="810" y="45">Week 4</text>
+      <rect fill="#eef4ff" height="180" rx="10" stroke="#2563eb" width="185" x="40" y="100"/>
+      <text font-size="12" font-weight="bold" text-anchor="middle" x="132" y="124">對號入座</text>
+      <text font-size="11" x="52" y="150">• 介面 + 拖曳</text><text font-size="11" x="52" y="172">• 樞紐直覺移植</text><text font-size="11" x="52" y="194">• Qlik 選擇体验</text><text font-size="11" x="52" y="216">• 拆一張舊報表</text>
+      <text fill="#475569" font-size="10" text-anchor="middle" x="132" y="255">產出：看懂舊報表</text>
+      <rect fill="#eefaf6" height="180" rx="10" stroke="#059669" width="185" x="270" y="100"/>
+      <text font-size="12" font-weight="bold" text-anchor="middle" x="362" y="124">計算關卡</text>
+      <text font-size="11" x="282" y="150">• LOD / Set Analysis</text><text font-size="11" x="282" y="172">• Table Calc / Above</text><text font-size="11" x="282" y="194">• Filter Order</text><text font-size="11" x="282" y="216">• 參數 / 變數</text>
+      <text fill="#475569" font-size="10" text-anchor="middle" x="362" y="255">產出：重現一個 KPI</text>
+      <rect fill="#fff6ec" height="180" rx="10" stroke="#d97706" width="185" x="500" y="100"/>
+      <text font-size="12" font-weight="bold" text-anchor="middle" x="592" y="124">互動與发布</text>
+      <text font-size="11" x="512" y="150">• Filter / Action</text><text font-size="11" x="512" y="172">• Dashboard 版面</text><text font-size="11" x="512" y="194">• Publish / 權限</text><text font-size="11" x="512" y="216">• 排程重新整理</text>
+      <text fill="#475569" font-size="10" text-anchor="middle" x="592" y="255">產出：可分享的草稿</text>
+      <rect fill="#f5f0ff" height="180" rx="10" stroke="#7c3aed" width="150" x="730" y="100"/>
+      <text font-size="12" font-weight="bold" text-anchor="middle" x="805" y="124">交付</text>
+      <text font-size="11" x="742" y="150">• 改一張真報表</text><text font-size="11" x="742" y="172">• 請 owner review</text><text font-size="11" x="742" y="194">• 寫下自己的</text><text font-size="11" x="742" y="214">cheat sheet</text>
+      <text fill="#475569" font-size="10" text-anchor="middle" x="805" y="255">產出：上線一小步</text>
+      <text fill="#475569" font-size="12" text-anchor="middle" x="450" y="320">關鍵：每週都要有「被人看到的東西」，而不是只有「讀過的文件」</text>
+    </svg>
+    <figcaption>圖 2.1　四週路線：從看懂 → 重現 → 分享 → 交付。</figcaption>
+  </div>
+
+  <h3>2.1 每週的「驗收標準」</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th>週</th><th>你應該能做到</th><th>自我測驗</th></tr></thead>
+    <tbody>
+      <tr><td>W1</td><td>解釋公司舊報表每個欄位從哪來、為什麼那樣 filtering</td><td>能在白板畫出它的資料流</td></tr>
+      <tr><td>W2</td><td>獨立重現一個 KPI（含 LOD / Set Analysis）</td><td>數字跟舊報表一致，且能解釋差異</td></tr>
+      <tr><td>W3</td><td>加一個 Filter 或 Action，並成功发布到測試區</td><td>同事點你的圖，行為跟預期一樣</td></tr>
+      <tr><td>W4</td><td>改一張真報表並被 owner 接受</td><td>有 commit / publish 紀錄</td></tr>
+    </tbody>
+  </table></div>
+  <div class="callout warn"><span class="t">⚠️ 不要做的事</span>不要一開始就學「地圖 / Sankey / AI / 效能調校」。那些是第 2 個月的事。先讓自己能改一張最普通的條形圖，你就已經存活下來了。</div>
+</section>
+
+<section id="p-s3">
+  <h2><span class="num">3</span>第一週 Day-by-Day 腳本 <span class="en">Week 1 Script</span></h2>
+  <p class="lead">照著做，每天 60–90 分鐘就夠。用公司報表當教材，不要用玩具資料。</p>
+
+  <h3>Day 1｜介面 + 一個維度一個度量</h3>
+  <ol class="steps">
+    <li>Tableau：開一張舊報表 → 另存新檔 → 刪掉所有圖，只留 Data pane。</li>
+    <li>拖一個 <span class="en">Dimension</span> 到 Columns、一個 <span class="en">Measure</span> 到 Rows → 出現條形圖。</li>
+    <li>右鍵欄位切 <span class="en">Discrete / Continuous</span>，看蓝色（表格）跟綠色（軸）差別。</li>
+    <li>Qlik：開同一個 App → Discover 模式亂點 Filter，記下颜色變化。</li>
+  </ol>
+  <p><strong>關鍵問題：</strong>藍色膠囊跟綠色膠囊差在哪？答得出來就過關。</p>
+
+  <h3>Day 2｜Marks card + Tooltip（你會發覺像 Excel 格式化）</h3>
+  <ol class="steps">
+    <li>把 Category 拖到 <span class="en">Color</span>、Sales 拖到 <span class="en">Size</span> → 泡泡圖。</li>
+    <li>在 <span class="en">Tooltip</span> 插入一個欄位，滑過去看。</li>
+    <li>Qlik：點一個圖表 → Edit → 右側 Properties 面板改 Dimension / Measure，發現它跟 Tableau 的 Marks card 是同一件事的兩種設計。</li>
+  </ol>
+
+  <h3>Day 3｜逆向工程公司報表（最重要的一天）</h3>
+  <p>直接做第 4 章的 SOP。這天你會「拆開別人的答案」，比看十篇文章有用。</p>
+
+  <h3>Day 4｜計算起步（只學一個）</h3>
+  <ul>
+    <li>Tableau：寫一個 Row-level 計算，例如 <code>[Sales] - [Cost]</code>，再寫一個 <code>{ FIXED [Customer ID] : SUM([Sales]) }</code>，比較兩者。</li>
+    <li>Qlik：寫 <code>Sum(Sales)</code>，再寫 <code>Sum({&lt;Year={2025}&gt;} Sales)</code>，比較差異。</li>
+  </ul>
+  <div class="callout bridge"><span class="t">🔗 今天只要記住一句</span>Tableau 的 <code>{}</code> 跟 Qlik 的 <code>{}</code> 都是「<strong>暫時改計算範圍</strong>」。位置不同（Tableau 在欄位定義，Qlik 在聚合裡），但觀念跟 DAX 的 <code>CALCULATE</code> 是親戚。</div>
+
+  <h3>Day 5｜Filter 與「數字不對」的第一次踩坑</h3>
+  <ol class="steps">
+    <li>故意把 Order Date 拖到 Filter 選 2025，再看你的 FIXED LOD 有沒有被影響。</li>
+    <li>發現「沒被影響」→ 右鍵 Filter → <span class="en">Add to Context</span>（Tableau）。</li>
+    <li>Qlik：選一個 Region，注意其他 Filter 面板哪些變灰 → 這就是 Associative。</li>
+    <li>把這個坑寫進你自己的筆記，這會是你最常回答同事的問題。</li>
+  </ol>
+</section>
+
+<section id="p-s4">
+  <h2><span class="num">4</span>最強捷徑：逆向工程舊報表 <span class="en">Reverse-Engineering</span></h2>
+  <p class="lead">這是整份手冊最值錢的一章。不要從空白開始學，從「別人做好的答案」倒著拆。</p>
+
+  <h3>4.1 Tableau：拆一份 .twb / .twbx</h3>
+  <ol class="steps">
+    <li><strong>Data Source 頁</strong>：看有幾個連線？是 Live 定 Extract？有幾個 Relationship？有沒有 Physical Join（那條線是實線定虛線）？</li>
+    <li><strong>Data pane 的 Calculations 資料夾</strong>：點開每個計算欄位 → <span class="en">Edit</span>，把公式抄進你的筆記。</li>
+    <li><strong>認颜色</strong>：藍色膠囊 = 離散（表格標題）；綠色 = 連續（軸）。字形斜體的是 <span class="en">Generated</span> 欄位（如日期階層）。</li>
+    <li><strong>Filters 架</strong>：看有沒有灰色底線的 <span class="en">Context Filter</span>——這會解釋很多「為什麼 FIXED 沒被篩到」。</li>
+    <li><strong>Dashboard → Actions</strong>：點開看 Source / Target，這是互動的真相。</li>
+    <li><strong>Download workbook</strong>（如果是 Tableau Public）：直接拿到 .twb 研究。</li>
+  </ol>
+
+  <h3>4.2 Qlik：拆一份 .qvf</h3>
+  <ol class="steps">
+    <li><strong>App Overview → Data model viewer</strong>：看有幾張表、哪些 key、有沒有 <code>$Synth</code> 合成鍵。</li>
+    <li><strong>Edit sheet → 點任一圖表</strong>：右側 Properties 看 Dimension / Measure / Sorting / Appearance。</li>
+    <li><strong>Master Items</strong>：先找這裡。好的 App 會把常用度量集中放，這就是它的「單一真相來源」。</li>
+    <li><strong>Data load editor</strong>：從最上面看起——有 <code>Section Access</code> 就先讀（安全規則）；再看 LOAD、JOIN、QVD。</li>
+    <li><strong>Variables</strong>：App Overview → Variables，看有沒有 <code>vYear</code>、<code>vTarget</code> 被 Set Analysis 引用。</li>
+    <li><strong>Bookmarks</strong>：看看有哪些「視角」，通常代表常用分析情境。</li>
+  </ol>
+
+  <div class="figure">
+    <svg aria-label="逆向工程流程" role="img" viewBox="0 0 880 250" xmlns="http://www.w3.org/2000/svg">
+      <defs><marker id="p-ar2" markerHeight="7" markerWidth="10" orient="auto" refX="9" refY="3.5"><polygon fill="#b45309" points="0 0,10 3.5,0 7"/></marker></defs>
+      <rect fill="#fdf3e5" height="80" rx="10" stroke="#b45309" width="150" x="20" y="60"/><text font-size="12" font-weight="bold" text-anchor="middle" x="95" y="92">拿到舊報表</text><text font-size="10" text-anchor="middle" x="95" y="112">.twb / .qvf</text>
+      <rect fill="#eef4ff" height="80" rx="10" stroke="#2563eb" width="150" x="205" y="60"/><text font-size="12" font-weight="bold" text-anchor="middle" x="280" y="92">看資料流</text><text font-size="10" text-anchor="middle" x="280" y="112">Source / Model</text>
+      <rect fill="#eefaf6" height="80" rx="10" stroke="#059669" width="150" x="390" y="60"/><text font-size="12" font-weight="bold" text-anchor="middle" x="465" y="92">抄計算</text><text font-size="10" text-anchor="middle" x="465" y="112">Formula / Set</text>
+      <rect fill="#fff6ec" height="80" rx="10" stroke="#d97706" width="150" x="575" y="60"/><text font-size="12" font-weight="bold" text-anchor="middle" x="650" y="92">看互動</text><text font-size="10" text-anchor="middle" x="650" y="112">Filter / Action</text>
+      <rect fill="#f5f0ff" height="80" rx="10" stroke="#7c3aed" width="130" x="740" y="60"/><text font-size="12" font-weight="bold" text-anchor="middle" x="805" y="92">重現</text><text font-size="10" text-anchor="middle" x="805" y="112">對數字</text>
+      <line marker-end="url(#p-ar2)" stroke="#b45309" stroke-width="2" x1="170" x2="203" y1="100" y2="100"/>
+      <line marker-end="url(#p-ar2)" stroke="#b45309" stroke-width="2" x1="355" x2="388" y1="100" y2="100"/>
+      <line marker-end="url(#p-ar2)" stroke="#b45309" stroke-width="2" x1="540" x2="573" y1="100" y2="100"/>
+      <line marker-end="url(#p-ar2)" stroke="#b45309" stroke-width="2" x1="725" x2="738" y1="100" y2="100"/>
+      <text fill="#475569" font-size="12" text-anchor="middle" x="440" y="185">最後一步一定要「對數字」——數字對了，才算真的看懂</text>
+      <text fill="#94a3b8" font-size="11" text-anchor="middle" x="440" y="215">圖 4.1　逆向工程五步</text>
+    </svg>
+  </div>
+
+  <div class="callout tip"><span class="t">💡 時刻表建議</span>跟 owner 說：「我想用兩天把你的報表拆一遍，把不懂的地方列出來問你。」這比「我想學 Tableau」更容易得到幫忙，而且對方會覺得你尊重他的成果。</div>
+</section>
+
+<section id="p-s5">
+  <h2><span class="num">5</span>計算關卡速成：LOD ↔ Set <span class="en">The Calculation Bridge</span></h2>
+  <p class="lead">這是從「會拖曳」到「能改報表」的唯一門檻。用你熟悉的 DAX 當翻譯機。</p>
+
+  <h3>5.1 同一個問題，三種語言</h3>
+  <p>問題：<strong>「每位客戶的總銷售額，且不受目前篩選影響」</strong></p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>語言</th><th>寫法</th><th>關鍵洞察</th></tr></thead>
+    <tbody>
+      <tr><td>DAX（你已經會）</td><td><code>CALCULATE(SUM(Sales), ALLEXCEPT(Customer))</code></td><td>context 在模型層，改的是 filter context</td></tr>
+      <tr><td>Tableau LOD</td><td><code>{ FIXED [Customer ID] : SUM([Sales]) }</code></td><td>計算在資料源層，先算再帶回視圖</td></tr>
+      <tr><td>Qlik Set</td><td><code>Aggr(Sum({&lt;Customer&gt;} Sales), CustomerID)</code></td><td><code>&lt;Customer&gt;</code> 清空該欄位選取，再用 Aggr 分組</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>5.2 五個最常用的翻譯（背起來）</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th>目的</th><th>Tableau</th><th>Qlik</th></tr></thead>
+    <tbody>
+      <tr><td>忽略全部篩選的總數</td><td><code>{ SUM([Sales]) }</code> 或 <code>{ FIXED : SUM([Sales]) }</code></td><td><code>Sum({1} Sales)</code></td></tr>
+      <tr><td>每位客戶 total</td><td><code>{ FIXED [Cust] : SUM([Sales]) }</code></td><td><code>Aggr(Sum(Sales), Cust)</code></td></tr>
+      <tr><td>今年 vs 去年</td><td><code>SUM([Sales]) / LOOKUP(SUM([Sales]), -12)</code></td><td><code>Sum({&lt;Year={$(vY)}&gt;} S) / Sum({&lt;Year={$(vY)-1}&gt;} S)</code></td></tr>
+      <tr><td>YTD 累計</td><td><code>RUNNING_SUM(SUM([Sales]))</code></td><td><code>RangeSum(Above(Sum(Sales), 0, RowNo()))</code></td></tr>
+      <tr><td>只算北區（不管篩選）</td><td><code>SUM(IF [Region]='北區' THEN [Sales] END)</code></td><td><code>Sum({&lt;Region={'北區'}&gt;} Sales)</code></td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="callout warn"><span class="t">⚠️ 記憶口訣</span>
+    <strong>Tableau 的 <code>{}</code> 包住「計算」，Qlik 的 <code>{}</code> 包住「誰 participating」。</strong><br>
+    Tableau 寫 <code>{ FIXED [Cust] : SUM(Sales) }</code> → 冒號後面是算式。<br>
+    Qlik 寫 <code>Sum({&lt;Year={2025}&gt;} Sales)</code> → 括號裡是「年份=2025 的那一群」。<br>
+    兩者都跟 DAX 的 <code>CALCULATE(算式, 篩選)</code> 是同一個思路，只是語法位置調換。
+  </div>
+
+  <h3>5.3 何時用哪種計算？（決策樹）</h3>
+  <div class="figure">
+    <svg aria-label="計算類型決策樹" role="img" viewBox="0 0 880 230" xmlns="http://www.w3.org/2000/svg">
+      <rect fill="#1c1917" height="40" rx="10" width="210" x="335" y="10"/><text fill="#fff" font-size="13" font-weight="bold" text-anchor="middle" x="440" y="36">要算什麼？</text>
+      <rect fill="#eef4ff" height="75" rx="10" stroke="#2563eb" width="200" x="20" y="90"/><text font-size="12" font-weight="bold" text-anchor="middle" x="120" y="115">每列都能算</text><text font-size="11" text-anchor="middle" x="120" y="137">損益 = 收 - 成本</text><text fill="#475569" font-size="10" text-anchor="middle" x="120" y="155">→ Row-level / <code>as</code></text>
+      <rect fill="#f5f0ff" height="75" rx="10" stroke="#7c3aed" width="200" x="250" y="90"/><text font-size="12" font-weight="bold" text-anchor="middle" x="350" y="115">特定粒度、獨立視圖</text><text font-size="11" text-anchor="middle" x="350" y="137">客戶總額 / 首購日</text><text fill="#475569" font-size="10" text-anchor="middle" x="350" y="155">→ LOD / Set+Aggr</text>
+      <rect fill="#eefaf6" height="75" rx="10" stroke="#059669" width="200" x="480" y="90"/><text font-size="12" font-weight="bold" text-anchor="middle" x="580" y="115">沿著圖表順序算</text><text font-size="11" text-anchor="middle" x="580" y="137">YTD / 移動平均</text><text fill="#475569" font-size="10" text-anchor="middle" x="580" y="155">→ Table Calc / Range</text>
+      <rect fill="#fff6ec" height="75" rx="10" stroke="#d97706" width="150" x="710" y="90"/><text font-size="12" font-weight="bold" text-anchor="middle" x="785" y="115">使用者輸入</text><text font-size="11" text-anchor="middle" x="785" y="137">Top N / 目標值</text><text fill="#475569" font-size="10" text-anchor="middle" x="785" y="155">→ Parameter / Variable</text>
+      <text fill="#475569" font-size="12" text-anchor="middle" x="440" y="205">層級：Row-level → LOD/Set → 聚合 → Table/Range Calc</text>
+    </svg>
+  </div>
+</section>
+
+<section id="p-s6">
+  <h2><span class="num">6</span>Cheat Sheet A：快捷鍵 <span class="en">Keyboard Shortcuts</span></h2>
+  <p class="lead">印出來放螢幕旁。三欄對照，讓肌肉記憶直接移植。</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>我想做的事</th><th>Excel / PQ</th><th>Tableau</th><th>Qlik Sense</th></tr></thead>
+    <tbody>
+      <tr><td>清除所有篩選</td><td>選取 Clear Filter</td><td>Filter 右鍵 → Clear；或 <span class="kbd">Alt</span> 點</td><td><span class="kbd">Ctrl + 0</span></td></tr>
+      <tr><td>全選</td><td><span class="kbd">Ctrl + A</span></td><td><span class="kbd">Ctrl + A</span></td><td><span class="kbd">Ctrl + A</span></td></tr>
+      <tr><td>排除某值</td><td>手動勾掉</td><td>右鍵 → Exclude</td><td><span class="kbd">Ctrl + Shift</span> + 點</td></tr>
+      <tr><td>複製物件 / 欄位</td><td><span class="kbd">Ctrl + D</span></td><td><span class="kbd">Ctrl + D</span></td><td><span class="kbd">Ctrl + D</span></td></tr>
+      <tr><td>重新整理 / Reload</td><td><span class="kbd">F5</span>（查詢）</td><td>Data → Refresh（Extract）</td><td><span class="kbd">F5</span>（Script reload）</td></tr>
+      <tr><td>建立計算欄位</td><td>直接輸入公式</td><td><span class="kbd">Ctrl + Enter</span> 或 Analysis → Create Calculated Field</td><td>Properties → Measure → Expressions</td></tr>
+      <tr><td>切換 Worksheet / Dashboard</td><td>工作表標籤</td><td><span class="kbd">Ctrl + 1 / 2</span></td><td>左側 Sheets 列表</td></tr>
+      <tr><td>返回頂層 / 首頁</td><td><span class="kbd">Ctrl + Home</span></td><td>點 Dashboard 導覽按鈕</td><td>Bookmark 或 Button action</td></tr>
+      <tr><td>多選</td><td><span class="kbd">Ctrl</span> + 點</td><td><span class="kbd">Ctrl</span> + 點</td><td><span class="kbd">Ctrl</span> + 點</td></tr>
+    </tbody>
+  </table></div>
+  <div class="callout note"><span class="t">📌 最值得先記的三個</span><strong><span class="kbd">Ctrl + 0</span>（Qlik 清篩選）</strong>、<strong><span class="kbd">Ctrl + D</span>（兩邊都複製）</strong>、<strong><span class="kbd">Ctrl + Enter</span>（Tableau 開計算）</strong>。其他用到的時候再查。</div>
+</section>
+
+<section id="p-s7">
+  <h2><span class="num">7</span>Cheat Sheet B：函數翻譯機 <span class="en">Function Translator</span></h2>
+  <p class="lead">左邊是你已經會的，右邊是你要寫的。直接查表套用。</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Excel / PQ / DAX 概念</th><th>Tableau</th><th>Qlik</th></tr></thead>
+    <tbody>
+      <tr><td><code>SUM(A:A)</code></td><td><code>SUM([Sales])</code></td><td><code>Sum(Sales)</code></td></tr>
+      <tr><td><code>COUNTIF(...,"&gt;100")</code></td><td><code>SUM(IF([Sales]&gt;100,1,0))</code></td><td><code>Count(if(Sales&gt;100, OrderID))</code></td></tr>
+      <tr><td><code>COUNT DISTINCT</code> / <code>DISTINCTCOUNT</code></td><td><code>COUNTD([CustomerID])</code></td><td><code>Count(DISTINCT CustomerID)</code></td></tr>
+      <tr><td><code>VLOOKUP</code> / <code>RELATED</code></td><td>Relationship 或 <code>LOOKUP()</code>（表計算）</td><td><code>ApplyMap('Map', Key, default)</code> 或 JOIN</td></tr>
+      <tr><td><code>IFERROR</code></td><td><code>IFNULL(expr, 0)</code> / <code>ZN(expr)</code></td><td><code>Alt(expr, 0)</code></td></tr>
+      <tr><td><code>ISBLANK</code></td><td><code>ISNULL([Field])</code></td><td><code>IsNull(Field)</code></td></tr>
+      <tr><td><code>TEXT(date,"yyyy-mm")</code></td><td><code>DATENAME('month',[Date])</code></td><td><code>Date(Date, 'YYYY-MM')</code></td></tr>
+      <tr><td><code>YEAR / MONTH</code></td><td><code>YEAR([Date])</code> / <code>MONTH([Date])</code></td><td><code>Year(Date)</code> / <code>Month(Date)</code></td></tr>
+      <tr><td><code>DATEDIFF</code></td><td><code>DATEDIFF('day',[A],[B])</code></td><td><code>DateDiff('d', A, B)</code></td></tr>
+      <tr><td><code>LEFT / RIGHT / MID</code></td><td><code>LEFT / RIGHT / MID</code></td><td><code>Left / Right / Mid</code></td></tr>
+      <tr><td><code>TRIM / UPPER</code></td><td><code>TRIM / UPPER</code></td><td><code>Trim / Upper</code></td></tr>
+      <tr><td><code>IF(cond, a, b)</code></td><td><code>IF cond THEN a ELSE b END</code></td><td><code>if(cond, a, b)</code></td></tr>
+      <tr><td><code>CALCULATE(...)</code></td><td><code>{ FIXED [Dim] : SUM(...) }</code></td><td><code>Sum({&lt;Dim={'X'}&gt;} Sales)</code></td></tr>
+      <tr><td><code>ALL()</code></td><td><code>{ SUM([Sales]) }</code>（空 LOD）</td><td><code>Sum({1} Sales)</code></td></tr>
+      <tr><td><code>共同累計 (running total)</code></td><td><code>RUNNING_SUM(SUM([Sales]))</code></td><td><code>RangeSum(Above(Sum(Sales),0,RowNo()))</code></td></tr>
+      <tr><td><code>上一期 (LAG)</code></td><td><code>LOOKUP(SUM([Sales]), -1)</code></td><td><code>Above(Sum(Sales))</code></td></tr>
+      <tr><td><code>排名 RANK</code></td><td><code>RANK(SUM([Sales]))</code></td><td><code>Rank(Sum(Sales))</code></td></tr>
+    </tbody>
+  </table></div>
+  <div class="callout bridge"><span class="t">🔗 語法差異快記</span>Tableau 的 IF 是 <code>IF ... THEN ... ELSE ... END</code>（像 SQL）；Qlik 的 IF 是 <code>if(cond, a, b)</code>（像 Excel）；DAX 也是 <code>IF(cond,a,b)</code>。所以它倆的 IF 你自己反而更熟，Tableau 才需要適應。</div>
+</section>
+
+<section id="p-s8">
+  <h2><span class="num">8</span>Cheat Sheet C：任務 → 功能索引 <span class="en">Task → Feature Index</span></h2>
+  <p class="lead">「我想做 X，應該去哪裡找？」——這張表最適合貼在座位旁。</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>我想做的事</th><th>Tableau 去哪裡</th><th>Qlik 去哪裡</th></tr></thead>
+    <tbody>
+      <tr><td>改一個 KPI 的定義</td><td>Data pane → Calculations → Edit</td><td>Master Items → Measure → Edit</td></tr>
+      <tr><td>讓使用者選年份</td><td>建立 Parameter → Dashboard → Parameter Control</td><td>建立 Variable → Input Variable 物件</td></tr>
+      <tr><td>做 Top 10 排名</td><td>Set（Top N）或 <code>RANK() &lt;= 10</code></td><td><code>Rank(Sum(Sales)) &lt;= 10</code></td></tr>
+      <tr><td>忽略篩選算總數當分母</td><td><code>SUM([Sales]) / { SUM([Sales]) }</code></td><td><code>Sum(Sales) / Sum({1} Sales)</code></td></tr>
+      <tr><td>點 A 圖連動 B 圖</td><td>Dashboard → Actions → Filter Action</td><td>預設就連動！或用 Button / Alternate State</td></tr>
+      <tr><td>做去年 vs 今年並排</td><td>Dual Axis 或兩個工作表 + Parameter</td><td><strong>Alternate States</strong>（State A / B）</td></tr>
+      <tr><td>查出數字為什麼不對</td><td>Performance Recording + 看 Filter Order</td><td>Data Model Viewer + Script Debugger</td></tr>
+      <tr><td>改資料源但仍用舊報表</td><td>Data → Replace Data Source / Published DS</td><td>Data load editor 改 FROM → Reload</td></tr>
+      <tr><td>限制某人只看某區</td><td>USERNAME() 計算 + Filter + Publish</td><td><strong>Section Access</strong> + 縮減欄位</td></tr>
+      <tr><td>讓報表每天早上更新</td><td>Server → Data Source → Refresh Schedule</td><td>QMC / Cloud → Reload task → Schedule</td></tr>
+      <tr><td>把圖表嵌入公司網站</td><td>Tableau Embedded Analytics / JS API</td><td>Qlik Mashup / Engine API</td></tr>
+      <tr><td>快速問「哪裡不一樣」</td><td>Analytics → Reference Line / Insight</td><td>Insight Advisor Chat / Explore</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="p-s9">
+  <h2><span class="num">9</span>急救表 + 術語詞典 <span class="en">Troubleshooting &amp; Glossary</span></h2>
+
+  <h3>9.1 十分鐘急救表</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th>症狀</th><th>一句診斷</th><th>立刻做</th></tr></thead>
+    <tbody>
+      <tr><td>Tableau SUM 比原始檔大</td><td>Physical Join fan-out</td><td>改 Relationship 或用 FIXED LOD 去重</td></tr>
+      <tr><td>FIXED LOD 不聽篩選</td><td>Filter 沒進 Context</td><td>Filter 右鍵 → Add to Context</td></tr>
+      <tr><td>表計算換張圖就變</td><td>Compute Using 不同</td><td>改 Specific Dimensions 明講方向</td></tr>
+      <tr><td>Qlik 出現 $Synth1</td><td>兩表共享 2+ 同名字段</td><td>QUALIFY 或重新命名欄位</td></tr>
+      <tr><td>Qlik Circular reference</td><td>環狀關聯</td><td>做 Link Table 或 Concatenate</td></tr>
+      <tr><td>Qlik Set Analysis 沒反應</td><td>值格式/大小寫不符</td><td>用 <code>Text(Count(...))</code> 檢查實際值</td></tr>
+      <tr><td>Aggr 結果少列</td><td>預設 DISTINCT</td><td>加 <code>NODISTINCT</code></td></tr>
+      <tr><td>Above() 回傳 null</td><td>圖表沒排序維度</td><td>加 Year/Month 並設 Sorting</td></tr>
+      <tr><td>发布後資料過期</td><td>Extract / Reload 沒排程</td><td>去 Server/QMC 設 Schedule</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>9.2 開會聽得懂的術語對照</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th>聽到的詞</th><th>其實是</th></tr></thead>
+    <tbody>
+      <tr><td><span class="en">Viz / Worksheet / Sheet</span></td><td>Tableau 叫 Worksheet，Qlik 叫 Sheet，都是「一張圖的畫布」</td></tr>
+      <tr><td><span class="en">Extract / QVD</span></td><td>兩邊的欄式快取；Tableau 是 .hyper，Qlik 是 .qvd</td></tr>
+      <tr><td><span class="en">Published Data Source / Master Item</span></td><td>集中管理的度量/資料源，改一處全部同步</td></tr>
+      <tr><td><span class="en">Context Filter / Alternate State</span></td><td>Tableau 用 Context 提前篩選；Qlik 用 Alternate State 開獨立選擇</td></tr>
+      <tr><td><span class="en">LOD / Set Analysis</span></td><td>都是「改計算範圍」，對應 DAX 的 CALCULATE</td></tr>
+      <tr><td><span class="en">Table Calc / Range Function</span></td><td>都是「在图上再算」，對應 Excel 的累計公式</td></tr>
+      <tr><td><span class="en">RLS / Section Access</span></td><td>資料列層級權限，不是前端隱藏</td></tr>
+      <tr><td><span class="en">Reload / Refresh</span></td><td>Qlik 跑 script；Tableau 更新 extract</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="p-s10">
+  <h2><span class="num">10</span>30 / 60 / 90 天目標 <span class="en">Milestones</span></h2>
+  <p class="lead">把「我學過」變成「我交付過」。</p>
+  <div class="grid g3">
+    <div class="card"><h4><span class="badge">30 天</span>存活</h4><p>能看懂公司舊報表、能重現一個 KPI、能改一張圖並被 review。重點是<strong>對得出數字</strong>。</p></div>
+    <div class="card"><h4><span class="badge g">60 天</span>獨立</h4><p>能從零做一張小儀表板、處理權限/排程、自己寫 LOD 或 Set Analysis 不用查表。開始碰 Prep / Load Script 優化。</p></div>
+    <div class="card"><h4><span class="badge v">90 天</span>被信任</h4><p>成為某個區域/主題的 go-to person；能 review 別人的報表、提出資料模型改善、寫自己的 team cheat sheet。</p></div>
+  </div>
+
+  <h3>10.1 建議資源順序（不要一開始就看）</h3>
+  <ol class="steps">
+    <li><strong>公司現有報表 + owner</strong>（第 1 順位，永遠）</li>
+    <li><strong>官方說明（有繁中）</strong>：<a href="https://help.tableau.com/" target="_blank">Tableau Help</a> · <a href="https://help.qlik.com/" target="_blank">Qlik Help</a>——遇到問題才查，不要從頭讀。</li>
+    <li><strong>練習資料</strong>：Tableau 內建 <span class="en">Sample - Superstore</span>；Qlik Sense Desktop 內建 <span class="en">Helpdesk / Sales</span> App。</li>
+    <li><strong>社群</strong>：<span class="en">Tableau Public Gallery</span>（Download workbook 拆別人的）；<span class="en">Qlik Community</span>（Set Analysis 問題几乎都被問過）。</li>
+    <li><strong>證照</strong>（可選）：Tableau Desktop Specialist → Associate；Qlik Sense Business Analyst / Developer。有實務經驗後再考，含金量更高。</li>
+  </ol>
+
+  <div class="callout tip"><span class="t">🎯 最後一句</span>
+    你已經會 Power Pivot，代表你懂「資料模型 + 聚合 + context」——這正是 BI 最難的 70%。剩下 30% 只是<strong>語法位置</strong>和<strong>介面在哪裡</strong>。別把三個月的目標訂成「讀完兩本說明書」，訂成「改出一張同事會用的報表」。
+  </div>
+</section>
+</main>
+</article>
+</div>
+</div>
+<button class="mega-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="回到頂端">↑</button>
+<footer class="mega-foot">Tableau &amp; Qlik 三合一實戰套裝 · 繁體中文 + English Professional Terms · 以 Excel / Power Query / Power Pivot / DAX 為對照橋梁</footer>
+
+<script>
+(function(){
+  var keys=['playbook','tableau','qlik'];
+  var tabs=[].slice.call(document.querySelectorAll('.tab-btn'));
+  var groups=[].slice.call(document.querySelectorAll('.mega-sidebar .grp'));
+  var nodes={};
+  keys.forEach(function(k){nodes[k]=document.getElementById('doc-'+k);});
+  var current=null;
+
+  function ownerOf(el){
+    if(!el) return null;
+    if(el.closest('.doc-tableau')) return 'tableau';
+    if(el.closest('.doc-qlik')) return 'qlik';
+    if(el.closest('.doc-playbook')) return 'playbook';
+    return null;
+  }
+
+  function show(key,opt){
+    opt=opt||{};
+    current=key;
+    tabs.forEach(function(b){
+      var on=b.getAttribute('data-doc')===key;
+      b.classList.toggle('active',on);
+      b.setAttribute('aria-selected',on?'true':'false');
+    });
+    groups.forEach(function(g){g.classList.toggle('is-hidden',g.getAttribute('data-doc')!==key);});
+    keys.forEach(function(k){if(nodes[k]) nodes[k].classList.toggle('is-hidden',k!==key);});
+    if(opt.top && window.scrollTo) window.scrollTo({top:0,behavior:'smooth'});
+  }
+
+  tabs.forEach(function(b){
+    b.addEventListener('click',function(){
+      var k=b.getAttribute('data-doc');
+      show(k,{top:true});
+      if(history.replaceState) history.replaceState(null,'','#doc-'+k);
+    });
+  });
+
+  // 所有站內錨點：若目標在另一分頁，先切分頁再捲動
+  document.addEventListener('click',function(e){
+    var a=e.target.closest ? e.target.closest('a[href^="#"]') : null;
+    if(!a) return;
+    var id=a.getAttribute('href').slice(1);
+    if(!id) return;
+    var target=document.getElementById(id);
+    if(!target) return;
+    var owner=ownerOf(target);
+    if(!owner) return;
+    if(owner!==current) show(owner);
+    e.preventDefault();
+    if(history.replaceState) history.replaceState(null,'','#'+id);
+    setTimeout(function(){target.scrollIntoView({behavior:'smooth',block:'start'});},40);
+  });
+
+  // 支援直接以 #doc-xxx 或 #t-s* / #q-s* / #p-s* 深連結進入
+  var h=decodeURIComponent(location.hash.slice(1));
+  var init=ownerOf(document.getElementById(h))||'playbook';
+  show(init);
+  if(h){
+    var t=document.getElementById(h);
+    if(t) setTimeout(function(){t.scrollIntoView({behavior:'auto',block:'start'});},60);
+  }
+})();
+</script>
+</body>
+</html>
